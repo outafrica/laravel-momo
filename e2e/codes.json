@@ -1,0 +1,36 @@
+{
+    "option": [
+        "service",
+        "service_name",
+        "provider",
+        "country",
+        "currency",
+        "scope",
+        "journey",
+        "label",
+        "fields",
+        "lookups",
+        "source"
+    ],
+    "field": ["name", "kind", "required", "label", "min_length", "max_length", "characters"],
+    "answer": [
+        "service",
+        "journey",
+        "field",
+        "valid",
+        "complete",
+        "can_complete",
+        "formatted",
+        "source",
+        "reason",
+        "warnings"
+    ],
+    "source": ["name", "url", "date"],
+    "journeys": ["send_money", "pay_bill", "buy_goods", "top_up"],
+    "scopes": ["domestic", "international"],
+    "kinds": ["phone", "business_number", "till_number", "account_reference", "name"],
+    "characters": ["digits", "letters_digits", "any"],
+    "lookups": ["name_check"],
+    "reasons": ["empty", "bad_characters", "bad_length", "bad_format", "bad_check_digits", "invalid_number"],
+    "warnings": ["other_telco", "unknown_prefix"]
+}

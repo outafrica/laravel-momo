@@ -1,0 +1,41 @@
+{
+    "name": "outafrica/laravel-momo",
+    "description": "The fields a mobile money payment needs, and checks for them, for Laravel PHP, Rust and Go, with the same answers in all three",
+    "keywords": ["laravel", "mobile-money", "mpesa", "momo", "payments", "validation", "rust", "go"],
+    "license": "MIT",
+    "homepage": "https://github.com/outafrica/laravel-momo",
+    "support": {
+        "issues": "https://github.com/outafrica/laravel-momo/issues",
+        "source": "https://github.com/outafrica/laravel-momo",
+        "security": "https://github.com/outafrica/laravel-momo/security/policy"
+    },
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^12.0 || ^13.0",
+        "outafrica/laravel-country-utils": "^0.3.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "larastan/larastan": "^3.16",
+        "laravel/pint": "^1.33"
+    },
+    "autoload": {
+        "psr-4": {
+            "Outafrica\\Momo\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Outafrica\\Momo\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+        "format": "pint"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
