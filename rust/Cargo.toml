@@ -10,10 +10,11 @@ readme = "../README.md"
 keywords = ["laravel", "mobile-money", "mpesa", "payments", "validation"]
 categories = ["parser-implementations", "finance"]
 publish = false
-include = ["src/**", "LICENSE", "Cargo.toml"]
+include = ["src/**", "data/*.json", "LICENSE", "Cargo.toml"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 
 [dev-dependencies]
+laravel-country-utils = "0.3"
 serde_json = { version = "1", features = ["preserve_order"] }

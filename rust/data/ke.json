@@ -1,0 +1,114 @@
+{
+    "country": "KE",
+    "services": [
+        {
+            "service": "ke.mpesa",
+            "name": "M-PESA",
+            "provider": "Safaricom",
+            "telcos": ["Safaricom"],
+            "currencies": ["KES"],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {"name": "phone", "kind": "phone", "required": true, "label": "Phone No."}
+                    ],
+                    "lookups": ["name_check"],
+                    "source": {"name": "Safaricom: M-PESA transactions", "url": "https://www.safaricom.co.ke/main-mpesa/m-pesa-services/transactions", "date": "2026-12-18"}
+                },
+                "pay_bill": {
+                    "label": "Lipa na M-PESA Pay Bill",
+                    "fields": [
+                        {"name": "business", "kind": "business_number", "required": true, "label": "Business Number", "characters": "digits"},
+                        {"name": "account", "kind": "account_reference", "required": true, "label": "Account Number", "max_length": 20}
+                    ],
+                    "lookups": ["name_check"],
+                    "source": {"name": "Safaricom: Lipa na M-PESA; the Hakikisha name check; Daraja C2B's 20-character bill reference. No length is published for business numbers, so none is set.", "url": "https://www.safaricom.co.ke/main-mpesa/m-pesa-services/lipa-na-m-pesa/pay-online", "date": "2026-12-18"}
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {"name": "till", "kind": "till_number", "required": true, "label": "Till Number", "characters": "digits"}
+                    ],
+                    "lookups": [],
+                    "source": {"name": "Safaricom: Lipa na M-PESA. No length is published for till numbers, so none is set.", "url": "https://www.safaricom.co.ke/main-mpesa/m-pesa-services/lipa-na-m-pesa/pay-online", "date": "2026-12-18"}
+                },
+                "pay_business_phone": {
+                    "label": "Pochi La Biashara",
+                    "fields": [
+                        {"name": "phone", "kind": "phone", "required": true, "label": "Merchant's Phone Number"}
+                    ],
+                    "lookups": [],
+                    "source": {"name": "Safaricom: Lipa na M-PESA, Pochi La Biashara", "url": "https://www.safaricom.co.ke/main-mpesa/m-pesa-services/lipa-na-m-pesa/pay-online", "date": "2026-12-18"}
+                },
+                "top_up": {
+                    "label": "M-PESA Express",
+                    "fields": [
+                        {"name": "phone", "kind": "phone", "required": true, "label": "Phone number"}
+                    ],
+                    "lookups": [],
+                    "source": {"name": "Safaricom Daraja: M-Pesa Express", "url": "https://developer.safaricom.co.ke/apis/MpesaExpressSimulate", "date": "2026-12-18"}
+                }
+            }
+        },
+        {
+            "service": "ke.airtel_money",
+            "name": "Airtel Money",
+            "provider": "Airtel Money Kenya",
+            "telcos": ["Airtel"],
+            "currencies": ["KES"],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money To Any Network",
+                    "fields": [
+                        {"name": "phone", "kind": "phone", "required": true, "label": "Recipient Mobile Number"}
+                    ],
+                    "lookups": [],
+                    "source": {"name": "Airtel Money Kenya: getting started", "url": "https://www.airtelmoney.ke/gettingstarted", "date": "2026-12-18"}
+                },
+                "buy_goods": {
+                    "label": "Buy Goods with Airtel Money Till",
+                    "fields": [
+                        {"name": "till", "kind": "till_number", "required": true, "label": "Till number"}
+                    ],
+                    "lookups": [],
+                    "source": {"name": "Airtel Money Kenya: buy goods and pay bill. No rule is published for till numbers, so none is set.", "url": "https://www.airtelmoney.ke/buygood_and_paybill", "date": "2026-12-18"}
+                }
+            }
+        },
+        {
+            "service": "ke.tkash",
+            "name": "T-Kash",
+            "provider": "Telkom Kenya",
+            "telcos": ["Telkom"],
+            "currencies": ["KES"],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {"name": "phone", "kind": "phone", "required": true, "label": "Phone Number"}
+                    ],
+                    "lookups": [],
+                    "source": {"name": "Telkom: T-kash Send Money", "url": "https://telkom.co.ke/t-kash/t-kash-personal/t-kash-sending-money/", "date": "2026-12-18"}
+                },
+                "pay_bill": {
+                    "label": "T-kash Paybill",
+                    "fields": [
+                        {"name": "business", "kind": "business_number", "required": true, "label": "Paybill Number", "characters": "digits"},
+                        {"name": "account", "kind": "account_reference", "required": true, "label": "Account"}
+                    ],
+                    "lookups": [],
+                    "source": {"name": "Telkom: T-kash Paybill. Paybill numbers are \"currently 6 digits\", so no length is set; businesses define their own accounts.", "url": "https://telkom.co.ke/t-kash/t-kash-business/t-kash-pay-bills/", "date": "2026-12-18"}
+                },
+                "buy_goods": {
+                    "label": "T-kash Till",
+                    "fields": [
+                        {"name": "till", "kind": "till_number", "required": true, "label": "Till Number"}
+                    ],
+                    "lookups": [],
+                    "source": {"name": "Telkom: T-kash Buy Goods. No rule is published for till numbers, so none is set.", "url": "https://telkom.co.ke/t-kash/t-kash-personal/buy-goods/", "date": "2026-12-18"}
+                }
+            }
+        }
+    ]
+}

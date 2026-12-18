@@ -16,6 +16,8 @@ The PHP, Go and Rust tests each read these files, so the three give the same ans
    "valid": true, "complete": true, "formatted": "+254712345678"}
   ```
 
+- `bad-data/ke.json` and `bad-data/problems.json`: a copy of Kenya's data with mistakes put in, and the problems each language's data check must find in it, in order, word for word.
+
 A case may have a `why`, which no test reads, saying what it shows.
 
 The cases come with the data that makes them true: a change to a data file changes its cases in the same pull request.
