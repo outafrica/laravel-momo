@@ -1,23 +1,114 @@
 # Laravel Momo
 
-The fields a mobile money payment needs, such as M-PESA's paybill and till numbers, and checks for what users type into them, for Laravel PHP, Rust and Go, with the same answers in all three.
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/outafrica/laravel-momo/badge)](https://scorecard.dev/viewer/?uri=github.com/outafrica/laravel-momo)
 
-**Not released yet.** The answers are settled in [docs/answers.md](docs/answers.md); the data, starting with Kenya, and the checks are being built.
+The fields a mobile money payment needs, such as M-PESA's paybill and till numbers, and checks for what users type into them, for Laravel apps in PHP, Rust and Go, with the same answers in all three.
+
+This is a community package. It is not made or endorsed by Laravel, Safaricom, Airtel or Telkom.
 
 ## What it does
 
-- **Options:** for a country, a currency and a journey (`send_money`, `pay_bill`, `buy_goods` or `top_up`), every mobile money service that can receive the payment, with the fields to ask for and the service's own labels.
-- **Checks:** whether a value typed into one of those fields is right, as the user types it. A phone number is invalid only when it can't be a mobile number of the country. Another telco's number, or a range Google's data doesn't know yet, is a warning that never blocks.
+- **Options:** for the country and currency a payment is fulfilled in, and the journey the user picked, every mobile money service that can receive it, with the fields to ask for and the service's own labels.
+- **Checks:** whether a value typed into one of those fields is right, as the user types it, so a form can react early.
+- **Countries:** the countries with a service for a journey, to narrow [laravel-country-utils](https://github.com/outafrica/laravel-country-utils)' country picker.
 
-It works offline, and never sends what users type anywhere. Countries, currencies and phone numbers come from [laravel-country-utils](https://github.com/outafrica/laravel-country-utils); this package adds only payment facts, each with its source and the day it was checked.
+It works offline and never sends what users type anywhere. Countries, currencies and phone numbers come from laravel-country-utils; this package adds only payment facts, each with its source and the day it was last checked.
 
-It never handles amounts, routes payments or calls a provider.
+It never handles amounts, routes payments, calls a provider or checks whether an account exists. Every answer is described in [docs/answers.md](docs/answers.md).
+
+## What you need
+
+- **PHP:** 8.3 or later, and Laravel 12 or 13. `composer require outafrica/laravel-momo`
+- **Rust:** 1.99 or later. `cargo add laravel-momo`
+- **Go:** 1.27 or later. `go get github.com/outafrica/laravel-momo/go`
+
+## Journeys
+
+The app's screen decides the journey; the package never guesses it.
+
+| Journey | Pays | Asks for |
+|---|---|---|
+| `send_money` | a person's wallet | their phone number |
+| `pay_bill` | a business account | its business number and an account reference |
+| `buy_goods` | a business till | its till number |
+| `pay_business_phone` | a business's own wallet, such as M-PESA's Pochi La Biashara | its phone number |
+| `top_up` | a person's wallet, prompted on their phone to pay | their phone number |
+
+## Coverage
+
+| Country | Service | Journeys |
+|---|---|---|
+| Kenya | M-PESA (Safaricom) | `send_money`, `pay_bill`, `buy_goods`, `pay_business_phone`, `top_up` |
+| Kenya | Airtel Money | `send_money`, `buy_goods` |
+| Kenya | T-Kash (Telkom) | `send_money`, `pay_bill`, `buy_goods` |
+
+Each journey's source, from the provider's own pages, is in [docs/data-sources.md](docs/data-sources.md). Where a provider publishes no rule for a field, the field has none, so a real payment is never refused on a guess. The rest of East Africa comes next, one country per release.
+
+## Phone numbers
+
+A phone number is checked with Google's libphonenumber, through laravel-country-utils, against the service's country and telcos:
+
+| The number | Answer |
+|---|---|
+| A mobile number of the service's telco | valid, in E.164, such as `+254712345678` |
+| A mobile number of another telco | valid, with the warning `other_telco`: people keep their number when they change network |
+| The length of the country's mobile numbers, in a range Google's data doesn't have yet | valid, with the warning `unknown_prefix`: telcos get new ranges before the data has them |
+| A landline, a toll-free number, a wrong length or another country's number | invalid, `invalid_number` |
+
+Warnings never stop the user.
+
+## In Laravel
+
+```php
+use Outafrica\Momo\Facades\Momo;
+
+Momo::options('KE', 'KES', 'pay_bill');   // M-PESA and T-Kash, with the fields each needs
+Momo::check('ke.mpesa', 'pay_bill', 'business', '888 880');   // an Answer
+Momo::countries('send_money');            // ['KE']
+```
+
+A validation rule for form requests fails only when the value isn't valid, so a warning never blocks:
+
+```php
+$request->validate([
+    'phone' => ['required', 'momo:ke.mpesa,send_money,phone'],
+    'business' => ['required', 'momo:ke.mpesa,pay_bill,business'],
+]);
+
+// Or as a rule object:
+use Outafrica\Momo\Rules\Field;
+['till' => [new Field('ke.mpesa', 'buy_goods', 'till')]];
+```
+
+The messages are translatable: publish them with `php artisan vendor:publish --tag=momo-lang`.
+
+`php artisan momo:report` lists the data entries not checked against their source for over a year. It is for developers; answers never warn about the data's age.
+
+## In Rust and Go
+
+```rust
+let options = laravel_momo::options("KE", "KES", "pay_bill")?;
+let answer = laravel_momo::check("ke.mpesa", "send_money", "phone", "0712 345678")?;
+```
+
+```go
+options, err := momo.Options("KE", "KES", momo.JourneyPayBill)
+answer, err := momo.Check("ke.mpesa", momo.JourneySendMoney, "phone", "0712 345678")
+```
+
+An unknown country, currency, journey, service or field is a programming mistake: PHP throws, and Rust and Go return an error.
 
 ## Documentation
 
 - [Answers](docs/answers.md): what options and checks give, in every language.
 - [The data files](docs/data-file.md), and [their sources](docs/data-sources.md).
 - [Shared cases](e2e/README.md) that PHP, Rust and Go all pass.
+- [Assurance case](docs/assurance-case.md): why the package is safe to put in front of users.
+- [Releasing](RELEASING.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security problems go to [SECURITY.md](SECURITY.md), not to issues.
 
 ## License
 

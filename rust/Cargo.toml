@@ -1,6 +1,6 @@
 [package]
 name = "laravel-momo"
-version = "0.0.0"
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
 description = "The fields a mobile money payment needs, and checks for them, for Laravel Rust, with the same answers as Laravel PHP and Go"
@@ -9,7 +9,6 @@ repository = "https://github.com/outafrica/laravel-momo"
 readme = "../README.md"
 keywords = ["laravel", "mobile-money", "mpesa", "payments", "validation"]
 categories = ["parser-implementations", "finance"]
-publish = false
 include = ["src/**", "data/*.json", "LICENSE", "Cargo.toml"]
 
 [dependencies]
