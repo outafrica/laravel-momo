@@ -4,7 +4,7 @@
 
 The fields a mobile money payment needs, such as M-PESA's paybill and till numbers, and checks for what users type into them, for Laravel apps in PHP, Rust and Go, with the same answers in all three.
 
-This is a community package. It is not made or endorsed by Laravel, Safaricom, Airtel or Telkom.
+This is a community package. It is not made or endorsed by Laravel or by any provider it lists.
 
 ## What it does
 
@@ -41,8 +41,14 @@ The app's screen decides the journey; the package never guesses it.
 | Kenya | M-PESA (Safaricom) | `send_money`, `pay_bill`, `buy_goods`, `pay_business_phone`, `top_up` |
 | Kenya | Airtel Money | `send_money`, `buy_goods` |
 | Kenya | T-Kash (Telkom) | `send_money`, `pay_bill`, `buy_goods` |
+| Tanzania | M-Pesa (Vodacom) | `send_money`, `buy_goods` |
+| Tanzania | Airtel Money | `send_money`, `pay_bill`, `buy_goods` |
+| Tanzania | Mixx by Yas | `send_money`, `pay_bill`, `buy_goods` |
+| Tanzania | HaloPesa (Halotel) | `send_money` |
+| Tanzania | T-Pesa (TTCL) | `send_money`, `buy_goods` |
+| Tanzania | AzamPesa, on any network | `send_money`, `buy_goods` |
 
-Each journey's source, from the provider's own pages, is in [docs/data-sources.md](docs/data-sources.md). Where a provider publishes no rule for a field, the field has none, so a real payment is never refused on a guess. The rest of East Africa comes next, one country per release.
+Each journey's source, from the provider's own pages, is in [docs/data-sources.md](docs/data-sources.md). Where a provider publishes no rule for a field, the field has none, so a real payment is never refused on a guess. Uganda comes next, then the rest of East Africa, one country per release.
 
 ## Phone numbers
 
@@ -64,7 +70,7 @@ use Outafrica\Momo\Facades\Momo;
 
 Momo::options('KE', 'KES', 'pay_bill');   // M-PESA and T-Kash, with the fields each needs
 Momo::check('ke.mpesa', 'pay_bill', 'business', '888 880');   // an Answer
-Momo::countries('send_money');            // ['KE']
+Momo::countries('send_money');            // ['KE', 'TZ']
 ```
 
 A validation rule for form requests fails only when the value isn't valid, so a warning never blocks:

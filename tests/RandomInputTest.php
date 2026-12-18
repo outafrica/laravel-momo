@@ -112,7 +112,7 @@ class RandomInputTest extends TestCase
             $this->assertTrue($answer->valid && $kind === 'phone', 'warnings only on valid phone numbers');
         }
         if ($answer->valid && $kind === 'phone') {
-            $this->assertMatchesRegularExpression('/^\+254[0-9]{6,17}\z/', $answer->formatted, 'a valid number is in E.164');
+            $this->assertMatchesRegularExpression('/^\+[1-9][0-9]{6,19}\z/', $answer->formatted, 'a valid number is in E.164');
         }
     }
 
@@ -146,7 +146,7 @@ class RandomInputTest extends TestCase
      */
     private function damageText(string $text): string
     {
-        $pieces = [' ', '-', '+', '(', ')', '.', '/', "\u{a0}", "\u{2028}", "\t", "\n", "\r\n", '0', '9', '254', '+254', '07', 'A', 'z', 'é', 'ß', 'İ', '€', "\u{ff10}", '٣', "\0", "\u{7}", "\u{200b}", '"', "'", '<', '%', '  ', '9999999999'];
+        $pieces = [' ', '-', '+', '(', ')', '.', '/', "\u{a0}", "\u{2028}", "\t", "\n", "\r\n", '0', '9', '254', '+254', '255', '+255', '07', 'A', 'z', 'é', 'ß', 'İ', '€', "\u{ff10}", '٣', "\0", "\u{7}", "\u{200b}", '"', "'", '<', '%', '  ', '9999999999'];
         for ($i = $this->random->getInt(0, 4); $i > 0; $i--) {
             $at = $text === '' ? 0 : $this->random->getInt(0, strlen($text));
             $text = match ($this->random->getInt(0, 5)) {

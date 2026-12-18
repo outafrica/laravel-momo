@@ -254,7 +254,8 @@ class Momo
         }
         if ($this->phone->isMobile($cleaned, $country)) {
             $carrier = $this->phone->carrier($cleaned, $country, 'en');
-            $warnings = $carrier !== null && ! in_array($carrier, $telcos, true) ? [Warning::OtherTelco] : [];
+            // A service with no telcos, such as AzamPesa, takes numbers of every network.
+            $warnings = $telcos !== [] && $carrier !== null && ! in_array($carrier, $telcos, true) ? [Warning::OtherTelco] : [];
 
             return self::answer($answer, true, true, true, (string) $this->phone->format($cleaned, $country, 'E164'), null, $warnings);
         }

@@ -2,6 +2,12 @@
 
 Every release is listed here, newest first.
 
+## Unreleased
+
+- Tanzania: M-Pesa, Airtel Money, Mixx by Yas, HaloPesa, T-Pesa and AzamPesa, each journey with the provider's own source.
+- A service with no telcos, such as AzamPesa, which takes numbers of every network, never gives the `other_telco` warning.
+- Needs laravel-country-utils 0.3.1, so a number a digit short in Tanzania, Uganda and 51 other countries isn't taken for a mobile number of a new range.
+
 ## 0.1.0
 
 The first release, with Kenya.

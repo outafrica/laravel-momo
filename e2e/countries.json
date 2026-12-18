@@ -1,5 +1,6 @@
 [
-    {"journey": "send_money", "countries": ["KE"]},
-    {"journey": "top_up", "countries": ["KE"]},
+    {"journey": "send_money", "countries": ["KE", "TZ"]},
+    {"journey": "top_up", "countries": ["KE"], "why": "no Tanzanian provider documents top up"},
+    {"journey": "pay_business_phone", "countries": ["KE"]},
     {"journey": "pay_rent", "error": true}
 ]
