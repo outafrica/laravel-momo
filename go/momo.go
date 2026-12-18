@@ -1,0 +1,392 @@
+package momo
+
+import (
+	"bytes"
+	"embed"
+	"encoding/json"
+	"fmt"
+	"slices"
+	"sort"
+	"strings"
+	"sync"
+	"time"
+	"unicode"
+	"unicode/utf8"
+
+	countryutils "github.com/outafrica/laravel-country-utils/go"
+)
+
+// The country files, copies of the repository's data/. CI fails if the copies drift.
+//
+//go:embed data/*.json
+var dataFiles embed.FS
+
+// maxPhoneDigits is the longest national number in Google's phone data.
+const maxPhoneDigits = 17
+
+type dataField struct {
+	Name       string     `json:"name"`
+	Kind       Kind       `json:"kind"`
+	Required   bool       `json:"required"`
+	Label      string     `json:"label"`
+	MinLength  *int       `json:"min_length"`
+	MaxLength  *int       `json:"max_length"`
+	Characters Characters `json:"characters"`
+}
+
+type dataJourney struct {
+	name    Journey
+	Label   string      `json:"label"`
+	Fields  []dataField `json:"fields"`
+	Lookups []Lookup    `json:"lookups"`
+	Source  Source      `json:"source"`
+}
+
+// dataJourneys keeps the journeys in the order of the file.
+type dataJourneys []dataJourney
+
+func (j *dataJourneys) UnmarshalJSON(data []byte) error {
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	if _, err := decoder.Token(); err != nil {
+		return err
+	}
+	for decoder.More() {
+		key, err := decoder.Token()
+		if err != nil {
+			return err
+		}
+		var journey dataJourney
+		if err := decoder.Decode(&journey); err != nil {
+			return err
+		}
+		journey.name = Journey(key.(string))
+		*j = append(*j, journey)
+	}
+	return nil
+}
+
+func (j dataJourneys) find(name Journey) (dataJourney, bool) {
+	for _, journey := range j {
+		if journey.name == name {
+			return journey, true
+		}
+	}
+	return dataJourney{}, false
+}
+
+type dataService struct {
+	Service    string       `json:"service"`
+	Name       string       `json:"name"`
+	Provider   string       `json:"provider"`
+	Telcos     []string     `json:"telcos"`
+	Currencies []string     `json:"currencies"`
+	Journeys   dataJourneys `json:"journeys"`
+}
+
+type dataFile struct {
+	Country  string        `json:"country"`
+	Services []dataService `json:"services"`
+}
+
+// files gives every country's file, in alphabetical order of country.
+var files = sync.OnceValue(func() []dataFile {
+	entries, err := dataFiles.ReadDir("data")
+	if err != nil {
+		panic(err)
+	}
+	var out []dataFile
+	for _, entry := range entries {
+		data, err := dataFiles.ReadFile("data/" + entry.Name())
+		if err != nil {
+			panic(err)
+		}
+		var file dataFile
+		if err := json.Unmarshal(data, &file); err != nil {
+			panic(fmt.Sprintf("momo: data/%s can't be read: %v", entry.Name(), err))
+		}
+		out = append(out, file)
+	}
+	sort.Slice(out, func(a, b int) bool { return out[a].Country < out[b].Country })
+	return out
+})
+
+func knownJourney(journey Journey) error {
+	if !slices.Contains(Journeys, journey) {
+		return fmt.Errorf("momo: there is no journey %q", journey)
+	}
+	return nil
+}
+
+func (f dataField) field() Field {
+	characters := f.Characters
+	if characters == "" {
+		characters = CharactersAny
+	}
+	return Field{f.Name, f.Kind, f.Required, f.Label, f.MinLength, f.MaxLength, characters}
+}
+
+// Options lists every option that can receive money in the currency, in the country, for the
+// journey. The country is an alpha-2 or alpha-3 code, the currency an ISO 4217 code. An unknown
+// country, currency or journey is an error.
+func Options(country, currency string, journey Journey) ([]PaymentOption, error) {
+	found, ok := countryutils.Find(country)
+	if !ok {
+		return nil, fmt.Errorf("momo: there is no country with the code %q", country)
+	}
+	code := strings.ToUpper(strings.TrimSpace(currency))
+	if _, ok := countryutils.DecimalsOf(code); !ok {
+		return nil, fmt.Errorf("momo: there is no currency with the code %q", currency)
+	}
+	if err := knownJourney(journey); err != nil {
+		return nil, err
+	}
+	options := []PaymentOption{}
+	for _, file := range files() {
+		if file.Country != found.ISO2 {
+			continue
+		}
+		for _, service := range file.Services {
+			entry, ok := service.Journeys.find(journey)
+			if !ok || !slices.Contains(service.Currencies, code) {
+				continue
+			}
+			scope := ScopeInternational
+			if code == found.CurrencyCode {
+				scope = ScopeDomestic
+			}
+			fields := make([]Field, len(entry.Fields))
+			for i, f := range entry.Fields {
+				fields[i] = f.field()
+			}
+			options = append(options, PaymentOption{
+				service.Service, service.Name, service.Provider, found.ISO2, code, scope, journey,
+				entry.Label, fields, slices.Clone(entry.Lookups), entry.Source,
+			})
+		}
+	}
+	return options, nil
+}
+
+// Countries gives the alpha-2 codes of the countries with a service for the journey, in
+// alphabetical order. An unknown journey is an error.
+func Countries(journey Journey) ([]string, error) {
+	if err := knownJourney(journey); err != nil {
+		return nil, err
+	}
+	countries := []string{}
+	for _, file := range files() {
+		for _, service := range file.Services {
+			if _, ok := service.Journeys.find(journey); ok {
+				countries = append(countries, file.Country)
+				break
+			}
+		}
+	}
+	return countries, nil
+}
+
+// StaleEntry is a journey whose source was last checked long ago.
+type StaleEntry struct {
+	Service string  `json:"service"`
+	Journey Journey `json:"journey"`
+	Date    string  `json:"date"`
+}
+
+// Stale lists the journeys whose source was last checked more than a year before today, a
+// YYYY-MM-DD date, in the order of the data files. A today that isn't such a date is an error.
+func Stale(today string) ([]StaleEntry, error) {
+	day, err := time.Parse(time.DateOnly, today)
+	if err != nil || day.Format(time.DateOnly) != today {
+		return nil, fmt.Errorf("momo: %q isn't a date written YYYY-MM-DD", today)
+	}
+	// A year before, with 29 February going back to the 28th.
+	date := day.Day()
+	if day.Month() == time.February && date == 29 {
+		date = 28
+	}
+	cutoff := fmt.Sprintf("%04d-%02d-%02d", day.Year()-1, int(day.Month()), date)
+	stale := []StaleEntry{}
+	for _, file := range files() {
+		for _, service := range file.Services {
+			for _, journey := range service.Journeys {
+				if journey.Source.Date < cutoff {
+					stale = append(stale, StaleEntry{service.Service, journey.name, journey.Source.Date})
+				}
+			}
+		}
+	}
+	return stale, nil
+}
+
+// Check checks what was typed into one field of one option. An unknown service, a journey it
+// hasn't or a field the journey hasn't is an error.
+func Check(service string, journey Journey, field, value string) (Answer, error) {
+	var country string
+	var entry *dataService
+	for _, file := range files() {
+		for i := range file.Services {
+			if file.Services[i].Service == service {
+				country, entry = file.Country, &file.Services[i]
+			}
+		}
+	}
+	if entry == nil {
+		return Answer{}, fmt.Errorf("momo: there is no mobile money service %q", service)
+	}
+	if err := knownJourney(journey); err != nil {
+		return Answer{}, err
+	}
+	rules, ok := entry.Journeys.find(journey)
+	if !ok {
+		return Answer{}, fmt.Errorf("momo: %s has no %s journey", service, journey)
+	}
+	var found *Field
+	for _, f := range rules.Fields {
+		if f.Name == field {
+			converted := f.field()
+			found = &converted
+		}
+	}
+	if found == nil {
+		return Answer{}, fmt.Errorf("momo: %s %s has no field %q", service, journey, field)
+	}
+	base := Answer{Service: service, Journey: journey, Field: field, Source: rules.Source}
+
+	if !utf8.ValidString(value) {
+		return answer(base, false, false, false, "", ReasonBadCharacters), nil
+	}
+	cleaned := strings.Map(func(r rune) rune {
+		if unicode.IsSpace(r) || (found.Kind == KindPhone && strings.ContainsRune("-.()/", r)) {
+			return -1
+		}
+		return r
+	}, value)
+	if cleaned == "" {
+		if found.Required {
+			return answer(base, false, false, true, "", ReasonEmpty), nil
+		}
+		return answer(base, true, true, true, ""), nil
+	}
+	if found.Kind == KindPhone {
+		return checkPhone(base, country, entry.Telcos, cleaned), nil
+	}
+	return checkOther(base, *found, cleaned), nil
+}
+
+func answer(base Answer, valid, complete, canComplete bool, formatted string, reasonAndWarnings ...any) Answer {
+	base.Valid, base.Complete, base.CanComplete, base.Formatted = valid, complete, canComplete, formatted
+	base.Warnings = []Warning{}
+	for _, item := range reasonAndWarnings {
+		switch v := item.(type) {
+		case Reason:
+			base.Reason = &v
+		case Warning:
+			base.Warnings = append(base.Warnings, v)
+		}
+	}
+	return base
+}
+
+func isDigits(s string) bool {
+	for _, r := range s {
+		if r < '0' || r > '9' {
+			return false
+		}
+	}
+	return true
+}
+
+// hasMobileLength asks country-utils; the country comes from the data, so it is always known.
+func hasMobileLength(number, country string) bool {
+	ok, err := countryutils.HasMobilePhoneLength(number, country)
+	return err == nil && ok
+}
+
+func checkPhone(base Answer, country string, telcos []string, cleaned string) Answer {
+	if !isDigits(strings.TrimPrefix(cleaned, "+")) {
+		return answer(base, false, false, false, cleaned, ReasonBadCharacters)
+	}
+	found, _ := countryutils.Find(country)
+	code := strings.TrimPrefix(found.CallingCode, "+")
+	if digits, plus := strings.CutPrefix(cleaned, "+"); plus {
+		if len(digits) < len(code) {
+			if strings.HasPrefix(code, digits) {
+				return answer(base, false, false, true, cleaned)
+			}
+			return answer(base, false, false, false, cleaned, ReasonInvalidNumber)
+		}
+		if !strings.HasPrefix(digits, code) {
+			return answer(base, false, false, false, cleaned, ReasonInvalidNumber)
+		}
+	}
+
+	if !hasMobileLength(cleaned, country) {
+		if canGrow(cleaned, country) {
+			return answer(base, false, false, true, cleaned)
+		}
+		return answer(base, false, false, false, cleaned, ReasonInvalidNumber)
+	}
+	if mobile, _ := countryutils.IsMobilePhone(cleaned, country); mobile {
+		formatted, _ := countryutils.FormatPhone(cleaned, country, countryutils.E164)
+		carrier, _ := countryutils.Carrier(cleaned, country, "en")
+		if carrier != "" && !slices.Contains(telcos, carrier) {
+			return answer(base, true, true, true, formatted, WarningOtherTelco)
+		}
+		return answer(base, true, true, true, formatted)
+	}
+	if valid, _ := countryutils.IsValidPhone(cleaned, country); valid {
+		return answer(base, false, true, canGrow(cleaned, country), cleaned, ReasonInvalidNumber)
+	}
+	return answer(base, true, true, true, e164(cleaned, code, country), WarningUnknownPrefix)
+}
+
+// canGrow reports whether more digits could give the length of the country's mobile numbers. It
+// tries 1s: the Rust port reads a number of 0s differently from PHP's and Go's.
+func canGrow(cleaned, country string) bool {
+	for more := 1; len(cleaned)+more <= maxPhoneDigits+4; more++ {
+		if hasMobileLength(cleaned+strings.Repeat("1", more), country) {
+			return true
+		}
+	}
+	return false
+}
+
+// e164 writes a number of mobile length that Google's data doesn't know in E.164: the national
+// number is what follows the calling code or the leading 0.
+func e164(cleaned, code, country string) string {
+	switch {
+	case strings.HasPrefix(cleaned, "+"):
+		return cleaned
+	case strings.HasPrefix(cleaned, "0"):
+		return "+" + code + cleaned[1:]
+	}
+	if rest, ok := strings.CutPrefix(cleaned, code); ok && rest != "" && hasMobileLength("+"+code+rest, country) {
+		return "+" + cleaned
+	}
+	return "+" + code + cleaned
+}
+
+func checkOther(base Answer, field Field, cleaned string) Answer {
+	allowed := true
+	for _, r := range cleaned {
+		switch field.Characters {
+		case CharactersDigits:
+			allowed = r >= '0' && r <= '9'
+		case CharactersLettersDigits:
+			allowed = (r >= '0' && r <= '9') || (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z')
+		default:
+			allowed = !unicode.IsControl(r)
+		}
+		if !allowed {
+			return answer(base, false, false, false, cleaned, ReasonBadCharacters)
+		}
+	}
+	length := utf8.RuneCountInString(cleaned)
+	if field.MaxLength != nil && length > *field.MaxLength {
+		return answer(base, false, false, false, cleaned, ReasonBadLength)
+	}
+	if field.MinLength != nil && length < *field.MinLength {
+		return answer(base, false, false, true, cleaned)
+	}
+	return answer(base, true, true, true, cleaned)
+}

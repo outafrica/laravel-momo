@@ -9,7 +9,11 @@ The PHP, Go and Rust tests each read these files, so the three give the same ans
   {"country": "KE", "currency": "KES", "journey": "pay_bill", "services": ["ke.mpesa"]}
   ```
 
-- `checks.json`: what `check` answers. Each case gives `service`, `journey`, `field` and `value`, then the answer's fields that matter for it. A field left out isn't compared, except that `reason` and `warnings` are always compared, as `null` and `[]` when left out:
+  Instead of `services`, a case may give `options`, the whole list as JSON.
+- `countries.json`: what `countries` gives for a `journey`: `countries`, or `error: true`.
+- `stale.json`: what `stale` gives on a day, `today`: `stale`, or `error: true` for a date that isn't one.
+
+- `checks.json`: what `check` answers. Each case gives `service`, `journey`, `field` and `value`, then the answer's fields that matter for it, or `error: true` for a programming mistake. A field left out isn't compared, except that `reason` and `warnings` are always compared, as `null` and `[]` when left out:
 
   ```json
   {"service": "ke.mpesa", "journey": "send_money", "field": "phone", "value": "0712 345678",

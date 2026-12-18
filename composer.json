@@ -37,5 +37,15 @@
     "config": {
         "sort-packages": true
     },
-    "minimum-stability": "stable"
+    "minimum-stability": "stable",
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Outafrica\\Momo\\MomoServiceProvider"
+            ],
+            "aliases": {
+                "Momo": "Outafrica\\Momo\\Facades\\Momo"
+            }
+        }
+    }
 }

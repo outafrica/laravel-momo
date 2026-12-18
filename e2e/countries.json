@@ -1,0 +1,5 @@
+[
+    {"journey": "send_money", "countries": ["KE"]},
+    {"journey": "top_up", "countries": ["KE"]},
+    {"journey": "pay_rent", "error": true}
+]
