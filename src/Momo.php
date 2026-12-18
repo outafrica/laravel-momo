@@ -145,7 +145,7 @@ class Momo
     public function stale(?string $today = null): array
     {
         $today ??= date('Y-m-d');
-        $day = DateTimeImmutable::createFromFormat('!Y-m-d', $today);
+        $day = preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}\z/', $today) === 1 ? DateTimeImmutable::createFromFormat('!Y-m-d', $today) : false;
         if ($day === false || $day->format('Y-m-d') !== $today) {
             throw new InvalidArgumentException("`{$today}` isn't a date written YYYY-MM-DD.");
         }

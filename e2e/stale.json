@@ -2,5 +2,6 @@
     {"today": "2027-12-18", "stale": [], "why": "checked exactly a year before isn't stale yet"},
     {"today": "2027-12-19", "stale": [{"service": "ke.mpesa", "journey": "send_money", "date": "2026-12-18"}, {"service": "ke.mpesa", "journey": "pay_bill", "date": "2026-12-18"}, {"service": "ke.mpesa", "journey": "buy_goods", "date": "2026-12-18"}, {"service": "ke.mpesa", "journey": "pay_business_phone", "date": "2026-12-18"}, {"service": "ke.mpesa", "journey": "top_up", "date": "2026-12-18"}, {"service": "ke.airtel_money", "journey": "send_money", "date": "2026-12-18"}, {"service": "ke.airtel_money", "journey": "buy_goods", "date": "2026-12-18"}, {"service": "ke.tkash", "journey": "send_money", "date": "2026-12-18"}, {"service": "ke.tkash", "journey": "pay_bill", "date": "2026-12-18"}, {"service": "ke.tkash", "journey": "buy_goods", "date": "2026-12-18"}]},
     {"today": "2026-12-18", "stale": []},
-    {"today": "2027-13-01", "error": true}
+    {"today": "2027-13-01", "error": true},
+    {"today": "2027-12-1\u0000", "error": true, "why": "a null byte"}
 ]
