@@ -1,0 +1,21 @@
+[
+    "ke.mpesa: unknown currency XYZ",
+    "ke.mpesa send_money: field phone twice",
+    "ke.mpesa send_money: source keys name, url, want name, url, date",
+    "ke.mpesa send_money: source date \"\" is not a real day in the past",
+    "ke.airtel_money buy_goods till: min_length is a whole number from 1",
+    "ke.airtel_money buy_goods: source url must be https",
+    "ke.tkash send_money: source date \"2999-01-01\" is not a real day in the past",
+    "ke.tkash buy_goods phone: a phone field's rules are the country's",
+    "ke.tkash buy_goods: source date \"2026-02-30\" is not a real day in the past",
+    "ke.tkash top_up: unknown lookup call_back",
+    "ke.tkash top_up: top_up has one phone field",
+    "ke.tkash top_up: source has no name",
+    "ke.tkash: repeated",
+    "ke.tkash: a telco isn't a name",
+    "ke.tkash: unknown currency kes",
+    "ke.tkash send_cash: unknown journey",
+    "ke.tkash send_cash Phone: a field name is small letters, digits and _",
+    "ke.tkash send_cash Phone: unknown kind",
+    "ke.tkash send_cash Phone: required is true or false"
+]

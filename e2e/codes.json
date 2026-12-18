@@ -26,7 +26,7 @@
         "warnings"
     ],
     "source": ["name", "url", "date"],
-    "journeys": ["send_money", "pay_bill", "buy_goods", "top_up"],
+    "journeys": ["send_money", "pay_bill", "buy_goods", "pay_business_phone", "top_up"],
     "scopes": ["domestic", "international"],
     "kinds": ["phone", "business_number", "till_number", "account_reference", "name"],
     "characters": ["digits", "letters_digits", "any"],

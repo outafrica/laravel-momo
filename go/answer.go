@@ -14,12 +14,14 @@ const (
 	JourneyPayBill Journey = "pay_bill"
 	// JourneyBuyGoods is a payment to a till number.
 	JourneyBuyGoods Journey = "buy_goods"
+	// JourneyPayBusinessPhone is a payment to a business's own wallet, reached by its phone number.
+	JourneyPayBusinessPhone Journey = "pay_business_phone"
 	// JourneyTopUp is a prompt on the wallet holder's phone to pay.
 	JourneyTopUp Journey = "top_up"
 )
 
 // Journeys lists every Journey, in the order of e2e/codes.json.
-var Journeys = []Journey{JourneySendMoney, JourneyPayBill, JourneyBuyGoods, JourneyTopUp}
+var Journeys = []Journey{JourneySendMoney, JourneyPayBill, JourneyBuyGoods, JourneyPayBusinessPhone, JourneyTopUp}
 
 // Scope says whether an option's currency is the country's own, or a foreign one a wallet there holds.
 type Scope string

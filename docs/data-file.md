@@ -66,5 +66,6 @@ Each language's tests read every file and fail when:
 - a key is missing or unknown, or a code isn't one of [`e2e/codes.json`](../e2e/codes.json);
 - the country or a currency isn't laravel-country-utils', or the file's name doesn't match its country;
 - a service code is repeated, or a field name is repeated within a journey;
-- a `top_up` journey has a field other than one `phone` field;
+- a `top_up` or `pay_business_phone` journey has anything but one `phone` field;
+- a `phone` field has its own length or characters (the country's phone rules apply), or a length isn't a whole number from 1, or `min_length` is over `max_length`;
 - a source has no `name`, an `url` that isn't `https`, or a `date` that isn't a real day, not in the future.

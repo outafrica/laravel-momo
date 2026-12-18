@@ -83,6 +83,7 @@ The app's screen decides the journey: Laravel Momo never guesses it.
 | `send_money` | a person's wallet | Money sent to a person. |
 | `pay_bill` | a business account with a reference | A payment to a business number and an account at that business. |
 | `buy_goods` | a business till | A payment to a till number. |
+| `pay_business_phone` | a business's own wallet | A payment to a business by its phone number, such as M-PESA's Pochi La Biashara. The only field is that phone number. |
 | `top_up` | a person's wallet | The wallet holder gets a prompt on their phone to pay. The only field is their phone number. |
 
 A service lists only the journeys it has.

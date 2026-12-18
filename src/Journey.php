@@ -10,5 +10,6 @@ enum Journey: string
     case SendMoney = 'send_money';
     case PayBill = 'pay_bill';
     case BuyGoods = 'buy_goods';
+    case PayBusinessPhone = 'pay_business_phone';
     case TopUp = 'top_up';
 }

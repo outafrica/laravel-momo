@@ -28,6 +28,8 @@ codes! {
         PayBill,
         /// A payment to a till number.
         BuyGoods,
+        /// A payment to a business's own wallet, reached by its phone number.
+        PayBusinessPhone,
         /// A prompt on the wallet holder's phone to pay.
         TopUp,
     }
