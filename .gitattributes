@@ -9,3 +9,4 @@
 /pint.json export-ignore
 /phpunit.xml export-ignore
 /tests export-ignore
+/testbench.yaml export-ignore

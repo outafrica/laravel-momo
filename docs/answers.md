@@ -51,6 +51,10 @@ Each option has these fields:
 
 A `phone` field has no lengths: the country's phone rules decide.
 
+## Countries
+
+`countries(journey)` gives the two-letter codes of the countries with at least one service for that journey, in alphabetical order. An app uses it to narrow laravel-country-utils' country list; Laravel Momo keeps no list of its own. An unknown journey is a programming mistake, as above.
+
 ## Checks
 
 `check(service, journey, field, value)` checks what was typed into one field of one option. An unknown service, journey of that service, or field of that journey is a programming mistake, as above. The answer has the same shape as laravel-bank's, so an app can handle both the same way:
@@ -70,7 +74,37 @@ A `phone` field has no lengths: the country's phone rules decide.
 
 A form should stop the user only when `valid` is false. Laravel validation rules fail only then.
 
-The age of the data is for developers, not end users, so answers never warn about it. A report lists entries not checked for over a year: `php artisan momo:report` in PHP, and a function in Rust and Go.
+### How a value is read
+
+- Spaces are removed first: Unicode's White_Space characters, such as the no-break space that copying from a page brings.
+- **Nothing left:** for a required field, `valid` and `complete` are false, `can_complete` is true and the reason is `empty`. For an optional field, the answer is valid and complete.
+- `formatted` is the value without its spaces, unless a rule below says otherwise.
+
+### Phone fields
+
+The service's country and telcos decide, through laravel-country-utils (Google's libphonenumber):
+
+1. Hyphens, dots, brackets and slashes are removed too. A `+` is allowed only first. Any other character but a digit: `bad_characters`, and it can't complete.
+2. A number written with `+` must go on with the country's calling code. While what is typed is still the start of the code, such as `+25` for Kenya, it can complete. Once it isn't: `invalid_number`, and it can't complete.
+3. **Not yet the length of the country's mobile numbers:** if more digits could give that length, it can complete and has no reason. If not: `invalid_number`.
+4. **The length of the country's mobile numbers** is complete, then:
+   - a valid mobile number is valid, in E.164. If Google's data gives it to a telco that isn't one of the service's, the warning is `other_telco`. A number with no telco in the data gets no warning;
+   - a valid number that isn't mobile, such as a landline or toll-free number: `invalid_number`;
+   - not a valid number, so a range Google's data doesn't have yet: valid, with the warning `unknown_prefix`, in E.164 too.
+
+`formatted` is E.164 once valid, and the cleaned value (digits, and `+` if typed) before.
+
+### Other fields
+
+Business numbers, tills, account references and names follow the field's rules:
+
+1. A character its `characters` doesn't allow is `bad_characters`, and it can't complete. `digits` allows 0 to 9, `letters_digits` a to z, A to Z and 0 to 9. `any` allows everything but control characters.
+2. Lengths are counted in characters, once spaces are removed:
+   - over `max_length` is `bad_length`, and it can't complete;
+   - under `min_length` isn't complete yet, with no reason.
+3. Otherwise it's complete and valid. A field without lengths is complete as soon as anything is typed.
+
+The age of the data is for developers, not end users, so answers never warn about it. Instead, `stale(today)` lists the journeys whose source was last checked more than a year before `today` (a `YYYY-MM-DD` date): each with its `service`, `journey` and `date`, in the order of the data files. It's `Momo::stale()` and `php artisan momo:report` in PHP, `Stale` in Go and `stale` in Rust. CI prints the report on every run without failing.
 
 ## Codes
 

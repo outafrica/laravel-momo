@@ -1,12 +1,12 @@
 //! What options and checks answer. The same in PHP, Rust and Go: see docs/answers.md.
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 /// Declares a code enum and `ALL`, its values in the order of e2e/codes.json.
 macro_rules! codes {
     ($(#[$doc:meta])* $name:ident { $($(#[$vdoc:meta])* $variant:ident),+ $(,)? }) => {
         $(#[$doc])*
-        #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize)]
+        #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
         #[serde(rename_all = "snake_case")]
         pub enum $name {
             $($(#[$vdoc])* $variant),+

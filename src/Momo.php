@@ -1,0 +1,326 @@
+<?php
+
+namespace Outafrica\Momo;
+
+use DateTimeImmutable;
+use InvalidArgumentException;
+use Outafrica\CountryUtils\Countries;
+use Outafrica\CountryUtils\Phone;
+
+/**
+ * Mobile money options, and checks of what is typed into their fields. Go and Rust give the same
+ * answers. See docs/answers.md.
+ */
+class Momo
+{
+    /** Spaces: Unicode's White_Space characters. */
+    private const SPACES = '[\p{Z}\t\n\x0B\f\r\x{85}]';
+
+    /** What a phone number may be written with, besides spaces. */
+    private const PHONE_SEPARATORS = '\-.()\/';
+
+    /** The longest national number in Google's phone data. */
+    private const MAX_PHONE_DIGITS = 17;
+
+    private readonly Countries $countries;
+
+    private readonly Phone $phone;
+
+    public function __construct(?Countries $countries = null)
+    {
+        $this->countries = $countries ?? new Countries;
+        $this->phone = new Phone($this->countries);
+    }
+
+    /**
+     * Every option that can receive money in the currency, in the country, for the journey.
+     *
+     * @param  string  $country  an alpha-2 or alpha-3 code
+     * @param  string  $currency  an ISO 4217 code
+     * @return list<PaymentOption>
+     *
+     * @throws InvalidArgumentException for an unknown country, currency or journey
+     */
+    public function options(string $country, string $currency, Journey|string $journey): array
+    {
+        $found = $this->countries->find($country) ?? throw new InvalidArgumentException("There is no country with the code `{$country}`.");
+        $code = strtoupper(trim($currency));
+        if ($this->countries->decimalsOf($code) === null) {
+            throw new InvalidArgumentException("There is no currency with the code `{$currency}`.");
+        }
+        $journey = self::journey($journey);
+
+        $options = [];
+        foreach (Data::files()[$found->iso2]['services'] ?? [] as $service) {
+            /** @var array<string, array<string, mixed>> $journeys */
+            $journeys = $service['journeys'];
+            /** @var list<string> $currencies */
+            $currencies = $service['currencies'];
+            if (! isset($journeys[$journey->value]) || ! in_array($code, $currencies, true)) {
+                continue;
+            }
+            $entry = $journeys[$journey->value];
+            /** @var list<array<string, mixed>> $fields */
+            $fields = $entry['fields'];
+            /** @var list<string> $lookups */
+            $lookups = $entry['lookups'];
+            $options[] = new PaymentOption(
+                (string) $service['service'],
+                (string) $service['name'],
+                (string) $service['provider'],
+                $found->iso2,
+                $code,
+                $code === $found->currencyCode ? Scope::Domestic : Scope::International,
+                $journey,
+                (string) $entry['label'],
+                array_map(Data::field(...), $fields),
+                array_map(Lookup::from(...), $lookups),
+                Data::source($entry),
+            );
+        }
+
+        return $options;
+    }
+
+    /**
+     * The alpha-2 codes of the countries with a service for the journey, in alphabetical order.
+     *
+     * @return list<string>
+     *
+     * @throws InvalidArgumentException for an unknown journey
+     */
+    public function countries(Journey|string $journey): array
+    {
+        $journey = self::journey($journey);
+        $countries = [];
+        foreach (Data::files() as $country => $file) {
+            foreach ($file['services'] as $service) {
+                if (isset($service['journeys'][$journey->value])) {
+                    $countries[] = $country;
+                    break;
+                }
+            }
+        }
+
+        return $countries;
+    }
+
+    /**
+     * Checks what was typed into one field of one option.
+     *
+     * @throws InvalidArgumentException for an unknown service, a journey it hasn't or a field the journey hasn't
+     */
+    public function check(string $service, Journey|string $journey, string $field, string $value): Answer
+    {
+        [$country, $entry, $rules, $found] = $this->find($service, $journey, $field);
+        $journey = self::journey($journey);
+        /** @var list<string> $telcos */
+        $telcos = $entry['telcos'];
+
+        $answer = new Answer($service, $journey, $field, false, false, true, '', Data::source($rules));
+
+        $spaces = $found->kind === Kind::Phone ? '/['.substr(self::SPACES, 1, -1).self::PHONE_SEPARATORS.']+/u' : '/'.self::SPACES.'+/u';
+        $cleaned = preg_replace($spaces, '', $value);
+        if ($cleaned === null) {
+            return self::answer($answer, false, false, false, '', Reason::BadCharacters);
+        }
+        if ($cleaned === '') {
+            return $found->required ? self::answer($answer, false, false, true, '', Reason::Empty) : self::answer($answer, true, true, true, '');
+        }
+
+        return $found->kind === Kind::Phone
+            ? $this->phone($answer, $country, $telcos, $cleaned)
+            : $this->other($answer, $found, $cleaned);
+    }
+
+    /**
+     * The journeys whose source was last checked more than a year before the day, in the order of
+     * the data files.
+     *
+     * @param  string|null  $today  YYYY-MM-DD; today if null
+     * @return list<array{service: string, journey: string, date: string}>
+     *
+     * @throws InvalidArgumentException if today isn't a date
+     */
+    public function stale(?string $today = null): array
+    {
+        $today ??= date('Y-m-d');
+        $day = DateTimeImmutable::createFromFormat('!Y-m-d', $today);
+        if ($day === false || $day->format('Y-m-d') !== $today) {
+            throw new InvalidArgumentException("`{$today}` isn't a date written YYYY-MM-DD.");
+        }
+        // A year before, with 29 February going back to the 28th.
+        [$year, $month, $date] = array_map('intval', explode('-', $today));
+        $cutoff = sprintf('%04d-%02d-%02d', $year - 1, $month, $month === 2 && $date === 29 ? 28 : $date);
+
+        $stale = [];
+        foreach (Data::files() as $file) {
+            foreach ($file['services'] as $service) {
+                /** @var array<string, array{source: array{date: string}}> $journeys */
+                $journeys = $service['journeys'];
+                foreach ($journeys as $name => $journey) {
+                    if ($journey['source']['date'] < $cutoff) {
+                        $stale[] = ['service' => (string) $service['service'], 'journey' => $name, 'date' => $journey['source']['date']];
+                    }
+                }
+            }
+        }
+
+        return $stale;
+    }
+
+    /**
+     * @param  list<Warning>  $warnings
+     */
+    private static function answer(Answer $base, bool $valid, bool $complete, bool $canComplete, string $formatted, ?Reason $reason = null, array $warnings = []): Answer
+    {
+        return new Answer($base->service, $base->journey, $base->field, $valid, $complete, $canComplete, $formatted, $base->source, $reason, $warnings);
+    }
+
+    /**
+     * The kind of a field, for the validation rule's message.
+     *
+     * @internal
+     *
+     * @throws InvalidArgumentException for an unknown service, a journey it hasn't or a field the journey hasn't
+     */
+    public function kind(string $service, Journey|string $journey, string $field): Kind
+    {
+        return $this->find($service, $journey, $field)[3]->kind;
+    }
+
+    /**
+     * A service's country and entry, the journey's rules and the field.
+     *
+     * @return array{0: string, 1: array<string, mixed>, 2: array<string, mixed>, 3: Field}
+     *
+     * @throws InvalidArgumentException for an unknown service, a journey it hasn't or a field the journey hasn't
+     */
+    private function find(string $service, Journey|string $journey, string $field): array
+    {
+        [$country, $entry] = Data::service($service) ?? throw new InvalidArgumentException("There is no mobile money service `{$service}`.");
+        $journey = self::journey($journey);
+        /** @var array<string, array<string, mixed>> $journeys */
+        $journeys = $entry['journeys'];
+        $rules = $journeys[$journey->value] ?? throw new InvalidArgumentException("`{$service}` has no `{$journey->value}` journey.");
+        /** @var list<array<string, mixed>> $fields */
+        $fields = $rules['fields'];
+        $found = null;
+        foreach ($fields as $candidate) {
+            if ($candidate['name'] === $field) {
+                $found = Data::field($candidate);
+            }
+        }
+        if ($found === null) {
+            throw new InvalidArgumentException("`{$service}` {$journey->value} has no field `{$field}`.");
+        }
+
+        return [$country, $entry, $rules, $found];
+    }
+
+    private static function journey(Journey|string $journey): Journey
+    {
+        return $journey instanceof Journey
+            ? $journey
+            : Journey::tryFrom($journey) ?? throw new InvalidArgumentException("There is no journey `{$journey}`.");
+    }
+
+    /**
+     * @param  Answer  $answer  the service, journey, field and source to answer for
+     * @param  list<string>  $telcos
+     */
+    private function phone(Answer $answer, string $country, array $telcos, string $cleaned): Answer
+    {
+        if (preg_match('/^\+?[0-9]*\z/', $cleaned) !== 1) {
+            return self::answer($answer, false, false, false, $cleaned, Reason::BadCharacters);
+        }
+        $code = ltrim($this->countries->get($country)->callingCode, '+');
+        if ($cleaned[0] === '+') {
+            $digits = substr($cleaned, 1);
+            if (strlen($digits) < strlen($code)) {
+                return str_starts_with($code, $digits)
+                    ? self::answer($answer, false, false, true, $cleaned)
+                    : self::answer($answer, false, false, false, $cleaned, Reason::InvalidNumber);
+            }
+            if (! str_starts_with($digits, $code)) {
+                return self::answer($answer, false, false, false, $cleaned, Reason::InvalidNumber);
+            }
+        }
+
+        if (! $this->phone->hasMobileLength($cleaned, $country)) {
+            return $this->canGrow($cleaned, $country)
+                ? self::answer($answer, false, false, true, $cleaned)
+                : self::answer($answer, false, false, false, $cleaned, Reason::InvalidNumber);
+        }
+        if ($this->phone->isMobile($cleaned, $country)) {
+            $carrier = $this->phone->carrier($cleaned, $country, 'en');
+            $warnings = $carrier !== null && ! in_array($carrier, $telcos, true) ? [Warning::OtherTelco] : [];
+
+            return self::answer($answer, true, true, true, (string) $this->phone->format($cleaned, $country, 'E164'), null, $warnings);
+        }
+        if ($this->phone->isValid($cleaned, $country)) {
+            return self::answer($answer, false, true, $this->canGrow($cleaned, $country), $cleaned, Reason::InvalidNumber);
+        }
+
+        return self::answer($answer, true, true, true, $this->e164($cleaned, $code, $country), null, [Warning::UnknownPrefix]);
+    }
+
+    /**
+     * Whether more digits could give the length of the country's mobile numbers. It tries 1s:
+     * the Rust port reads a number of 0s differently from PHP's and Go's.
+     */
+    private function canGrow(string $cleaned, string $country): bool
+    {
+        for ($more = 1; strlen($cleaned) + $more <= self::MAX_PHONE_DIGITS + 4; $more++) {
+            if ($this->phone->hasMobileLength($cleaned.str_repeat('1', $more), $country)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * A number of mobile length that Google's data doesn't know, in E.164: the national number is
+     * what follows the calling code or the leading 0.
+     */
+    private function e164(string $cleaned, string $code, string $country): string
+    {
+        if ($cleaned[0] === '+') {
+            return $cleaned;
+        }
+        if ($cleaned[0] === '0') {
+            return '+'.$code.substr($cleaned, 1);
+        }
+        $rest = substr($cleaned, strlen($code));
+        if (str_starts_with($cleaned, $code) && $rest !== '' && $this->phone->hasMobileLength('+'.$code.$rest, $country)) {
+            return '+'.$cleaned;
+        }
+
+        return '+'.$code.$cleaned;
+    }
+
+    /**
+     * @param  Answer  $answer  the service, journey, field and source to answer for
+     */
+    private function other(Answer $answer, Field $field, string $cleaned): Answer
+    {
+        $allowed = match ($field->characters) {
+            Characters::Digits => preg_match('/^[0-9]*\z/', $cleaned) === 1,
+            Characters::LettersDigits => preg_match('/^[A-Za-z0-9]*\z/', $cleaned) === 1,
+            Characters::Any => preg_match('/\p{Cc}/u', $cleaned) === 0,
+        };
+        if (! $allowed) {
+            return self::answer($answer, false, false, false, $cleaned, Reason::BadCharacters);
+        }
+        $length = mb_strlen($cleaned, 'UTF-8');
+        if ($field->maxLength !== null && $length > $field->maxLength) {
+            return self::answer($answer, false, false, false, $cleaned, Reason::BadLength);
+        }
+        if ($field->minLength !== null && $length < $field->minLength) {
+            return self::answer($answer, false, false, true, $cleaned);
+        }
+
+        return self::answer($answer, true, true, true, $cleaned);
+    }
+}
