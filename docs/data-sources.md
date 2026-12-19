@@ -1173,3 +1173,49 @@ The terms cover transfers between e-money accounts and make you responsible for 
 ### Not checked
 
 The BCRG's register of e-money issuers.
+
+## Niger
+
+**Status:** Airtel Money, Moov Money and Wave approved by the maintainer on 2026-12-19. The sources below were read on 2026-12-19.
+
+The currency is XOF. Nigerien numbers are eight digits, with no trunk 0. The telco names are Google's: Airtel, Orange, Moov and Niger Telecoms. No provider here publishes prompts, so every field is borrowed from a sister service.
+
+### Airtel Money (`ne.airtel_money`)
+
+Provider Airtel Niger. Telco `Airtel`. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Transfert et retrait d'argent](https://www.airtel.ne/airtelmoney/transfert-argent) | Airtel Congo |
+| `buy_goods` | Buy Goods | `till` "Till number" | none documented | [Paiement marchand](https://www.airtel.ne/paiement-marchand) | Airtel Congo |
+
+- **Send money:** « Transfert d'argent vers un compte Airtel Money » (`*436*1*1*1#`) and « Transfert d'argent vers tous les réseaux » (`*436*1*3*1#`), « puis vous suivez les instructions ». Recipients without Airtel Money (« tous les réseaux au Niger sont éligibles ») get a withdrawal code, so other networks' numbers only warn.
+- **Buy Goods:** Airtel lists merchant payments in supermarkets, pharmacies, restaurants and shops. Airtel Congo is the nearest French-speaking Airtel already shipped.
+
+### Moov Money (`ne.moov_money`)
+
+Provider Moov Africa Niger. Telco `Moov`. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's phone number"; `reference` "Reference" (kind `reason`, optional) | none documented | [Moov Money](https://www.moov-africa.ne/moov-money/) | Moov Money Côte d'Ivoire |
+
+« Transfert d'argent international et national : `*157*1#` », with no prompts. Moov Niger lists only named bills (SEEN, NIGELEC, Canal+, Telestar, Haské), so there is no Buy Goods and `pay_bill` is left out.
+
+### Wave (`ne.wave`)
+
+Provider Wave Niger; the e-money issuer is Ecobank Niger, with WAVE MOBILE MONEY SA. No telcos. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Conditions Générales d'Utilisation « Wave », Niger (Ecobank)](https://www.wave.com/fr/terms_ecobank_ne/) | Wave Senegal |
+
+The terms define « Bénéficiaire » as the person receiving a Wave transfer. The label is Wave Senegal's plain "Phone number", not Wave's wording.
+
+### Not included
+
+The wallets on Google's "Orange" ranges and on Niger Telecoms: not researched yet.
+
+### Not checked
+
+The BCEAO's register of e-money issuers.
