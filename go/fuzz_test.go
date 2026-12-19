@@ -74,7 +74,12 @@ func FuzzCheck(f *testing.F) {
 		if !utf8.ValidString(answer.Formatted) {
 			fail("formatted is UTF-8")
 		}
-		if strings.IndexFunc(answer.Formatted, unicode.IsSpace) >= 0 {
+		if kind == KindName || kind == KindReason {
+			// Words keep single spaces between them, and none at either end.
+			if answer.Formatted != strings.Join(strings.FieldsFunc(answer.Formatted, unicode.IsSpace), " ") {
+				fail("words have single spaces between them")
+			}
+		} else if strings.IndexFunc(answer.Formatted, unicode.IsSpace) >= 0 {
 			fail("formatted has no spaces")
 		}
 		if answer.Valid && (!answer.Complete || !answer.CanComplete || answer.Reason != nil) {

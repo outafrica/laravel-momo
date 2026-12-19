@@ -164,6 +164,9 @@ impl Checker {
         if PHONE_ONLY.contains(&name) && (fields.len() != 1 || fields[0]["kind"] != "phone") {
             problems.push(format!("{at}: {name} has one phone field"));
         }
+        if name == "buy_goods" && journey["label"] != "Buy Goods" {
+            problems.push(format!("{at}: buy_goods is labelled Buy Goods"));
+        }
         let mut seen = HashSet::new();
         for field in fields {
             let field_name = text(&field["name"]);

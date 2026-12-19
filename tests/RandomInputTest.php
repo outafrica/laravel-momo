@@ -94,7 +94,14 @@ class RandomInputTest extends TestCase
     private function assertPromises(string $kind, Answer $answer): void
     {
         $this->assertTrue(mb_check_encoding($answer->formatted, 'UTF-8'), 'formatted is UTF-8');
-        $this->assertSame(0, preg_match('/[\p{Z}\t\n\x0B\f\r\x{85}]/u', $answer->formatted), 'formatted has no spaces');
+        if (in_array($kind, ['name', 'reason'], true)) {
+            // Words keep single spaces between them, and none at either end.
+            $words = $answer->formatted === '' ? [] : explode(' ', $answer->formatted);
+            $this->assertNotContains('', $words, 'words have single spaces between them');
+            $this->assertSame(0, preg_match('/[\p{Z}\t\n\x0B\f\r\x{85}]/u', implode('', $words)), 'words have no other spaces');
+        } else {
+            $this->assertSame(0, preg_match('/[\p{Z}\t\n\x0B\f\r\x{85}]/u', $answer->formatted), 'formatted has no spaces');
+        }
         if ($answer->valid) {
             $this->assertTrue($answer->complete && $answer->canComplete, 'valid is complete');
             $this->assertNull($answer->reason, 'valid has no reason');
@@ -146,7 +153,7 @@ class RandomInputTest extends TestCase
      */
     private function damageText(string $text): string
     {
-        $pieces = [' ', '-', '+', '(', ')', '.', '/', "\u{a0}", "\u{2028}", "\t", "\n", "\r\n", '0', '9', '254', '+254', '255', '+255', '07', 'A', 'z', 'é', 'ß', 'İ', '€', "\u{ff10}", '٣', "\0", "\u{7}", "\u{200b}", '"', "'", '<', '%', '  ', '9999999999'];
+        $pieces = [' ', '-', '+', '(', ')', '.', '/', "\u{a0}", "\u{2028}", "\t", "\n", "\r\n", '0', '9', '254', '+254', '255', '+255', '256', '+256', '07', 'A', 'z', 'é', 'ß', 'İ', '€', "\u{ff10}", '٣', "\0", "\u{7}", "\u{200b}", '"', "'", '<', '%', '  ', '9999999999'];
         for ($i = $this->random->getInt(0, 4); $i > 0; $i--) {
             $at = $text === '' ? 0 : $this->random->getInt(0, strlen($text));
             $text = match ($this->random->getInt(0, 5)) {

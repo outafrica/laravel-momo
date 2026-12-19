@@ -145,6 +145,9 @@ class DataFilesTest extends TestCase
         if (in_array($name, self::PHONE_ONLY, true) && (count($fields) !== 1 || ($fields[0]['kind'] ?? null) !== 'phone')) {
             $problems[] = "{$at}: {$name} has one phone field";
         }
+        if ($name === 'buy_goods' && ($journey['label'] ?? null) !== 'Buy Goods') {
+            $problems[] = "{$at}: buy_goods is labelled Buy Goods";
+        }
         $names = [];
         foreach ($fields as $field) {
             $field = (array) $field;

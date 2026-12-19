@@ -1,0 +1,112 @@
+{
+    "country": "UG",
+    "services": [
+        {
+            "service": "ug.mtn_momo",
+            "name": "MTN MoMo",
+            "provider": "MTN Mobile Money Uganda",
+            "telcos": [
+                "MTN"
+            ],
+            "currencies": [
+                "UGX"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's Phone Number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Reason for sending"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Uganda: Customer, Send & Receive Money. The reason follows the number and isn't said to be optional; no rule is published for it.",
+                        "url": "https://www.mtn.co.ug/momo/customer/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant Code",
+                            "characters": "digits"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Uganda: Pay with MOMO (MoMoPay). MTN calls merchant codes 6-digit; the field requires digits but no length, so a longer code is never refused.",
+                        "url": "https://www.mtn.co.ug/momo/pay-with-momo/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ug.airtel_money",
+            "name": "Airtel Money",
+            "provider": "Airtel Money Uganda",
+            "telcos": [
+                "Airtel"
+            ],
+            "currencies": [
+                "UGX"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel Money Uganda: Getting started, Send Money.",
+                        "url": "https://www.airtelmoney.ug/getting_started",
+                        "date": "2026-12-19"
+                    }
+                },
+                "pay_bill": {
+                    "label": "Pay Bill",
+                    "fields": [
+                        {
+                            "name": "business",
+                            "kind": "business_number",
+                            "required": true,
+                            "label": "Business Number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Reason"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel Money Uganda: Getting started, Bill Payment (Pay bill, Other). No rule is published for business numbers or reasons, so none is set.",
+                        "url": "https://www.airtelmoney.ug/getting_started",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}

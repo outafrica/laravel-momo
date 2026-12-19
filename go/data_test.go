@@ -210,6 +210,9 @@ func (c *checker) journeyProblems(at, name string, journey *node) []string {
 	if slices.Contains(phoneOnly, name) && (len(fields) != 1 || fields[0].get("kind").text() != "phone") {
 		problems = append(problems, at+": "+name+" has one phone field")
 	}
+	if name == "buy_goods" && journey.get("label").text() != "Buy Goods" {
+		problems = append(problems, at+": buy_goods is labelled Buy Goods")
+	}
 	seen := map[string]bool{}
 	for _, field := range fields {
 		fieldName := field.get("name").text()

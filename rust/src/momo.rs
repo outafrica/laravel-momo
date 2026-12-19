@@ -9,7 +9,8 @@ use std::sync::LazyLock;
 
 /// The country files, copies of the repository's data/. CI fails if the copies drift, and a test
 /// fails if a file is missing here.
-pub(crate) const FILES: &[&str] = &[include_str!("../data/ke.json"), include_str!("../data/tz.json")];
+pub(crate) const FILES: &[&str] =
+    &[include_str!("../data/ke.json"), include_str!("../data/tz.json"), include_str!("../data/ug.json")];
 
 /// The longest national number in Google's phone data.
 const MAX_PHONE_DIGITS: usize = 17;
@@ -273,8 +274,12 @@ pub fn check(service: &str, journey: &str, field: &str, value: &str) -> Result<A
         warnings: Vec::new(),
     };
 
-    let cleaned: String =
-        value.chars().filter(|c| !c.is_whitespace() && !(found.kind == Kind::Phone && "-.()/".contains(*c))).collect();
+    // Words keep one space between them; codes and numbers lose every space.
+    let cleaned: String = if matches!(found.kind, Kind::Name | Kind::Reason) {
+        value.split_whitespace().collect::<Vec<_>>().join(" ")
+    } else {
+        value.chars().filter(|c| !c.is_whitespace() && !(found.kind == Kind::Phone && "-.()/".contains(*c))).collect()
+    };
     if cleaned.is_empty() {
         return Ok(if found.required {
             answer(base, false, false, true, String::new(), Some(Reason::Empty), None)

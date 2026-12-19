@@ -42,7 +42,7 @@ codes! {
 
 codes! {
     /// What a field holds.
-    Kind { Phone, BusinessNumber, TillNumber, AccountReference, Name }
+    Kind { Phone, BusinessNumber, TillNumber, AccountReference, Name, Reason }
 }
 
 codes! {

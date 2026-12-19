@@ -43,10 +43,11 @@ const (
 	KindTillNumber       Kind = "till_number"
 	KindAccountReference Kind = "account_reference"
 	KindName             Kind = "name"
+	KindReason           Kind = "reason"
 )
 
 // Kinds lists every Kind, in the order of e2e/codes.json.
-var Kinds = []Kind{KindPhone, KindBusinessNumber, KindTillNumber, KindAccountReference, KindName}
+var Kinds = []Kind{KindPhone, KindBusinessNumber, KindTillNumber, KindAccountReference, KindName, KindReason}
 
 // Characters says which characters a field allows.
 type Characters string

@@ -2,6 +2,13 @@
 
 Every release is listed here, newest first.
 
+## Unreleased
+
+- Uganda: MTN MoMo and Airtel Money, each journey with the provider's own source.
+- A new field kind, `reason`, for what a payment is for, which MTN MoMo's send money and Airtel Money's pay bill in Uganda require.
+- Names and reasons keep one space between words; before, every space was removed, as from a number.
+- Every `buy_goods` journey's label is now "Buy Goods", whatever the provider calls it, so the same journey reads the same in every country.
+
 ## 0.2.0 (2026-12-19)
 
 - Tanzania: M-Pesa, Airtel Money, Mixx by Yas, HaloPesa, T-Pesa and AzamPesa, each journey with the provider's own source.

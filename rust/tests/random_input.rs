@@ -63,6 +63,8 @@ impl Random {
             "+254",
             "255",
             "+255",
+            "256",
+            "+256",
             "07",
             "A",
             "z",
@@ -131,7 +133,12 @@ fn repeat<T: std::fmt::Debug>(name: &str, mut make: impl FnMut(&mut Random) -> T
 /// The promises of docs/answers.md that every answer keeps.
 fn assert_promises(kind: Kind, answer: &Answer) {
     let f = &answer.formatted;
-    assert!(!f.chars().any(char::is_whitespace), "formatted has no spaces: {answer:?}");
+    if matches!(kind, Kind::Name | Kind::Reason) {
+        // Words keep single spaces between them, and none at either end.
+        assert_eq!(*f, f.split_whitespace().collect::<Vec<_>>().join(" "), "words have single spaces: {answer:?}");
+    } else {
+        assert!(!f.chars().any(char::is_whitespace), "formatted has no spaces: {answer:?}");
+    }
     if answer.valid {
         assert!(answer.complete && answer.can_complete && answer.reason.is_none(), "valid is complete: {answer:?}");
     } else if answer.reason.is_none() {
