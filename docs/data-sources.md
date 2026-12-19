@@ -869,3 +869,45 @@ Expresso: no wallet looked at.
 ### Not checked
 
 The Bank of Ghana's register.
+
+## Liberia
+
+**Status:** Orange Money and MTN MoMo approved by the maintainer on 2026-12-19. The sources below were read on 2026-12-19.
+
+Both wallets hold LRD and USD. Liberia's own currency is LRD, so USD options are `international`, as for DR Congo. The telco names are Google's: Orange (76x, 77) and Lonestar Cell (88, 555, 6x).
+
+Neither provider publishes the payer's prompts, so every field is borrowed from the same provider in another country, and each provider's own page is cited for the service.
+
+### Orange Money (`lr.orange_money`)
+
+Provider Orange Liberia. Telco `Orange`. Currencies LRD and USD.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient Number" | none documented | [Introducing Orange Money](https://www.orange.com.lr/en/introducing-orange-money.html) | Orange Botswana |
+| `buy_goods` | Buy Goods | `till` "Merchant Code" | none documented | [Introducing Orange Money](https://www.orange.com.lr/en/introducing-orange-money.html) | Orange Botswana |
+
+- **Send money:** `*144#`; "send or receive money ... in both USD and LRD", and "Transfer money to all networks nationwide", so other networks' numbers only warn.
+- **Buy Goods:** "payments at supermarkets and all other registered merchants".
+- **Left out:** `pay_bill`: named billers (LEC, DStv, LRA).
+
+### MTN MoMo (`lr.mtn_momo`)
+
+Provider Lonestar Cell MTN. Telco `Lonestar Cell`. Currencies LRD and USD.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's Phone Number"; `reason` "Reason for sending" (optional) | none documented | [About MoMo](https://lonestarcell.com/about-momo/) | MTN Zambia and Uganda |
+| `buy_goods` | Buy Goods | `till` "Merchant ID" | none documented | [Merchant](https://lonestarcell.com/merchant/) | MTN Congo |
+
+- **Send money:** "Transfer and receive money"; the [MoMo Tariff](https://lonestarcell.com/momo-tariff/) page says wallets are in "USD or LRD".
+- **Buy Goods:** "MoMo Pay: Pay for goods and services with MoMo".
+- **Left out:** `pay_bill`: named billers (utilities, Canal+).
+
+### Not included
+
+LIBTELCO and Connect: no wallet looked at.
+
+### Not checked
+
+The Central Bank of Liberia's register.
