@@ -19,6 +19,7 @@ Every release is listed here, newest first.
 - Lesotho: M-Pesa's send money and Buy Goods, with Vodacom RDC's fields, and EcoCash's, with EcoCash Zimbabwe's. Lesotho's numbers have no trunk 0.
 - Eswatini: MTN MoMo's send money, with MTN Zambia's fields, and Buy Goods, with MTN's retail code and a required reference; and e-Mali's send money and Buy Goods, from its customer brochure.
 - Congo (Brazzaville): MTN MoMo's send money, with MTN Zambia's fields, and Buy Goods, with MTN's merchant ID; and Airtel Money's send money and Buy Goods, with Airtel Money RDC's fields.
+- Botswana: Orange Money's send money and Buy Goods, from Orange's own steps; MyZaka's send money, with a plain phone field; and Smega's send money, from BTC's own steps.
 
 ## 0.3.0 (2026-12-19)
 

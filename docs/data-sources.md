@@ -773,3 +773,48 @@ Provider Airtel Congo. Telco `Airtel`. Currency XAF.
 ### Not checked
 
 The Bank of Central African States (BEAC) register.
+
+## Botswana
+
+**Status:** Orange Money, MyZaka and Smega approved by the maintainer on 2026-12-19. The sources below were read on 2026-12-19.
+
+Currency BWP: all three providers price in pula. The telco names are Google's: Mascom, Orange and BTC Mobile share 71 to 79, with 74 to 79 split in smaller blocks.
+
+### Orange Money (`bw.orange_money`)
+
+Provider Orange Botswana. Telco `Orange`. Currency BWP.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient Number" | none documented | [Money Transfer To Non Orange & Transfer to Orange Subscriber](https://www.orange.co.bw/en/services/money-transfer-to-non-orange-transfer-to-orange-subscriber.html) | Orange's own steps |
+| `buy_goods` | Buy Goods | `till` "Merchant Code" | none documented | [Merchant Payment "DuelaEasy"](https://www.orange.co.bw/en/merchant-payment-duelaeasy.html) | Orange's own steps |
+
+- **Send money:** `*145#`, 2, 3, Orange or Non-Orange transfer, "Enter Recipient Number". Other networks' numbers only warn.
+- **Buy Goods:** `*145#`, 5 "DuelaEasy", 1 "Pay-A-Merchant", "Enter Merchant Code".
+- **Left out:** `pay_bill`: named billers (Tati Land Board rates, BEC).
+
+### MyZaka (`bw.myzaka`)
+
+Provider Mascom. Telco `Mascom`. Currency BWP.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [MyZaka Mascom Money](https://www.mascom.bw/myzaka-money) | a plain phone field |
+
+- **Send money:** the page lists "Send & Receive Money" and fees for registered and unregistered recipients, but no prompts, and Mascom has no sister service here. As for Zimbabwe, the field is a plain phone field: **the label is not Mascom's wording**.
+- **Left out:** `buy_goods`: MyZakaPay merchant terms are linked, but no customer steps. `pay_bill`: named billers (Mascom bill, DStv, electricity).
+
+### Smega (`bw.smega`)
+
+Provider BTC. Telco `BTC Mobile`. Currency BWP.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Mobile Number" | none documented | [Smega How To](https://btc.bw/smega-how-to/) | BTC's own steps |
+
+- **Send money:** the Send Money picture: `*173#`, PIN, 2 "Money Transfer", to a Smega wallet or a non-registered number, "Enter Mobile Number" (spelt "Mobille" there).
+- **Left out:** `buy_goods`: no merchant steps. `pay_bill`: named billers (DStv, CEDA, Penrich).
+
+### Not checked
+
+The Bank of Botswana's register.

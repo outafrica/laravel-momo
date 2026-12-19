@@ -1,0 +1,112 @@
+{
+    "country": "BW",
+    "services": [
+        {
+            "service": "bw.orange_money",
+            "name": "Orange Money",
+            "provider": "Orange Botswana",
+            "telcos": [
+                "Orange"
+            ],
+            "currencies": [
+                "BWP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient Number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Botswana: Money Transfer To Non Orange & Transfer to Orange Subscriber (*145#, 2, 3, Orange or Non-Orange transfer, \"Enter Recipient Number\").",
+                        "url": "https://www.orange.co.bw/en/services/money-transfer-to-non-orange-transfer-to-orange-subscriber.html",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant Code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Botswana: Merchant Payment \"DuelaEasy\" (*145#, 5 DuelaEasy, 1 Pay-A-Merchant, \"Enter Merchant Code\").",
+                        "url": "https://www.orange.co.bw/en/merchant-payment-duelaeasy.html",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "bw.myzaka",
+            "name": "MyZaka",
+            "provider": "Mascom",
+            "telcos": [
+                "Mascom"
+            ],
+            "currencies": [
+                "BWP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Mascom: MyZaka Mascom Money (Send & Receive Money, with fees for registered and unregistered recipients). No prompts are published and Mascom has no sister service, so the field is a plain phone field; the label is not Mascom's wording.",
+                        "url": "https://www.mascom.bw/myzaka-money",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "bw.smega",
+            "name": "Smega",
+            "provider": "BTC",
+            "telcos": [
+                "BTC Mobile"
+            ],
+            "currencies": [
+                "BWP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile Number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "BTC: Smega How To, Send Money (*173#, PIN, 2 Money Transfer, to a Smega wallet or to a non-registered number, \"Enter Mobile Number\", spelt \"Mobille\" in the picture).",
+                        "url": "https://btc.bw/smega-how-to/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}

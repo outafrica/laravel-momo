@@ -195,5 +195,10 @@
     {"service": "cg.mtn_momo", "journey": "send_money", "field": "phone", "value": "05 512 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+242055123456", "warnings": ["other_telco"], "why": "an Airtel number only warns"},
     {"service": "cg.airtel_money", "journey": "send_money", "field": "phone", "value": "+242 05 512 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+242055123456", "why": "Airtel's range; the leading 0 stays after +242"},
     {"service": "cg.airtel_money", "journey": "send_money", "field": "phone", "value": "04 412 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+242044123456", "warnings": ["other_telco"], "why": "Google still names 04 Warid, so it only warns"},
-    {"service": "cg.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
+    {"service": "cg.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
+    {"service": "bw.orange_money", "journey": "send_money", "field": "phone", "value": "72 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+26772123456", "why": "Orange's range"},
+    {"service": "bw.orange_money", "journey": "send_money", "field": "phone", "value": "74 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+26774123456", "warnings": ["other_telco"], "why": "Orange sends to other networks, so a Mascom number only warns"},
+    {"service": "bw.myzaka", "journey": "send_money", "field": "phone", "value": "+267 75 412 345", "valid": true, "complete": true, "can_complete": true, "formatted": "+26775412345", "why": "a Mascom block inside 75, which is split three ways"},
+    {"service": "bw.smega", "journey": "send_money", "field": "phone", "value": "73 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+26773123456", "why": "BTC's range"},
+    {"service": "bw.orange_money", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
 ]
