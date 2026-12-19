@@ -1348,3 +1348,43 @@ Provider Airtel Gabon. Telco `Airtel`. Currency XAF.
 ### Not checked
 
 The BEAC's register of e-money issuers.
+
+## Chad
+
+**Status:** Airtel Money and Moov Money approved by the maintainer on 2026-12-20. The sources below were read on 2026-12-19 (UTC).
+
+The currency is XAF. Chadian numbers are eight digits, with no trunk 0. The telco names are Google's: Airtel, Moov and Sotel.
+
+### Airtel Money (`td.airtel_money`)
+
+Provider Airtel Tchad. Telco `Airtel`. Currency XAF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's phone number"; `reference` "Reference" (kind `reason`, required) | none documented | [Comment utiliser Airtel Money?](https://www.airtel.td/airtelmoney/howItWork) | Airtel Tchad |
+| `buy_goods` | Buy Goods | `shop` "Shop code" (kind `phone`); `reference` "Reference" (kind `reason`, required) | none documented | [Comment utiliser Airtel Money?](https://www.airtel.td/airtelmoney/howItWork) | Airtel Tchad |
+
+- **Send money:** « Taper : \*436# … Choisir le sous menu 4 : « Envoyer Argent » Choisir 1 : « National » … Dans le sous menu « Entrer numéro », saisir le numéro de téléphone du bénéficiaire. … Dans le sous menu « Entrer Référence », saisir le motif de la transaction. »
+- **Buy Goods:** « Choisir le sous menu 6 « Biens et Services » « Entrer Code Boutique ». Saisir le numéro de téléphone de la boutique. … « Entrer Référence ». Saisir le motif de la transaction. » Since the shop code is the shop's phone number, it is checked as one.
+
+### Moov Money (`td.moov_money`)
+
+Provider Moov Africa Tchad. Telco `Moov`. Currency XAF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's phone number"; `reference` "Reference" (kind `reason`, optional) | none documented | [Transfert d'argent national](https://moov-africa.td/moov-money/transfert-dargent-national/) | Moov Money Côte d'Ivoire |
+| `buy_goods` | Buy Goods | `merchant` "Merchant number" (kind `phone`); `reference` "Reference" (kind `reason`, optional) | none documented | [Paiement Marchand](https://moov-africa.td/moov-money/paiement-marchand/) | Moov Money Bénin |
+
+- **Send money:** « Envoyez de l'argent à tout moment depuis votre téléphone à un autre utilisateur Moov Money au Tchad », with « Transfert direct entre comptes Moov Money actifs ». No prompts are published.
+- **Buy Goods:** « Payez facilement vos achats dans les commerces et services partenaires grâce à votre solde Moov Money ». No prompts are published, so the fields are Moov Bénin's; the reference is optional because Moov Tchad doesn't say it asks for one.
+
+### Not included
+
+- Sotel's wallet: not researched yet.
+- Wave: its terms list no Chad issuer.
+- Named billers (SNE, Canal+): `pay_bill` is left out.
+
+### Not checked
+
+The BEAC's register of e-money issuers.

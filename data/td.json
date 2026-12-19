@@ -1,0 +1,123 @@
+{
+    "country": "TD",
+    "services": [
+        {
+            "service": "td.airtel_money",
+            "name": "Airtel Money",
+            "provider": "Airtel Tchad",
+            "telcos": [
+                "Airtel"
+            ],
+            "currencies": [
+                "XAF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's phone number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel Tchad: Comment utiliser Airtel Money?, Transfert d'argent (*436# « Envoyer Argent » « National »: « Entrer numéro », saisir le numéro de téléphone du bénéficiaire; « Entrer Référence », saisir le motif de la transaction).",
+                        "url": "https://www.airtel.td/airtelmoney/howItWork",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "shop",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Shop code"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel Tchad: Comment utiliser Airtel Money?, Paiements des biens et services (« Biens et Services »: « Entrer Code Boutique ». Saisir le numéro de téléphone de la boutique; « Entrer Référence »).",
+                        "url": "https://www.airtel.td/airtelmoney/howItWork",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "td.moov_money",
+            "name": "Moov Money",
+            "provider": "Moov Africa Tchad",
+            "telcos": [
+                "Moov"
+            ],
+            "currencies": [
+                "XAF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's phone number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Moov Africa Tchad: Transfert d'argent national (« Envoyez de l'argent … à un autre utilisateur Moov Money au Tchad »). No prompts are published, so the fields are Moov Money Côte d'Ivoire's.",
+                        "url": "https://moov-africa.td/moov-money/transfert-dargent-national/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Merchant number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Moov Africa Tchad: Paiement Marchand (« Payez facilement vos achats dans les commerces et services partenaires grâce à votre solde Moov Money »). No prompts are published, so the fields are Moov Money Bénin's, with the reference optional.",
+                        "url": "https://moov-africa.td/moov-money/paiement-marchand/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
