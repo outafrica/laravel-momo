@@ -9,8 +9,12 @@ use std::sync::LazyLock;
 
 /// The country files, copies of the repository's data/. CI fails if the copies drift, and a test
 /// fails if a file is missing here.
-pub(crate) const FILES: &[&str] =
-    &[include_str!("../data/ke.json"), include_str!("../data/tz.json"), include_str!("../data/ug.json")];
+pub(crate) const FILES: &[&str] = &[
+    include_str!("../data/ke.json"),
+    include_str!("../data/tz.json"),
+    include_str!("../data/ug.json"),
+    include_str!("../data/rw.json"),
+];
 
 /// The longest national number in Google's phone data.
 const MAX_PHONE_DIGITS: usize = 17;

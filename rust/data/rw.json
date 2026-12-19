@@ -1,0 +1,107 @@
+{
+    "country": "RW",
+    "services": [
+        {
+            "service": "rw.mtn_momo",
+            "name": "MTN MoMo",
+            "provider": "Mobile Money Rwanda",
+            "telcos": [
+                "MTN"
+            ],
+            "currencies": [
+                "RWF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's Phone Number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reason for sending"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Rwanda: MoMo Tarrifs, Sending Money (P2P on-net, receiving is free). MTN Rwanda publishes no prompts, so the fields are MTN Uganda's send money; its reason is optional here, as nothing in Rwanda shows it.",
+                        "url": "https://www.mtn.co.rw/momo-tarrif/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant Code",
+                            "characters": "digits"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Rwanda: half-year results (682,000 active MoMoPay merchants, paid by MoMoPay code). MTN Rwanda publishes no payer steps, so the field is MTN Uganda's MoMoPay: digits, no length.",
+                        "url": "https://www.mtn.co.rw/newsabout/mtn-rwandacell-plc-half-year-financial-results/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "rw.airtel_money",
+            "name": "Airtel Money",
+            "provider": "Airtel Money Rwanda",
+            "telcos": [
+                "Airtel"
+            ],
+            "currencies": [
+                "RWF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel Money Rwanda: FAQs (send to Airtel Money customers and other networks in Rwanda). No prompts for Rwanda are published, so the field is Airtel Uganda's send money.",
+                        "url": "https://airtelmoney.rw/faq",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code",
+                            "characters": "digits"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel Money Rwanda: FAQs, Merchant Payment (Pay Business, Enter the Merchant code). The steps are Tigo Cash's *500# menu; Airtel now also advertises *182*8*1#. No code length is published, so none is set.",
+                        "url": "https://airtelmoney.rw/faq",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}

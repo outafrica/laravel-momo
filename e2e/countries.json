@@ -1,8 +1,8 @@
 [
-    {"journey": "send_money", "countries": ["KE", "TZ", "UG"]},
-    {"journey": "top_up", "countries": ["KE"], "why": "no Tanzanian or Ugandan provider documents top up"},
+    {"journey": "send_money", "countries": ["KE", "RW", "TZ", "UG"]},
+    {"journey": "top_up", "countries": ["KE"], "why": "no Tanzanian, Ugandan or Rwandan provider documents top up"},
     {"journey": "pay_business_phone", "countries": ["KE"]},
     {"journey": "pay_bill", "countries": ["KE", "TZ", "UG"]},
-    {"journey": "buy_goods", "countries": ["KE", "TZ", "UG"]},
+    {"journey": "buy_goods", "countries": ["KE", "RW", "TZ", "UG"]},
     {"journey": "pay_rent", "error": true}
 ]

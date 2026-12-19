@@ -6,6 +6,8 @@ A source must be the provider's own published document: its website, terms, deve
 
 Where a provider documents no rule for a field, the entry uses the loosest rule its documents allow, usually none, so a real payment is never refused because a rule was guessed.
 
+Where a provider's own pages show a service works but don't publish its prompts, the journey takes its fields from the same provider's journey in a country already listed, unless what the new country does publish differs: the maintainer's rule of 2026-12-19. Its source is still the new country's own page that shows the service, and the source's note names the journey the fields come from.
+
 Every `buy_goods` journey's label is "Buy Goods", whatever the provider calls it, so apps show the same journey the same way: the maintainer's decision on 2026-12-19. The tables below keep each provider's own name for it, so payers' menus can be matched to it.
 
 ## Kenya
@@ -216,3 +218,46 @@ Airtel Uganda's Airtel Money site is [airtelmoney.ug](https://www.airtelmoney.ug
 - **Lyca Money:** not launched. LycaMobile's site documents no mobile money service.
 - **M-Sente (UTL):** no current UTL page documents it.
 - **Africell Money:** Africell left Uganda in 2021.
+
+## Rwanda
+
+**Status:** MTN MoMo and Airtel Money approved by the maintainer on 2026-12-19, under the rule above: neither provider publishes the prompts for sending money in Rwanda, and MTN publishes none for MoMoPay, so those journeys take their fields from Uganda's. Every source below was read on 2026-12-19: first in Claude's built-in browser, then again in the maintainer's Chrome, which reached airtelmoney.rw where the first browser couldn't.
+
+The telco names are those Google's phone data gives Rwanda's numbers: Airtel (072, 073), KtRN (077) and MTN (078, 079).
+
+### MTN MoMo (`rw.mtn_momo`)
+
+Provider Mobile Money Rwanda, "MTN Rwanda's FinTech subsidiary". Telco `MTN`. Currency RWF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send money | `phone` "Recipient's Phone Number"; `reason` "Reason for sending", optional | none documented | [MoMo Tarrifs](https://www.mtn.co.rw/momo-tarrif/) | MTN Uganda's `send_money` |
+| `buy_goods` | MoMoPay | `till` "Merchant Code", digits | none documented | [Half-year results](https://www.mtn.co.rw/newsabout/mtn-rwandacell-plc-half-year-financial-results/) | MTN Uganda's `buy_goods` |
+
+- **Send money:** the tariffs say "Fees per transfer, paid by the sender. Receiving money is free.", with a column for sending to MTN numbers and one for other wallets or banks via eKash. The [MoMo App](https://www.mtn.co.rw/momo-app/) page has "Send money" as a heading, with no steps.
+- **Reason:** MTN Uganda asks for one, but nothing in Rwanda shows it, so it is optional here and a payer is never held up by a prompt Rwanda may not have.
+- **MoMoPay:** MTN's half-year results count 682,000 active merchants, and its news says customers pay "via their MoMoPay codes". The [MoMo Pay FAQs](https://www.mtn.co.rw/helppersonal/momo-pay/) cover only fees. No code length is published, so the field requires digits but no length.
+- **Left out:** `pay_bill` (the MoMo App's billers, RRA, WASAC, REG and Startimes, are picked from a menu, with an account or meter number); `pay_business_phone` and `top_up` (nothing found).
+
+### Airtel Money (`rw.airtel_money`)
+
+Provider Airtel Money Rwanda. Telco `Airtel`. Currency RWF.
+
+Airtel Rwanda's Airtel Money site is [airtelmoney.rw](https://airtelmoney.rw/), linked from airtel.co.rw's "AIRTEL MONEY" menu. Its FAQ still covers Tigo Cash, which merged into Airtel.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send money | `phone` "Phone number" | none documented | [FAQs](https://airtelmoney.rw/faq); [About Airtel Money](https://airtelmoney.rw/about_airtelmoney) | Airtel Uganda's `send_money` |
+| `buy_goods` | Merchant Payment, "Pay Business" | `till` "Merchant code", digits | none documented | [FAQs](https://airtelmoney.rw/faq), 8. Merchant Payment | Rwanda's own steps |
+
+- **Send money:** money can go "to other Airtel Money/Tigo Cash customers and other networks in Rwanda". The only steps with a recipient prompt are for sending to Tanzania or Congo, so the field is Airtel Uganda's.
+- **Merchant payment:** "Dial *500#", "Select Option 4: Payments", "Select Option 2: Pay Business", "Enter the Merchant code", "Enter Amount", "Enter Pin". `*500#` is Tigo Cash's menu; airtel.co.rw now advertises `*182*8*1#` for paying merchants. Only the prompt is used. No code length is published, so none is set.
+- **Left out:** `pay_bill` (billers are picked from a menu, "Choose your Biller", then a reference: Airtel Uganda's typed business number doesn't carry over); `pay_business_phone` and `top_up` (nothing found).
+
+### Other networks
+
+Both providers say money can go to other networks. Each service keeps its telco, so another network's number, including KtRN's, gets the `other_telco` warning. It never blocks.
+
+### Not checked
+
+KtRN as a mobile money provider; the National Bank of Rwanda's list of licensed payment service providers.
