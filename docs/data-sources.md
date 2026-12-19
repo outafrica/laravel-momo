@@ -1018,3 +1018,51 @@ Provider Wave Digital Finance. No telcos: Wave is an app, not a network, so no n
 ### Not checked
 
 The BCEAO's register of e-money issuers.
+
+## Côte d'Ivoire
+
+**Status:** Moov Money, Orange Money and Wave approved by the maintainer on 2026-12-19. The sources below were read on 2026-12-19.
+
+The currency is XOF. Ivorian numbers are ten digits, and the leading 0 stays after +225. The telco names are Google's: Orange (07), MTN (05) and Moov (01). Field labels are in English, with the French quoted below.
+
+### Moov Money (`ci.moov_money`)
+
+Provider Moov Africa Côte d'Ivoire. Telco `Moov`. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source |
+|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's phone number"; `reference` "Reference" (kind `reason`, optional) | none documented | [Ouvrir un compte Moov Money, FAQ](https://www.moov-africa.ci/moov-money/ouvrir-un-compte-moov-money/) |
+
+- **Send money:** two menus. `*155#`, (1) transfert, « Entrez le numéro de téléphone du destinataire », the amount, « Attribuez une référence à votre transfert », the PIN. Or `*155#`, 2, to any national number, « Entrer le numéro mobile du bénéficiaire », the amount, the PIN, with no reference; a recipient without Moov Money gets a withdrawal code by SMS. So the reference is optional, and other networks' numbers only warn.
+- **No Buy Goods:** Moov's merchant pages are about becoming a merchant and Green Pay, with no customer prompt.
+- **Left out:** `pay_bill`: named billers (CIE, SODECI, TV).
+
+### Orange Money (`ci.orange_money`)
+
+Provider Orange Côte d'Ivoire. Telco `Orange`. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's number" | none documented | [Orange Money dans Max it](https://www.orange.ci/fr/max-it/orange-money/transferts-depots.html) | Orange RDC |
+| `buy_goods` | Buy Goods | `till` "Merchant Code" | none documented | [Les services de paiement Orange Money](https://www.orange.ci/fr/services-de-paiement-om.html) | Orange Sierra Leone |
+
+- **Send money:** « Transfère de l'argent facilement à tes proches disposant d'un compte Orange Money ». No prompts are published, so the field is Orange RDC's. The page names Orange Money accounts as recipients, so other networks' numbers warn.
+- **Buy Goods:** « Paiement marchand : … le paiement de vos achats chez nos marchands agréés ». The field is Orange Sierra Leone's. Orange's [merchant page](https://www.orange.ci/fr/max-it/orange-money/qr-code-paiement-marchand.html) shows paying by QR code in Max it, not typing a code; the typed field is borrowed, as the maintainer approved.
+
+### Wave (`ci.wave`)
+
+Provider Wave Côte d'Ivoire; the e-money issuer is UBA Côte d'Ivoire. No telcos. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Conditions Générales d'Utilisation « Wave », Côte d'Ivoire](https://www.wave.com/fr/terms_uba_ci/) | Wave Senegal |
+
+The terms define « Bénéficiaire » as in Senegal. The label is Wave Senegal's plain "Phone number", not Wave's wording.
+
+### Not included
+
+MTN MoMo: mtn.ci answered with a Cloudflare 522 (the server timed out). Recheck later.
+
+### Not checked
+
+The BCEAO's register of e-money issuers.

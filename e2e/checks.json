@@ -220,5 +220,10 @@
     {"service": "sn.orange_money", "journey": "send_money", "field": "phone", "value": "77 123 45 67", "valid": true, "complete": true, "can_complete": true, "formatted": "+221771234567", "why": "Orange's range; Senegalese numbers have no trunk 0"},
     {"service": "sn.orange_money", "journey": "send_money", "field": "phone", "value": "76 123 45 67", "valid": true, "complete": true, "can_complete": true, "formatted": "+221761234567", "warnings": ["other_telco"], "why": "Orange Money is interoperable, so a Yas number only warns"},
     {"service": "sn.wave", "journey": "send_money", "field": "phone", "value": "+221 76 123 45 67", "valid": true, "complete": true, "can_complete": true, "formatted": "+221761234567", "why": "Wave is not tied to a network, so no number warns"},
-    {"service": "sn.orange_money", "journey": "buy_goods", "field": "till", "value": "123456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
+    {"service": "sn.orange_money", "journey": "buy_goods", "field": "till", "value": "123456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
+    {"service": "ci.moov_money", "journey": "send_money", "field": "phone", "value": "01 01 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+2250101123456", "why": "Moov's range; the leading 0 stays after +225"},
+    {"service": "ci.moov_money", "journey": "send_money", "field": "phone", "value": "+225 07 07 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+2250707123456", "warnings": ["other_telco"], "why": "Moov sends to any national number, so an Orange number only warns"},
+    {"service": "ci.moov_money", "journey": "send_money", "field": "reference", "value": "", "valid": true, "complete": true, "can_complete": true, "formatted": "", "why": "the reference is optional: Moov's second menu doesn't ask for it"},
+    {"service": "ci.wave", "journey": "send_money", "field": "phone", "value": "05 05 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+2250505123456", "why": "Wave is not tied to a network, so an MTN number doesn't warn"},
+    {"service": "ci.orange_money", "journey": "buy_goods", "field": "till", "value": "123456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
 ]

@@ -25,6 +25,7 @@ Every release is listed here, newest first.
 - Sierra Leone: Orange Money's send money and Buy Goods, from Orange's own steps, and Afrimoney's send money with Afrimoney Gambia's field, in SLE.
 - The Gambia: Afrimoney's send money, from Africell's own steps, in GMD.
 - Senegal: Orange Money's send money and Buy Goods, with Orange RDC's and Orange Sierra Leone's fields, and Wave's send money with a plain phone field, in XOF.
+- Côte d'Ivoire: Moov Money's send money, from Moov's own steps, Orange Money's send money and Buy Goods with Orange's fields from other countries, and Wave's send money with Wave Senegal's field, in XOF.
 
 ## 0.3.0 (2026-12-19)
 
