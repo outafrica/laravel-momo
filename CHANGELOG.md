@@ -23,6 +23,7 @@ Every release is listed here, newest first.
 - Ghana: MTN MoMo's send money, with MTN's required reference, and Buy Goods, with MTN Congo's field; Telecel Cash's send money, with its required reference; and AT Money's send money, with a plain phone field. Telecel's and AT's wording comes from search results, as their sites could not be read.
 - Liberia: Orange Money's send money and Buy Goods, with Orange Botswana's fields, and MTN MoMo's send money and Buy Goods, with MTN Zambia's and MTN Congo's fields, in LRD and USD.
 - Sierra Leone: Orange Money's send money and Buy Goods, from Orange's own steps, and Afrimoney's send money with Afrimoney Gambia's field, in SLE.
+- The Gambia: Afrimoney's send money, from Africell's own steps, in GMD.
 
 ## 0.3.0 (2026-12-19)
 

@@ -949,3 +949,33 @@ Provider Africell Sierra Leone. Telco `Africell`. Currency SLE.
 ### Not checked
 
 The Bank of Sierra Leone's register.
+
+## The Gambia
+
+**Status:** Afrimoney approved by the maintainer on 2026-12-19. The sources below were read on 2026-12-19.
+
+The currency is GMD. Gambian numbers are seven digits with no trunk 0. The telco names are Google's: Africell (2, 7, 40, 41, 45), QCell (3, 50 to 54, 58, 59), Comium (6, 84 to 87) and Gamcel (9, 899).
+
+### Afrimoney (`gm.afrimoney`)
+
+Provider Africell Gambia. Telco `Africell`. Currency GMD.
+
+| Journey | Label | Fields | Lookups | Source |
+|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Receiver's number" | none documented | [Send Money](https://www.africell.gm/afribundles/send-money/) |
+
+- **Send money:** `*777#`, 1 Send Money, 1 Send to mobile user, "Enter the receiver's number", then the amount. The page says sending works "whether the recipient has an Afrimoney account or not" (they withdraw with a secret code), so other networks' numbers only warn.
+- **No Buy Goods:** Afrimoney's [Services](https://www.africell.gm/afrimoney/services/) list no merchant payment.
+- **Left out:** `pay_bill`: Cash Power is a named biller. Bank transfers are not a mobile money field.
+
+This journey is also the source of Sierra Leone's Afrimoney field.
+
+### Not included
+
+- QCell's QMoney: qcell.gm did not answer.
+- Wave: wave.com's English page doesn't mention The Gambia or publish prompts.
+- Comium and Gamcel: no wallet looked at.
+
+### Not checked
+
+The Central Bank of The Gambia's register.

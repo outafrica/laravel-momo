@@ -214,5 +214,7 @@
     {"service": "sl.orange_money", "journey": "send_money", "field": "phone", "value": "076 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+23276123456", "why": "Orange's range"},
     {"service": "sl.orange_money", "journey": "send_money", "field": "phone", "value": "077 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+23277123456", "warnings": ["other_telco"], "why": "Orange sends to other networks, so an Africell number only warns"},
     {"service": "sl.afrimoney", "journey": "send_money", "field": "phone", "value": "+232 88 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+23288123456", "why": "Africell's 88 range; the trunk 0 is dropped after +232"},
-    {"service": "sl.orange_money", "journey": "buy_goods", "field": "till", "value": "12345", "valid": true, "complete": true, "can_complete": true, "formatted": "12345"}
+    {"service": "sl.orange_money", "journey": "buy_goods", "field": "till", "value": "12345", "valid": true, "complete": true, "can_complete": true, "formatted": "12345"},
+    {"service": "gm.afrimoney", "journey": "send_money", "field": "phone", "value": "770 1234", "valid": true, "complete": true, "can_complete": true, "formatted": "+2207701234", "why": "Africell's range; Gambian numbers have no trunk 0"},
+    {"service": "gm.afrimoney", "journey": "send_money", "field": "phone", "value": "+220 310 1234", "valid": true, "complete": true, "can_complete": true, "formatted": "+2203101234", "warnings": ["other_telco"], "why": "Afrimoney sends to people without an account, so a QCell number only warns"}
 ]
