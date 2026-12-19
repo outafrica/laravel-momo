@@ -329,7 +329,8 @@ func checkPhone(base Answer, country string, telcos []string, cleaned string) An
 	if mobile, _ := countryutils.IsMobilePhone(cleaned, country); mobile {
 		formatted, _ := countryutils.FormatPhone(cleaned, country, countryutils.E164)
 		carrier, _ := countryutils.Carrier(cleaned, country, "en")
-		if carrier != "" && !slices.Contains(telcos, carrier) {
+		// A service with no telcos, such as AzamPesa, takes numbers of every network.
+		if len(telcos) > 0 && carrier != "" && !slices.Contains(telcos, carrier) {
 			return answer(base, true, true, true, formatted, WarningOtherTelco)
 		}
 		return answer(base, true, true, true, formatted)

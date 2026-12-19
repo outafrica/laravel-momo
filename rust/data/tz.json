@@ -1,0 +1,319 @@
+{
+    "country": "TZ",
+    "services": [
+        {
+            "service": "tz.mpesa",
+            "name": "M-Pesa",
+            "provider": "Vodacom Tanzania",
+            "telcos": [
+                "Vodacom"
+            ],
+            "currencies": [
+                "TZS"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Enter phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Vodacom: M-Pesa Customer Guide 2022, Edition 3. It tells payers to confirm the recipient's name but doesn't say the name is shown, so no name check is set.",
+                        "url": "https://vodacom.co.tz/uploads/CUSTOMER_EN_eb1ec50414.pdf",
+                        "date": "2026-12-18"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Lipa Kwa Simu",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Lipa Number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Vodacom: Lipa Kwa Simu. No length or characters are published for Lipa numbers, so none are set.",
+                        "url": "https://vodacom.co.tz/lipa-kwa-simu",
+                        "date": "2026-12-18"
+                    }
+                }
+            }
+        },
+        {
+            "service": "tz.airtel_money",
+            "name": "Airtel Money",
+            "provider": "Airtel Money Tanzania",
+            "telcos": [
+                "Airtel"
+            ],
+            "currencies": [
+                "TZS"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone Number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel: Smart Banking with Airtel Money, the \"Send to Phone Number\" menu option",
+                        "url": "https://www.airtel.co.tz/airtelmoney/howItWork",
+                        "date": "2026-12-18"
+                    }
+                },
+                "pay_bill": {
+                    "label": "Make Payment",
+                    "fields": [
+                        {
+                            "name": "business",
+                            "kind": "business_number",
+                            "required": true,
+                            "label": "Business Number"
+                        },
+                        {
+                            "name": "account",
+                            "kind": "account_reference",
+                            "required": true,
+                            "label": "Reference Number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel: Lipa Ada kwa Airtel Money, the school fees page. No length or characters are published for business or reference numbers, so none are set.",
+                        "url": "https://www.airtel.co.tz/lipa-ada-kwa-airtel-money",
+                        "date": "2026-12-18"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Lipa Kwa Simu",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Airtel Pay Number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel: Lipa kwa simu mitandao yote. No length or characters are published for pay numbers, so none are set.",
+                        "url": "https://www.airtel.co.tz/LIPA-KWA-SIMU-MITANDAO-YOTE",
+                        "date": "2026-12-18"
+                    }
+                }
+            }
+        },
+        {
+            "service": "tz.mixx",
+            "name": "Mixx by Yas",
+            "provider": "Yas",
+            "telcos": [
+                "Yas"
+            ],
+            "currencies": [
+                "TZS"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Receiver number"
+                        }
+                    ],
+                    "lookups": [
+                        "name_check"
+                    ],
+                    "source": {
+                        "name": "Mixx by Yas: Send and receive money. The Super App shows the receiver's name.",
+                        "url": "https://mixx.co.tz/consumers/send-and-receive-money-with-mixx-by-yas/",
+                        "date": "2026-12-18"
+                    }
+                },
+                "pay_bill": {
+                    "label": "Pay Bills",
+                    "fields": [
+                        {
+                            "name": "business",
+                            "kind": "business_number",
+                            "required": true,
+                            "label": "Business Number",
+                            "characters": "digits"
+                        },
+                        {
+                            "name": "account",
+                            "kind": "account_reference",
+                            "required": true,
+                            "label": "Reference Number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Mixx by Yas: Bill payments. Business numbers are \"6 digits\"; only digits are required, so a real payment isn't refused if Mixx lengthens them.",
+                        "url": "https://mixx.co.tz/consumers/bill-payments/",
+                        "date": "2026-12-18"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Lipa Kwa Simu",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Mixx by Yas: Lipa Kwa Simu. No length or characters are published for merchant numbers, so none are set.",
+                        "url": "https://mixx.co.tz/consumers/lipa-kwa-simu-for-consumer/",
+                        "date": "2026-12-18"
+                    }
+                }
+            }
+        },
+        {
+            "service": "tz.halopesa",
+            "name": "HaloPesa",
+            "provider": "Viettel Ecommerce Limited",
+            "telcos": [
+                "Viettel"
+            ],
+            "currencies": [
+                "TZS"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send to HaloPesa",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "HaloPesa: services, the send money menu. It names no prompt for the number.",
+                        "url": "https://www.halopesa.co.tz/services",
+                        "date": "2026-12-18"
+                    }
+                }
+            }
+        },
+        {
+            "service": "tz.tpesa",
+            "name": "T-Pesa",
+            "provider": "TTCL",
+            "telcos": [
+                "Tanzania Telecom"
+            ],
+            "currencies": [
+                "TZS"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient Mobile Number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "TTCL: Getting started with T-PESA",
+                        "url": "https://www.ttcl.co.tz/get-started-t-pesa",
+                        "date": "2026-12-18"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Lipa kwa T-PESA",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Lipa number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "TTCL: Lipa kwa T-PESA. No length or characters are published for Lipa numbers, so none are set.",
+                        "url": "https://www.ttcl.co.tz/t-pesa-lipa",
+                        "date": "2026-12-18"
+                    }
+                }
+            }
+        },
+        {
+            "service": "tz.azampesa",
+            "name": "AzamPesa",
+            "provider": "AzamPesa Tanzania Limited",
+            "telcos": [],
+            "currencies": [
+                "TZS"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's AzamPesa registered number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "AzamPesa: Send & withdraw money. AzamPesa isn't tied to a mobile network, so it has no telcos.",
+                        "url": "https://azampesa.co.tz/en/sending-cash-out",
+                        "date": "2026-12-18"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Lipa Hapa",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "AzamPesa Lipa Number"
+                        }
+                    ],
+                    "lookups": [
+                        "name_check"
+                    ],
+                    "source": {
+                        "name": "AzamPesa: Lipa Hapa. The payer verifies the business name. No length or characters are published for Lipa numbers, so none are set.",
+                        "url": "https://azampesa.co.tz/en/lipa-hapa-na-azampesa",
+                        "date": "2026-12-18"
+                    }
+                }
+            }
+        }
+    ]
+}

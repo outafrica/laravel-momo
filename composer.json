@@ -12,7 +12,7 @@
     "require": {
         "php": "^8.3",
         "illuminate/support": "^12.0 || ^13.0",
-        "outafrica/laravel-country-utils": "^0.3.0"
+        "outafrica/laravel-country-utils": "^0.3.1"
     },
     "require-dev": {
         "orchestra/testbench": "^10.0 || ^11.0",

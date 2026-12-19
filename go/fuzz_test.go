@@ -49,7 +49,7 @@ func fieldsOf(f *testing.F) ([]fieldOf, []string) {
 	return fields, values
 }
 
-var validE164 = regexp.MustCompile(`^\+254[0-9]{6,17}$`)
+var validE164 = regexp.MustCompile(`^\+[1-9][0-9]{6,19}$`)
 
 func FuzzCheck(f *testing.F) {
 	fields, values := fieldsOf(f)
@@ -101,7 +101,19 @@ func FuzzCheck(f *testing.F) {
 // mustOptions gives the options of a field's journey in its country's own currency.
 func mustOptions(t *testing.T, at fieldOf) []PaymentOption {
 	t.Helper()
-	options, err := Options("KE", "KES", Journey(at.journey))
+	// The service's code starts with its country; its data file names the currency.
+	country, _, _ := strings.Cut(at.service, ".")
+	data, err := os.ReadFile("../data/" + country + ".json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var file struct {
+		Services []struct{ Currencies []string }
+	}
+	if err := json.Unmarshal(data, &file); err != nil {
+		t.Fatal(err)
+	}
+	options, err := Options(strings.ToUpper(country), file.Services[0].Currencies[0], Journey(at.journey))
 	if err != nil {
 		t.Fatal(err)
 	}

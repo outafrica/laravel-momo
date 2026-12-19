@@ -61,6 +61,8 @@ impl Random {
             "9",
             "254",
             "+254",
+            "255",
+            "+255",
             "07",
             "A",
             "z",
@@ -146,8 +148,11 @@ fn assert_promises(kind: Kind, answer: &Answer) {
         assert!(answer.valid && kind == Kind::Phone, "warnings only on valid phone numbers: {answer:?}");
     }
     if answer.valid && kind == Kind::Phone {
-        let digits = f.strip_prefix("+254").unwrap_or_default();
-        assert!((6..=17).contains(&digits.len()) && digits.bytes().all(|b| b.is_ascii_digit()), "E.164: {answer:?}");
+        let digits = f.strip_prefix('+').unwrap_or_default();
+        assert!(
+            (7..=20).contains(&digits.len()) && !digits.starts_with('0') && digits.bytes().all(|b| b.is_ascii_digit()),
+            "E.164: {answer:?}"
+        );
     }
 }
 
@@ -161,7 +166,12 @@ fn samples() -> Vec<(String, String, String, Kind, String)> {
         .filter(|case| case["error"] != Value::Bool(true))
         .map(|case| {
             let text = |key: &str| case[key].as_str().unwrap().to_owned();
-            let kind = options("KE", "KES", &text("journey"))
+            // The service's code starts with its country; its data file names the currency.
+            let country = text("service").split('.').next().unwrap().to_owned();
+            let file = format!("{}/data/{country}.json", env!("CARGO_MANIFEST_DIR"));
+            let data: Value = serde_json::from_str(&std::fs::read_to_string(file).unwrap()).unwrap();
+            let currency = data["services"][0]["currencies"][0].as_str().unwrap().to_owned();
+            let kind = options(&country.to_uppercase(), &currency, &text("journey"))
                 .unwrap()
                 .into_iter()
                 .filter(|option| option.service == text("service"))

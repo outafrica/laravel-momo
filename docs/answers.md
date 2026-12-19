@@ -88,7 +88,7 @@ The service's country and telcos decide, through laravel-country-utils (Google's
 2. A number written with `+` must go on with the country's calling code. While what is typed is still the start of the code, such as `+25` for Kenya, it can complete. Once it isn't: `invalid_number`, and it can't complete.
 3. **Not yet the length of the country's mobile numbers:** if more digits could give that length, it can complete and has no reason. If not: `invalid_number`.
 4. **The length of the country's mobile numbers** is complete, then:
-   - a valid mobile number is valid, in E.164. If Google's data gives it to a telco that isn't one of the service's, the warning is `other_telco`. A number with no telco in the data gets no warning;
+   - a valid mobile number is valid, in E.164. If Google's data gives it to a telco that isn't one of the service's, the warning is `other_telco`. A number with no telco in the data gets no warning, and nor does any number for a service with no telcos, such as AzamPesa, which takes every network's numbers;
    - a valid number that isn't mobile, such as a landline or toll-free number: `invalid_number`;
    - not a valid number, so a range Google's data doesn't have yet: valid, with the warning `unknown_prefix`, in E.164 too.
 

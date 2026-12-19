@@ -9,7 +9,7 @@ use std::sync::LazyLock;
 
 /// The country files, copies of the repository's data/. CI fails if the copies drift, and a test
 /// fails if a file is missing here.
-pub(crate) const FILES: &[&str] = &[include_str!("../data/ke.json")];
+pub(crate) const FILES: &[&str] = &[include_str!("../data/ke.json"), include_str!("../data/tz.json")];
 
 /// The longest national number in Google's phone data.
 const MAX_PHONE_DIGITS: usize = 17;
@@ -338,7 +338,8 @@ fn check_phone(base: Answer, country: &str, telcos: &[String], cleaned: String) 
     if phone::is_mobile(&cleaned, Some(country)).unwrap_or(false) {
         let formatted = phone::format(&cleaned, Some(country), phone::Format::E164).ok().flatten().unwrap_or_default();
         let carrier = phone::carrier(&cleaned, Some(country), Some("en")).ok().flatten();
-        let warning = carrier.filter(|name| !telcos.contains(name)).map(|_| Warning::OtherTelco);
+        // A service with no telcos, such as AzamPesa, takes numbers of every network.
+        let warning = carrier.filter(|name| !telcos.is_empty() && !telcos.contains(name)).map(|_| Warning::OtherTelco);
         return answer(base, true, true, true, formatted, None, warning);
     }
     if phone::is_valid(&cleaned, Some(country)).unwrap_or(false) {
