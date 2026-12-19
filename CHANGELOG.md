@@ -2,7 +2,7 @@
 
 Every release is listed here, newest first.
 
-## Unreleased
+## 0.2.0 (2026-12-19)
 
 - Tanzania: M-Pesa, Airtel Money, Mixx by Yas, HaloPesa, T-Pesa and AzamPesa, each journey with the provider's own source.
 - A service with no telcos, such as AzamPesa, which takes numbers of every network, never gives the `other_telco` warning.

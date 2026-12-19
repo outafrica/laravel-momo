@@ -1,6 +1,6 @@
 [package]
 name = "laravel-momo"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 description = "The fields a mobile money payment needs, and checks for them, for Laravel Rust, with the same answers as Laravel PHP and Go"
