@@ -563,3 +563,43 @@ Provider Movitel. Telco `Movitel`. Currency MZN.
 ### Not checked
 
 The Banco de Moçambique's register of electronic money institutions.
+
+## Zimbabwe
+
+**Status:** EcoCash and OneMoney approved by the maintainer on 2026-12-19. The send money fields are plain phone fields, chosen by the maintainer. Every source below was read on the provider's site on 2026-12-19.
+
+Zimbabwe's own currency is the ZiG (ZWG), so a dollar option is `international`, as in Somalia, South Sudan and DR Congo, even though dollars are used every day. The telco names are Google's: Econet (077, 078, 079), Net*One (071, 072), Telecel (073) and Dolphin (075).
+
+### EcoCash (`zw.ecocash`)
+
+Provider EcoCash Zimbabwe. Telco `Econet`. Currency USD.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Send Money](https://ecocash.co.zw/ecocash-send-money/) | the maintainer's plain phone field |
+| `buy_goods` | Buy Goods | `till` "Merchant code" | none documented | [Pay Merchant](https://ecocash.co.zw/pay-merchant/) | EcoCash's own steps |
+
+- **Send money:** the page sends "to a single or multiple mobile wallets", and the [FAQs](https://ecocash.co.zw/faqs/) say "you can send money to someone who isn't an Econet customer", so another telco's number only warns. No prompts are published and no Econet sister service has been done, so the label is not EcoCash's own.
+- **Buy Goods:** `*151#`, PIN, Make Payment, Merchant, "Enter Merchant Code", then the amount.
+- **Currencies:** the only amounts shown are "$2" and "$2.10", and no page names ZiG, so only dollars are listed.
+- **Left out:** `pay_bill`: billers are picked from category menus. Bank transfers.
+
+### OneMoney (`zw.onemoney`)
+
+Provider NetOne. Telco `Net*One`. Currencies USD and ZWG.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [How to fund your OneMoney Wallet](https://www.netone.co.zw/posts/how-to-fund-your-onemoney-wallet-) | the maintainer's plain phone field |
+
+- **Send money:** the sender uses "the Send Money option on their *111# menu" with the recipient's NetOne number. No prompts are published, so the label is not NetOne's own.
+- **Currencies:** the [FAQ](https://www.onemoney.co.zw/faq) says "Send and receive money both USD and ZWG".
+- **Left out:** `pay_bill`: the [City of Harare guide](https://www.netone.co.zw/posts/settle-your-city-of-harare-bills-from-anywhere-in-zimbabwe-with-onemoney) picks the biller from a list; a typed biller code appears only on an old FAQ page that no longer loads. `buy_goods`: merchant payments are listed with no steps.
+
+### Not included
+
+- Telecel's wallet: not looked at.
+
+### Not checked
+
+The Reserve Bank of Zimbabwe's register. ecocashholdings.co.zw was down (Cloudflare 522), and EcoCash's tariffs page returns 404.
