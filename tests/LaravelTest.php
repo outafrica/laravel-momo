@@ -70,7 +70,7 @@ class LaravelTest extends TestCase
             ->expectsOutputToContain('Every entry was checked against its source within the last year.')
             ->assertSuccessful();
         $this->artisan('momo:report', ['--today' => '2028-01-01'])
-            ->expectsOutputToContain('67 entries were last checked over a year ago.')
+            ->expectsOutputToContain('71 entries were last checked over a year ago.')
             ->assertSuccessful();
     }
 }

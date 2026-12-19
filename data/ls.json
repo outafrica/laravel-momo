@@ -1,0 +1,99 @@
+{
+    "country": "LS",
+    "services": [
+        {
+            "service": "ls.mpesa",
+            "name": "M-Pesa",
+            "provider": "Vodacom Lesotho",
+            "telcos": [
+                "Vodacom Lesotho (Pty) Ltd"
+            ],
+            "currencies": [
+                "LSL"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Vodacom Lesotho: About M-Pesa (\"send it to anyone, anywhere in the country\"). No prompts are published, so the field is Vodacom RDC's M-Pesa send money.",
+                        "url": "https://www.vodacom.co.ls/financial-services/getting-started/about-mpesa/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Till number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Vodacom Lesotho: M-Pesa Merchant (\"make direct merchant payments at participating retailers\"). No payer steps are published, so the field is Vodacom RDC's M-Pesa Buy Goods.",
+                        "url": "https://www.vodacom.co.ls/financial-services/getting-started/mpesa-merchant-information/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ls.ecocash",
+            "name": "EcoCash",
+            "provider": "Econet Telecom Lesotho",
+            "telcos": [
+                "Econet Ezi-Cel Lesotho"
+            ],
+            "currencies": [
+                "LSL"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Econet Telecom Lesotho: Wallet Services (*199#, 2 Send Money, \"Transfer money instantly to another EcoCash wallet\"). No prompts are published, so the field is EcoCash Zimbabwe's plain phone field; the label is not Econet's wording.",
+                        "url": "https://etl.co.ls/ecocash/wallet-services/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Econet Telecom Lesotho: Wallet Services (*199#, 4 Pay Merchant, \"Pay businesses using merchant codes or POS\"), as EcoCash Zimbabwe's \"Enter Merchant Code\".",
+                        "url": "https://etl.co.ls/ecocash/wallet-services/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
