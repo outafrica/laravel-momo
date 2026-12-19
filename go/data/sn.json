@@ -1,0 +1,80 @@
+{
+    "country": "SN",
+    "services": [
+        {
+            "service": "sn.orange_money",
+            "name": "Orange Money",
+            "provider": "Orange Senegal",
+            "telcos": [
+                "Orange"
+            ],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Sénégal: Orange Money (« Transférer de l'argent : Envoyez de l'argent à vos proches au Sénégal et à l'international »; interoperable with other wallets). No prompts are published, so the field is Orange RDC's (« Saisissez le numéro du bénéficiaire »).",
+                        "url": "https://www.orange.sn/orange-money",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant Code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Sénégal: Orange Money (« Payer chez un marchand : Réglez vos achats simplement chez vos commerçants »). No prompts are published, so the field is Orange Sierra Leone's (\"Enter the Merchant Code\").",
+                        "url": "https://www.orange.sn/orange-money",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "sn.wave",
+            "name": "Wave",
+            "provider": "Wave Digital Finance",
+            "telcos": [],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Wave: Conditions Générales d'Utilisation, Sénégal (a transfer goes to a « Bénéficiaire »; the sender answers for « un numéro de téléphone incorrect »). Wave works in its app and publishes no prompts, so the label is a plain \"Phone number\", not Wave's wording.",
+                        "url": "https://www.wave.com/fr/terms_wdf_sn/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
