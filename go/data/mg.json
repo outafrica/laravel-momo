@@ -1,0 +1,131 @@
+{
+    "country": "MG",
+    "services": [
+        {
+            "service": "mg.mvola",
+            "name": "MVola",
+            "provider": "Yas",
+            "telcos": [
+                "Yas",
+                "Orange",
+                "Airtel"
+            ],
+            "currencies": [
+                "MGA"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Receiver number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MVola: Transfert d'argent (\"envoyer de l'argent partout à Madagascar\"). No prompts are published, so the field is Mixx by Yas Tanzania's send money, the same group. MVola Fô opens accounts for 032, 033, 034, 037 and 038 customers.",
+                        "url": "https://www.mvola.mg/transfert-dargent/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MVola: Paiement commerçant (\"plus de 1 000 fournisseurs, magasins et restaurants\"). No steps are published, so the field is Mixx by Yas Tanzania's Buy Goods.",
+                        "url": "https://www.mvola.mg/paiement-commercant-qr-code/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "mg.orange_money",
+            "name": "Orange Money",
+            "provider": "Orange Madagascar",
+            "telcos": [
+                "Orange"
+            ],
+            "currencies": [
+                "MGA"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Madagascar: Alefa amin'azy (#144#1*1#, including \"vers les autres opérateurs\"). No prompts are published, so the field is Orange RDC's send money.",
+                        "url": "https://www.orange.mg/fr/alefa-aminazy.html",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Madagascar: Paiement marchand. #144#, 3 Paiements partenaires, 2 Paiement marchand, \"entrez le code marchand puis le montant\".",
+                        "url": "https://www.orange.mg/fr/paiement-marchand.html",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "mg.airtel_money",
+            "name": "Airtel Money",
+            "provider": "Airtel Money Madagascar",
+            "telcos": [
+                "Airtel"
+            ],
+            "currencies": [
+                "MGA"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel Money Madagascar: Service Airtel Money (*436*2*1# to Airtel, *436*2*3# to Orange Money). No prompts are published, so the field is Airtel Uganda's send money.",
+                        "url": "https://airtelmoney.mg/howItWork",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
