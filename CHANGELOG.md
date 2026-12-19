@@ -33,6 +33,7 @@ Every release is listed here, newest first.
 - Benin: MTN MoMo's send money and Buy Goods (Buy Goods with MTN Congo's field), Moov Money's send money and Buy Goods, and Celtiis Cash's send money and Buy Goods, in XOF.
 - Cameroon: MTN MoMo's send money with MTN Congo's fields, Orange Money's send money with Orange Côte d'Ivoire's field and its Buy Goods, and Wave's send money with Wave Senegal's field, in XAF.
 - Gabon: Airtel Money's send money and Buy Goods, in XAF.
+- Chad: Airtel Money's send money and Buy Goods, and Moov Money's send money with Moov Côte d'Ivoire's fields and Buy Goods with Moov Bénin's, in XAF.
 
 ## 0.3.0 (2026-12-19)
 
