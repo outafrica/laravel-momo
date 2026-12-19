@@ -911,3 +911,41 @@ LIBTELCO and Connect: no wallet looked at.
 ### Not checked
 
 The Central Bank of Liberia's register.
+
+## Sierra Leone
+
+**Status:** Orange Money and Afrimoney approved by the maintainer on 2026-12-19. The sources below were read on 2026-12-19.
+
+The currency is SLE, the redenominated leone; the pages say "Leones". The telco names are Google's: Orange (7x except 70 and 77), Africell (30, 33, 70, 77, 8x, 9x) and QCELL (31, 32, 34, 35).
+
+### Orange Money (`sl.orange_money`)
+
+Provider Orange Sierra Leone. Telco `Orange`. Currency SLE.
+
+| Journey | Label | Fields | Lookups | Source |
+|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number of the customer" | none documented | [To Orange subscriber](https://www.orange.sl/en/b2c-orange-money-services-money-transfer/to-orange-subscriber.html) |
+| `buy_goods` | Buy Goods | `till` "Merchant Code" | none documented | [Everyday payments](https://www.orange.sl/en/b2c-orange-money-services-payments/everyday-payments.html) |
+
+- **Send money:** `#144#`, 2 for Money transfer, 1 for an Orange Money customer, "Enter phone number of the customer", then the amount in Leones. [To non-Orange subscriber](https://www.orange.sl/en/b2c-orange-money-services-money-transfer/to-non-orange-subscriber.html) uses the same prompt under 3, "Other networks", so other networks' numbers only warn. Both journeys are on each page's Steps tab.
+- **Buy Goods:** `#144#`, 4 to Buy goods, "Enter the Merchant Code", then the amount.
+- **Left out:** `pay_bill`: named billers (EDSA, DStv, Orange postpaid).
+
+### Afrimoney (`sl.afrimoney`)
+
+Provider Africell Sierra Leone. Telco `Africell`. Currency SLE.
+
+| Journey | Label | Fields | Lookups | Source |
+|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Receiver's number" | none documented | [Afrimoney](https://www.africell.com/afrimoney/); fields from [Afrimoney Gambia](https://www.africell.gm/afribundles/send-money/) |
+
+- **Weak source:** africell.sl did not answer. Africell's group site says Afrimoney is its "mobile money platform" in four countries, and lists Sierra Leone among its [markets](https://www.africell.com/markets/), but names no services or prompts. The field is borrowed from Afrimoney Gambia's own steps ("Enter the receiver's number"), under the corridor rule. Recheck when africell.sl answers.
+
+### Not included
+
+- QCELL's QMoney: qcell.sl did not answer, and no QCELL page was found.
+- Onlime and Sierratel: no wallet looked at.
+
+### Not checked
+
+The Bank of Sierra Leone's register.

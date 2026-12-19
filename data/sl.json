@@ -1,0 +1,82 @@
+{
+    "country": "SL",
+    "services": [
+        {
+            "service": "sl.orange_money",
+            "name": "Orange Money",
+            "provider": "Orange Sierra Leone",
+            "telcos": [
+                "Orange"
+            ],
+            "currencies": [
+                "SLE"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number of the customer"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Sierra Leone: To Orange subscriber, Steps (#144#, 2 for Money transfer, 1 for Orange Money customer or 3 for other networks, \"Enter phone number of the customer\", then the amount in Leones).",
+                        "url": "https://www.orange.sl/en/b2c-orange-money-services-money-transfer/to-orange-subscriber.html",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant Code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Sierra Leone: Everyday payments, How do I pay for goods and services at merchant points? (#144#, 4 to Buy goods, \"Enter the Merchant Code\", then the amount in Leones).",
+                        "url": "https://www.orange.sl/en/b2c-orange-money-services-payments/everyday-payments.html",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "sl.afrimoney",
+            "name": "Afrimoney",
+            "provider": "Africell Sierra Leone",
+            "telcos": [
+                "Africell"
+            ],
+            "currencies": [
+                "SLE"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Receiver's number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Africell Gambia: Afrimoney, Send Money (*777#, 1 Send Money, 1 Send to mobile user, \"Enter the receiver's number\", then the amount). africell.sl did not answer and no Sierra Leone prompts are published, so the field is Afrimoney Gambia's; Africell lists Sierra Leone among its markets and Afrimoney as its mobile money platform there (https://www.africell.com/afrimoney/).",
+                        "url": "https://www.africell.gm/afribundles/send-money/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
