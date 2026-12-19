@@ -1,0 +1,107 @@
+{
+    "country": "LR",
+    "services": [
+        {
+            "service": "lr.orange_money",
+            "name": "Orange Money",
+            "provider": "Orange Liberia",
+            "telcos": [
+                "Orange"
+            ],
+            "currencies": [
+                "LRD",
+                "USD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient Number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Liberia: Introducing Orange Money (*144#, send and receive money in both USD and LRD, to all networks nationwide). No prompts are published, so the field is Orange Botswana's own send money.",
+                        "url": "https://www.orange.com.lr/en/introducing-orange-money.html",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant Code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Liberia: Introducing Orange Money (buy goods and services at supermarkets and all other registered merchants). No prompts are published, so the field is Orange Botswana's DuelaEasy \"Merchant Code\".",
+                        "url": "https://www.orange.com.lr/en/introducing-orange-money.html",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "lr.mtn_momo",
+            "name": "MTN MoMo",
+            "provider": "Lonestar Cell MTN",
+            "telcos": [
+                "Lonestar Cell"
+            ],
+            "currencies": [
+                "LRD",
+                "USD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's Phone Number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reason for sending"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Lonestar Cell MTN: About MoMo (transfer and receive money; wallets in USD or LRD per the MoMo Tariff page). No prompts are published, so the fields are MTN Zambia's and Uganda's send money; the reason is optional outside Uganda.",
+                        "url": "https://lonestarcell.com/about-momo/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant ID"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Lonestar Cell MTN: Merchant (MoMo Pay, pay for goods and services with MoMo). No prompts are published, so the field is MTN Congo's \"identifiant du merchant\".",
+                        "url": "https://lonestarcell.com/merchant/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}

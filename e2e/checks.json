@@ -206,5 +206,9 @@
     {"service": "gh.telecel_cash", "journey": "send_money", "field": "phone", "value": "+233 20 123 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+233201234567", "why": "Telecel's range; the trunk 0 is dropped after +233"},
     {"service": "gh.at_money", "journey": "send_money", "field": "phone", "value": "027 123 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+233271234567", "why": "AT's range"},
     {"service": "gh.mtn_momo", "journey": "send_money", "field": "reference", "value": "   ", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "MTN's steps ask for a reference"},
-    {"service": "gh.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
+    {"service": "gh.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
+    {"service": "lr.orange_money", "journey": "send_money", "field": "phone", "value": "077 123 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+231771234567", "why": "Orange's range"},
+    {"service": "lr.orange_money", "journey": "send_money", "field": "phone", "value": "088 612 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+231886123456", "warnings": ["other_telco"], "why": "Orange sends to all networks, so a Lonestar number only warns"},
+    {"service": "lr.mtn_momo", "journey": "send_money", "field": "phone", "value": "+231 555 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+231555123456", "why": "Lonestar's 555 range; the trunk 0 is dropped after +231"},
+    {"service": "lr.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
 ]
