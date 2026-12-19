@@ -1,0 +1,58 @@
+{
+    "country": "GA",
+    "services": [
+        {
+            "service": "ga.airtel_money",
+            "name": "Airtel Money",
+            "provider": "Airtel Gabon",
+            "telcos": [
+                "Airtel"
+            ],
+            "currencies": [
+                "XAF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel Money Gabon: Comment ça marche, Envoyer de l'argent (« vers tous les réseaux et partout au Gabon … Sélectionner l'option 2-Envoyer argent • Entrer numéro de téléphone ou surnom »). The nickname option is left out.",
+                        "url": "https://airtelmoney.ga/howItWork",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel Money Gabon: Comment ça marche, Paiement, Effectuer un paiement dans un commerce (« Choisir 10. Autres biens et services • Entrer code commerce • Entrer montant • Entrer référence (Achat) »).",
+                        "url": "https://airtelmoney.ga/howItWork",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
