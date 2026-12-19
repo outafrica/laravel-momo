@@ -1319,3 +1319,32 @@ The terms list « transfert d'argent domestique d'un portefeuille de Monnaie Él
 ### Not checked
 
 The BEAC's register of e-money issuers.
+
+## Gabon
+
+**Status:** Airtel Money approved by the maintainer on 2026-12-20. The source below was read on 2026-12-19.
+
+The currency is XAF. Gabonese mobiles keep a trunk 0 (077 12 34 56 is +241 77 12 34 56). The telco names are Google's: Airtel, Moov and Libertis.
+
+### Airtel Money (`ga.airtel_money`)
+
+Provider Airtel Gabon. Telco `Airtel`. Currency XAF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Comment ça marche](https://airtelmoney.ga/howItWork) | Airtel Gabon |
+| `buy_goods` | Buy Goods | `till` "Merchant code"; `reference` "Reference" (kind `reason`, required) | none documented | [Comment ça marche](https://airtelmoney.ga/howItWork) | Airtel Gabon |
+
+- **Send money** (the "Envoyer de l'argent" tab): « Envoyer de l'argent avec Airtel Money vers tous les réseaux et partout au Gabon. Composer \*150# • Sélectionner l'option 2-Envoyer argent • Entrer numéro de téléphone ou surnom • Entrer montant ». Other networks' numbers only warn. The nickname option is left out, since it can't be checked.
+- **Buy Goods** (the "Paiement" tab, « Effectuer un paiement dans un commerce »): « Choisir 10. Autres biens et services • Entrer code commerce • Entrer montant • Entrer référence (Achat) ».
+
+### Not included
+
+- Moov Africa Gabon: moov-africa.ga did not answer on two tries.
+- Libertis: no wallet looked at yet.
+- Wave: its terms list no Gabon issuer.
+- Named billers (SEEG, SATCON, Canal+): `pay_bill` is left out.
+
+### Not checked
+
+The BEAC's register of e-money issuers.
