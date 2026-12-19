@@ -11,6 +11,7 @@ Every release is listed here, newest first.
 - DR Congo: M-Pesa, Orange Money and Airtel Money, each in francs and dollars. Send money for all three; Buy Goods for M-Pesa and Airtel Money, as Orange publishes only a QR code. Airtel's send money fields come from Airtel Uganda.
 - Somalia: EVC Plus (send money, in dollars or shillings), ZAAD (send money and Buy Goods, in dollars) and Sahal (Buy Goods and pay bill, in dollars).
 - Kenya: Equitel's send money and Buy Goods, from Equitel's and Equity's own pages.
+- Ethiopia: telebirr and M-PESA, send money, pay bill and Buy Goods. telebirr publishes its own steps; M-PESA's fields come from Kenya's M-PESA, and it sends to any network.
 
 ## 0.3.0 (2026-12-19)
 

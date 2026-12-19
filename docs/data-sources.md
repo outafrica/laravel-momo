@@ -453,3 +453,48 @@ Provider Golis Telecom. Telco `Golis Telecom`. Currency USD.
 ### Not checked
 
 The Central Bank of Somalia's register of mobile money licences, which wasn't found online. Press reports say EVC Plus received the first licence in 2021.
+
+## Ethiopia
+
+**Status:** telebirr and M-PESA approved by the maintainer on 2026-12-19. Every source below was read on the provider's site on 2026-12-19.
+
+Ethiopia's mobile numbers have nine digits after a trunk 0, as Google's phone data gives them. The telco names are Google's: Ethio Telecom (09, 08) and Safaricom (07). Currency ETB.
+
+### telebirr (`et.telebirr`)
+
+Provider Ethio Telecom. Telco `Ethio Telecom`. Currency ETB.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's phone number" | none documented | [Send Money](https://www.ethiotelecom.et/telebirr/send-money-telebirr/) | Ethio Telecom's own steps |
+| `pay_bill` | Pay Bills | `business` "Short code"; `account` "Reference number" | none documented | [Ethio Bill Payment](https://www.ethiotelecom.et/telebirr/ethio-bill-payment/) | Ethio Telecom's own steps |
+| `buy_goods` | Buy Goods (Pay for merchant) | `till` "Merchant code" | none documented | [Rapid USSD](https://ethiotelecom.et/telebirr/ussd-rapid-menu) | Ethio Telecom's own short code |
+
+- **Send money:** `*127#` or the app, Send Money, "Enter/Select recipient's phone number", the amount, then the PIN.
+- **Pay bills:** `*127#`, Pay Bills, "Enter short code of the merchant", then "Enter your reference number/payment account number", the amount and the PIN.
+- **Pay for merchant:** `*127*6*MerchantCode*Amount#`. No format is published for any of these, so no field has a rule.
+- **Left out:** `pay_business_phone` and `top_up` (airtime only).
+
+### M-PESA (`et.mpesa`)
+
+Provider Safaricom Ethiopia. Telcos `Safaricom` and `Ethio Telecom`. Currency ETB.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone No." | none documented | [FAQs](https://m-pesa.safaricom.et/faqs) | Kenya's M-PESA |
+| `pay_bill` | Pay Bill | `business` "Business Number"; `account` "Account Number" | none documented | [FAQs](https://m-pesa.safaricom.et/faqs) | Kenya's M-PESA |
+| `buy_goods` | Buy Goods | `till` "Till Number" | none documented | [Business](https://m-pesa.safaricom.et/business) | Kenya's M-PESA |
+
+- **Corridor:** Safaricom Ethiopia's pages show each service but publish no prompts, so the fields are Kenya's M-PESA, under the maintainer's rule.
+- **Networks:** the [home page](https://m-pesa.safaricom.et/) says money goes "to anyone on any network", so Ethio Telecom numbers are listed too and get no warning.
+- **Label:** Kenya's "Lipa na M-PESA Pay Bill" is Kenyan branding, so the label is "Pay Bill".
+- **Left out:** Pochi La Biashara and M-PESA Express, which Ethiopia's pages don't name.
+
+### Not included
+
+- **CBE Birr (Commercial Bank of Ethiopia):** [CBE's page](https://combanketh.et/ways-of-banking/cbe-birr) names transfers and payments but no prompts, and no CBE service is listed elsewhere to borrow from.
+- HelloCash, E-Birr, Sahay Pay and GizePay: no official pages found.
+
+### Not checked
+
+The National Bank of Ethiopia's register of payment instrument issuers.
