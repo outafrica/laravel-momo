@@ -979,3 +979,42 @@ This journey is also the source of Sierra Leone's Afrimoney field.
 ### Not checked
 
 The Central Bank of The Gambia's register.
+
+## Senegal
+
+**Status:** Orange Money and Wave approved by the maintainer on 2026-12-19. The sources below were read on 2026-12-19.
+
+The currency is XOF, the BCEAO's CFA franc. Senegalese numbers are nine digits with no trunk 0. The telco names are Google's: Orange (71, 77, 78), Yas (76, 79), Expresso (70), Promobile (75) and HAYO (72). Field labels are in English, with the French quoted below.
+
+### Orange Money (`sn.orange_money`)
+
+Provider Orange Senegal. Telco `Orange`. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's number" | none documented | [Orange Money](https://www.orange.sn/orange-money) | Orange RDC |
+| `buy_goods` | Buy Goods | `till` "Merchant Code" | none documented | [Orange Money](https://www.orange.sn/orange-money) | Orange Sierra Leone |
+
+- **Send money:** « Transférer de l'argent : Envoyez de l'argent à vos proches au Sénégal et à l'international ». The page publishes no prompts, so the field is Orange RDC's (« Saisissez le numéro du bénéficiaire »). Its « Interopérabilité » card (« Transférez et recevez de l'argent entre vos comptes et portefeuilles compatibles ») means other networks' numbers only warn.
+- **Buy Goods:** « Payer chez un marchand : Réglez vos achats simplement chez vos commerçants ». The field is Orange Sierra Leone's ("Enter the Merchant Code").
+- **Left out:** `pay_bill`: named billers (water, electricity, internet).
+
+### Wave (`sn.wave`)
+
+Provider Wave Digital Finance. No telcos: Wave is an app, not a network, so no number gets the `other_telco` warning, as for AzamPesa. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source |
+|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Conditions Générales d'Utilisation « Wave », Sénégal](https://www.wave.com/fr/terms_wdf_sn/) |
+
+- **Send money:** « Bénéficiaire : fait référence à la personne que vous désignez pour recevoir les fonds provenant du transfert d'argent Wave », and the sender answers for « un numéro de téléphone incorrect ». Wave works in its app and publishes no prompts, and there is no sister service yet, so the label is a plain "Phone number", not Wave's wording.
+- **No Buy Goods:** the terms mention a network of « marchands » but no merchant code or field.
+
+### Not included
+
+- Mixx by Yas (formerly Free Money): no Yas or Mixx page found; only app-store listings and press.
+- Expresso, Promobile and HAYO: no wallet looked at.
+
+### Not checked
+
+The BCEAO's register of e-money issuers.

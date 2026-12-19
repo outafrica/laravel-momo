@@ -24,6 +24,7 @@ Every release is listed here, newest first.
 - Liberia: Orange Money's send money and Buy Goods, with Orange Botswana's fields, and MTN MoMo's send money and Buy Goods, with MTN Zambia's and MTN Congo's fields, in LRD and USD.
 - Sierra Leone: Orange Money's send money and Buy Goods, from Orange's own steps, and Afrimoney's send money with Afrimoney Gambia's field, in SLE.
 - The Gambia: Afrimoney's send money, from Africell's own steps, in GMD.
+- Senegal: Orange Money's send money and Buy Goods, with Orange RDC's and Orange Sierra Leone's fields, and Wave's send money with a plain phone field, in XOF.
 
 ## 0.3.0 (2026-12-19)
 
