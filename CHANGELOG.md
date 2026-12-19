@@ -2,7 +2,7 @@
 
 Every release is listed here, newest first.
 
-## Unreleased
+## 0.3.0 (2026-12-19)
 
 - Uganda: MTN MoMo and Airtel Money, each journey with the provider's own source.
 - A new field kind, `reason`, for what a payment is for, which MTN MoMo's send money and Airtel Money's pay bill in Uganda require.
