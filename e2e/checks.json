@@ -210,5 +210,9 @@
     {"service": "lr.orange_money", "journey": "send_money", "field": "phone", "value": "077 123 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+231771234567", "why": "Orange's range"},
     {"service": "lr.orange_money", "journey": "send_money", "field": "phone", "value": "088 612 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+231886123456", "warnings": ["other_telco"], "why": "Orange sends to all networks, so a Lonestar number only warns"},
     {"service": "lr.mtn_momo", "journey": "send_money", "field": "phone", "value": "+231 555 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+231555123456", "why": "Lonestar's 555 range; the trunk 0 is dropped after +231"},
-    {"service": "lr.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
+    {"service": "lr.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
+    {"service": "sl.orange_money", "journey": "send_money", "field": "phone", "value": "076 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+23276123456", "why": "Orange's range"},
+    {"service": "sl.orange_money", "journey": "send_money", "field": "phone", "value": "077 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+23277123456", "warnings": ["other_telco"], "why": "Orange sends to other networks, so an Africell number only warns"},
+    {"service": "sl.afrimoney", "journey": "send_money", "field": "phone", "value": "+232 88 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+23288123456", "why": "Africell's 88 range; the trunk 0 is dropped after +232"},
+    {"service": "sl.orange_money", "journey": "buy_goods", "field": "till", "value": "12345", "valid": true, "complete": true, "can_complete": true, "formatted": "12345"}
 ]
