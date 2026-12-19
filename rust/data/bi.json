@@ -1,0 +1,35 @@
+{
+    "country": "BI",
+    "services": [
+        {
+            "service": "bi.lumicash",
+            "name": "Lumicash",
+            "provider": "Lumitel",
+            "telcos": [
+                "Lumitel"
+            ],
+            "currencies": [
+                "BIF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Lumitel: Lumicash (send money to any Lumitel customer; tariff for transfer). No prompts are published, so the field is HaloPesa Tanzania's send money, another Viettel service: a phone number.",
+                        "url": "https://lumitel.bi/package-vas/1629461669794",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
