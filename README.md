@@ -64,6 +64,8 @@ The app's screen decides the journey; the package never guesses it.
 | Ethiopia | telebirr (Ethio Telecom) | `send_money`, `pay_bill`, `buy_goods` |
 | Ethiopia | M-PESA (Safaricom) | `send_money`, `pay_bill`, `buy_goods` |
 | Zambia | MTN MoMo | `send_money`, `buy_goods` |
+| Mozambique | M-Pesa (Vodacom) | `send_money`, `buy_goods` |
+| Mozambique | e-Mola (Movitel) | `send_money` |
 
 Each journey's source, from the provider's own pages, is in [docs/data-sources.md](docs/data-sources.md). Where a provider publishes no rule for a field, the field has none, so a real payment is never refused on a guess. Where a provider shows a service works but publishes no prompts, as in Rwanda and Burundi, the fields are the same provider's, or a sister service's, from a country already listed.
 
@@ -87,7 +89,7 @@ use Outafrica\Momo\Facades\Momo;
 
 Momo::options('KE', 'KES', 'pay_bill');   // M-PESA and T-Kash, with the fields each needs
 Momo::check('ke.mpesa', 'pay_bill', 'business', '888 880');   // an Answer
-Momo::countries('send_money');            // ['BI', 'CD', 'ET', 'KE', 'RW', 'SO', 'SS', 'TZ', 'UG', 'ZM']
+Momo::countries('send_money');            // ['BI', 'CD', 'ET', 'KE', 'MZ', 'RW', 'SO', 'SS', 'TZ', 'UG', 'ZM']
 ```
 
 A validation rule for form requests fails only when the value isn't valid, so a warning never blocks:

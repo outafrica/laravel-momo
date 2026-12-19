@@ -526,3 +526,40 @@ Provider MTN Zambia. Telco `MTN`. Currency ZMW.
 ### Not checked
 
 The Bank of Zambia's register of payment system businesses.
+
+## Mozambique
+
+**Status:** M-Pesa and e-Mola approved by the maintainer on 2026-12-19. Every source below was read on the provider's site on 2026-12-19.
+
+Mozambique's mobile numbers have nine digits and no trunk 0: `84 123 4567`. Google's phone data refuses `084 123 4567`, so a payer who adds a 0 out of habit is told the number is invalid. The telco names are Google's: Vodacom (84, 85), Movitel (86, 87, 88) and mcel (82, 83), which is now Tmcel. Currency MZN.
+
+### M-Pesa (`mz.mpesa`)
+
+Provider Vodacom Moçambique. Telco `Vodacom`. Currency MZN.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's phone number" | none documented | [M-Pesa para individuais](https://www.vm.co.mz/m-pesa/artigo/m-pesa-para-individuais) | Vodacom RDC's M-Pesa |
+| `buy_goods` | Buy Goods | `till` "Till number" | none documented | [Paga Fácil - Individual](https://www.vm.co.mz/m-pesa/artigo/paga-facil-individual) | Vodacom RDC's M-Pesa |
+
+- **Corridor:** Vodacom Moçambique's pages show M-Pesa "envia" money and name merchants' "contas Till", with no prompts, so the fields are Vodacom RDC's M-Pesa, the same group's.
+- **Left out:** `pay_bill`: water, energy and TV are menu billers, with nothing typed shown. `pay_business_phone` and `top_up`: nothing found.
+
+### e-Mola (`mz.emola`)
+
+Provider Movitel. Telco `Movitel`. Currency MZN.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Sobre e-Mola](https://www.movitel.co.mz/digital-services/1503630144128?tab=sobre-e-mola) | HaloPesa Tanzania |
+
+- **Corridor:** Movitel is Viettel's, so its sister service is HaloPesa in Tanzania, as for Burundi's Lumicash. e-Mola "Transfere dinheiro para amigos familiares e colegas" on `*898#`, with no prompts.
+- **Left out:** `buy_goods`: e-Mola pays "contas de mercado e mercearia, txopela ou táxi", but HaloPesa has no Buy Goods journey to borrow. `pay_bill`: menu billers.
+
+### Not included
+
+- **mKesh (Tmcel):** tmcel.mz has no mKesh pages, and no Tmcel service is listed elsewhere to borrow from.
+
+### Not checked
+
+The Banco de Moçambique's register of electronic money institutions.

@@ -1,0 +1,82 @@
+{
+    "country": "MZ",
+    "services": [
+        {
+            "service": "mz.mpesa",
+            "name": "M-Pesa",
+            "provider": "Vodacom Moçambique",
+            "telcos": [
+                "Vodacom"
+            ],
+            "currencies": [
+                "MZN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Vodacom Moçambique: M-Pesa para individuais (\"Deposita, envia e levanta dinheiro\"). No prompts are published, so the field is Vodacom RDC's M-Pesa send money: a phone number.",
+                        "url": "https://www.vm.co.mz/m-pesa/artigo/m-pesa-para-individuais",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Till number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Vodacom Moçambique: Paga Fácil - Individual (names merchants' \"contas Till\"). No payer steps are published, so the field is Vodacom RDC's M-Pesa Buy Goods: a till number, with no rule.",
+                        "url": "https://www.vm.co.mz/m-pesa/artigo/paga-facil-individual",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "mz.emola",
+            "name": "e-Mola",
+            "provider": "Movitel",
+            "telcos": [
+                "Movitel"
+            ],
+            "currencies": [
+                "MZN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Movitel: e-Mola, Sobre e-Mola (\"Transfere dinheiro para amigos familiares e colegas\", *898#). No prompts are published, so the field is HaloPesa Tanzania's send money, another Viettel service: a phone number.",
+                        "url": "https://www.movitel.co.mz/digital-services/1503630144128?tab=sobre-e-mola",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}

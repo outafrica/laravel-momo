@@ -165,5 +165,10 @@
     {"service": "et.mpesa", "journey": "pay_bill", "field": "account", "value": "AB 12", "valid": true, "complete": true, "can_complete": true, "formatted": "AB12"},
     {"service": "zm.mtn_momo", "journey": "send_money", "field": "phone", "value": "0966 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+260966123456", "why": "MTN's range"},
     {"service": "zm.mtn_momo", "journey": "send_money", "field": "phone", "value": "0971 234 567", "valid": true, "complete": true, "can_complete": true, "formatted": "+260971234567", "warnings": ["other_telco"], "why": "Airtel's range"},
-    {"service": "zm.mtn_momo", "journey": "buy_goods", "field": "till", "value": "12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
+    {"service": "zm.mtn_momo", "journey": "buy_goods", "field": "till", "value": "12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
+    {"service": "mz.mpesa", "journey": "send_money", "field": "phone", "value": "84 123 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+258841234567", "why": "Vodacom's range, written without a trunk 0"},
+    {"service": "mz.emola", "journey": "send_money", "field": "phone", "value": "84 123 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+258841234567", "warnings": ["other_telco"], "why": "a Vodacom number for e-Mola, which runs on Movitel"},
+    {"service": "mz.emola", "journey": "send_money", "field": "phone", "value": "+258 86 123 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+258861234567", "why": "Movitel's range"},
+    {"service": "mz.mpesa", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
+    {"service": "mz.mpesa", "journey": "send_money", "field": "phone", "value": "084 123 4567", "valid": false, "complete": false, "can_complete": false, "formatted": "0841234567", "reason": "invalid_number", "why": "Mozambique has no trunk 0, so Google's data refuses it"}
 ]
