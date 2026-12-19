@@ -937,9 +937,9 @@ Provider Africell Sierra Leone. Telco `Africell`. Currency SLE.
 
 | Journey | Label | Fields | Lookups | Source |
 |---|---|---|---|---|
-| `send_money` | Send Money | `phone` "Phone number" | none documented | [Afrimoney](https://www.africell.com/afrimoney/) |
+| `send_money` | Send Money | `phone` "Receiver's number" | none documented | [Afrimoney](https://www.africell.com/afrimoney/); fields from [Afrimoney Gambia](https://www.africell.gm/afribundles/send-money/) |
 
-- **Weak source:** africell.sl did not answer. Africell's group site says Afrimoney is its "mobile money platform" in four countries, and lists Sierra Leone among its [markets](https://www.africell.com/markets/), but names no services or prompts. The label is a plain "Phone number", not Africell's wording, as for Botswana's MyZaka and Ghana's AT Money. Recheck when africell.sl answers.
+- **Weak source:** africell.sl did not answer. Africell's group site says Afrimoney is its "mobile money platform" in four countries, and lists Sierra Leone among its [markets](https://www.africell.com/markets/), but names no services or prompts. The field is borrowed from Afrimoney Gambia's own steps ("Enter the receiver's number"), under the corridor rule. Recheck when africell.sl answers.
 
 ### Not included
 

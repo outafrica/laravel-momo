@@ -66,13 +66,13 @@
                             "name": "phone",
                             "kind": "phone",
                             "required": true,
-                            "label": "Phone number"
+                            "label": "Receiver's number"
                         }
                     ],
                     "lookups": [],
                     "source": {
-                        "name": "Africell: Afrimoney (Africell's mobile money platform in four countries; Sierra Leone is listed among Africell's markets). africell.sl did not answer and no prompts are published, so the label is a plain \"Phone number\", not Africell's wording.",
-                        "url": "https://www.africell.com/afrimoney/",
+                        "name": "Africell Gambia: Afrimoney, Send Money (*777#, 1 Send Money, 1 Send to mobile user, \"Enter the receiver's number\", then the amount). africell.sl did not answer and no Sierra Leone prompts are published, so the field is Afrimoney Gambia's; Africell lists Sierra Leone among its markets and Afrimoney as its mobile money platform there (https://www.africell.com/afrimoney/).",
+                        "url": "https://www.africell.gm/afribundles/send-money/",
                         "date": "2026-12-19"
                     }
                 }
