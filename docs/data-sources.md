@@ -690,3 +690,44 @@ Provider Econet Telecom Lesotho. Telco `Econet Ezi-Cel Lesotho`. Currency LSL.
 ### Not checked
 
 The Central Bank of Lesotho's register. etl.co.ls returned 429 (too many requests) on some resources, so only three of its pages were read.
+
+## Eswatini
+
+**Status:** MTN MoMo and e-Mali approved by the maintainer on 2026-12-19. The sources below were read on 2026-12-19: MTN's site, and e-Mali's customer brochure, which the maintainer approved downloading.
+
+Currency SZL: MTN's fee tables are in SZL and e-Mali's in emalangeni. The telco names are Google's: Swazi MTN (76, 78), Eswatini Mobile (75, 79) and SPTC (77).
+
+### MTN MoMo (`sz.mtn_momo`)
+
+Provider MTN Eswatini. Telco `Swazi MTN`. Currency SZL.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's Phone Number"; `reason` "Reason for sending" (optional) | none documented | [MoMo Personal](https://www.mtn.co.sz/momo/momo-personal/) | MTN Zambia and Uganda |
+| `buy_goods` | Buy Goods | `till` "Retail Code"; `reference` "Reference" (kind `reason`) | none documented | [How To's](https://www.mtn.co.sz/momo/how-tos/) | MTN's own steps |
+
+- **Send money:** the page lists transfer fees but no prompts, so the fields are MTN Zambia's and Uganda's. The reason is optional outside Uganda.
+- **Buy Goods:** "How to Receive Retail Payments": the customer dials `*007*3*4#`, inserts "the Retail Code", the amount, "then the reference", then the PIN. Momo has no reference kind, so the reference is free text, like a reason, and required.
+- **Left out:** `pay_bill`: named billers (EEC, SEC, DSTV, TV Licence).
+
+### e-Mali (`sz.emali`)
+
+Provider Eswatini Mobile. Telco `Eswatini Mobile`. Currency SZL.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Mobile number" | none documented | [Customer brochure](https://eswatinimobile.co.sz/wp-content/uploads/2025/02/Customer-Brochure-002.pdf) | the brochure's wording |
+| `buy_goods` | Buy Goods | `till` "Merchant code" | none documented | [Customer brochure](https://eswatinimobile.co.sz/wp-content/uploads/2025/02/Customer-Brochure-002.pdf) | the brochure's wording |
+
+- **Send money:** `*232#`; e-Mali sends "to all mobile numbers in Swaziland, whether registered or not on the platform", so other networks' numbers only warn. No prompt is given, so the label comes from that sentence.
+- **Buy Goods:** Pay Store: "enter the merchant code as displayed in the shop".
+- **Brochure:** linked from [About e-Mali](https://eswatinimobile.co.sz/about-e-mali/). It still holds an editor's note about aligning the fee table, so it may be a draft; its services match the website.
+- **Left out:** `pay_bill`: named billers (Eswatini Mobile bill, water, TV licence, insurance).
+
+### Not included
+
+- SPTC: not looked at.
+
+### Not checked
+
+The Central Bank of Eswatini's register.

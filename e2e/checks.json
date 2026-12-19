@@ -184,5 +184,11 @@
     {"service": "ls.mpesa", "journey": "send_money", "field": "phone", "value": "6212 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+26662123456", "warnings": ["other_telco"], "why": "an Econet number for M-Pesa"},
     {"service": "ls.ecocash", "journey": "send_money", "field": "phone", "value": "+266 6812 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+26668123456", "why": "Econet's range"},
     {"service": "ls.ecocash", "journey": "send_money", "field": "phone", "value": "05812 3456", "valid": false, "complete": false, "can_complete": false, "formatted": "058123456", "reason": "invalid_number", "why": "Lesotho has no trunk 0"},
-    {"service": "ls.ecocash", "journey": "buy_goods", "field": "till", "value": "12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
+    {"service": "ls.ecocash", "journey": "buy_goods", "field": "till", "value": "12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
+    {"service": "sz.mtn_momo", "journey": "send_money", "field": "phone", "value": "7812 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+26878123456", "why": "MTN's range"},
+    {"service": "sz.emali", "journey": "send_money", "field": "phone", "value": "7812 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+26878123456", "warnings": ["other_telco"], "why": "e-Mali sends to every network, so an MTN number only warns"},
+    {"service": "sz.emali", "journey": "send_money", "field": "phone", "value": "+268 7912 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+26879123456", "why": "Eswatini Mobile's range"},
+    {"service": "sz.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
+    {"service": "sz.mtn_momo", "journey": "buy_goods", "field": "reference", "value": " INV  2041 ", "valid": true, "complete": true, "can_complete": true, "formatted": "INV 2041", "why": "MTN's reference is free text"},
+    {"service": "sz.mtn_momo", "journey": "buy_goods", "field": "reference", "value": "   ", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "MTN's steps ask for the reference"}
 ]
