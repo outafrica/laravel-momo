@@ -153,5 +153,9 @@
     {"service": "so.zaad", "journey": "buy_goods", "field": "till", "value": "500 123", "valid": true, "complete": true, "can_complete": true, "formatted": "500123"},
     {"service": "so.sahal", "journey": "buy_goods", "field": "till", "value": "AB 12", "valid": true, "complete": true, "can_complete": true, "formatted": "AB12", "why": "Golis publishes no format"},
     {"service": "so.sahal", "journey": "pay_bill", "field": "business", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
-    {"service": "so.sahal", "journey": "pay_bill", "field": "account", "value": "INV-0042", "valid": true, "complete": true, "can_complete": true, "formatted": "INV-0042"}
+    {"service": "so.sahal", "journey": "pay_bill", "field": "account", "value": "INV-0042", "valid": true, "complete": true, "can_complete": true, "formatted": "INV-0042"},
+    {"service": "ke.equitel", "journey": "send_money", "field": "phone", "value": "0763 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+254763123456", "why": "Airtel's range, where Equitel's numbers are"},
+    {"service": "ke.equitel", "journey": "send_money", "field": "phone", "value": "0124 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+254124123456", "why": "Finserve's range"},
+    {"service": "ke.equitel", "journey": "send_money", "field": "phone", "value": "0712 345 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+254712345678", "warnings": ["other_telco"], "why": "Safaricom's range"},
+    {"service": "ke.equitel", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
 ]

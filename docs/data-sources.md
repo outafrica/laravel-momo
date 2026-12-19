@@ -12,7 +12,7 @@ Every `buy_goods` journey's label is "Buy Goods", whatever the provider calls it
 
 ## Kenya
 
-**Status:** M-PESA, Airtel Money and T-Kash approved by the maintainer on 2026-12-18; Equitel not ready. Every source below was read on the provider's site on 2026-12-18.
+**Status:** M-PESA, Airtel Money and T-Kash approved by the maintainer on 2026-12-18; Equitel on 2026-12-19. Every source below was read on the provider's site on 2026-12-18, except Equitel's, read on 2026-12-19.
 
 The telco names are those Google's phone data gives Kenya's numbers, which laravel-country-utils' `carrier` returns.
 
@@ -62,17 +62,22 @@ Provider Telkom Kenya. Telco `Telkom`. Currency KES.
 
 ### Equitel (`ke.equitel`)
 
-**Not ready.** Equity's sites ask for a CAPTCHA before showing a page, so none of its documents has been read yet.
+**Status:** approved by the maintainer on 2026-12-19, when Equitel's site no longer asked for a CAPTCHA. Its sources were read on 2026-12-19.
 
-- **Telcos:** Equitel runs on Airtel's network. Google's data gives its 0763–0766 numbers to `Airtel` and its 0124 range to `Finserve`, Equity's telecoms company, so its entry would list both.
-- **Its sources to read:**
-  - [equitel.com: send money](https://equitel.com/my-money/send-money)
-  - [Pay with Equity](https://equitygroupholdings.com/ke/pay-send-money/sme-pay-with-equity)
-  - [Jenga: Equitel STK/USSD push](https://developer.jengahq.io/api-explorer/receive-money/equitel-stk-ussd-push/Equitel-stk-ussd-push)
+Provider Finserve Africa, Equity's telecoms company. Telcos `Airtel` and `Finserve`: Equitel runs on Airtel's network, and Google's data gives its 0763–0766 numbers to `Airtel` and its 0124 range to `Finserve`. Currency KES.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's phone number" | none documented | [Equitel FAQs](https://equitel.com/faqs/); [Send Money](https://equitel.com/my-money/send-money) | Equitel's own pages |
+| `buy_goods` | Buy Goods (Pay for goods & services) | `till` "Till number" | none documented | [Pay with Equity](https://equitygroupholdings.com/ke/pay-send-money/sme-small-business/payment-services/pay-with-equity/) | Equity's own steps |
+
+- **Send money:** money sent to an Equitel line is sent to "the recipient's mobile phone number"; the Send Money page offers free Equitel to Equitel transfers. An Equitel line is tied to an Equity bank account.
+- **Pay for goods & services:** "Equitel: Menu > My Money > Pay for goods & services", to "one merchant Till Number". No format is published, so the number has no rule. M-PESA and Airtel Money users pay an Equity till through Paybill 247247, which their own `pay_bill` journeys already cover.
+- **Left out:** `pay_bill` (nothing typed is shown); `top_up`: the only source is Equity's Jenga developer site, which refused this browser, so it wasn't read; `pay_business_phone` (nothing found).
 
 ## Tanzania
 
-**Status:** M-Pesa, Airtel Money, Mixx by Yas, HaloPesa, T-Pesa and AzamPesa approved by the maintainer on 2026-12-18, with two changes: Mixx's business numbers have no length rule, and M-Pesa's send money has no name check. Every source below was read on the provider's site on 2026-12-18.
+**Status:** M-Pesa, Airtel Money, Mixx by Yas, HaloPesa, T-Pesa and AzamPesa approved by the maintainer on 2026-12-18, with two changes: Mixx's business numbers have no length rule, and M-Pesa's send money has no name check. Every source below was read on the provider's site on 2026-12-18, except Equitel's, read on 2026-12-19.
 
 The telco names are those Google's phone data gives Tanzania's numbers, which laravel-country-utils' `carrier` returns.
 
