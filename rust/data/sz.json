@@ -1,0 +1,111 @@
+{
+    "country": "SZ",
+    "services": [
+        {
+            "service": "sz.mtn_momo",
+            "name": "MTN MoMo",
+            "provider": "MTN Eswatini",
+            "telcos": [
+                "Swazi MTN"
+            ],
+            "currencies": [
+                "SZL"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's Phone Number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reason for sending"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Eswatini: MoMo Personal (transfer fees in SZL). No prompts are published, so the fields are MTN Zambia's and Uganda's send money; the reason is optional outside Uganda.",
+                        "url": "https://www.mtn.co.sz/momo/momo-personal/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Retail Code"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Eswatini: How To's, How to Receive Retail Payments. The customer dials *007*3*4#, inserts \"the Retail Code\", the amount, \"then the reference\", then the PIN.",
+                        "url": "https://www.mtn.co.sz/momo/how-tos/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "sz.emali",
+            "name": "e-Mali",
+            "provider": "Eswatini Mobile",
+            "telcos": [
+                "Eswatini Mobile"
+            ],
+            "currencies": [
+                "SZL"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Eswatini Mobile: e-Mali customer brochure (*232#; \"send money to all mobile numbers in Swaziland, whether registered or not on the platform\"). No prompt is given, so the label comes from that sentence.",
+                        "url": "https://eswatinimobile.co.sz/wp-content/uploads/2025/02/Customer-Brochure-002.pdf",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Eswatini Mobile: e-Mali customer brochure, Pay Store (\"enter the merchant code as displayed in the shop\").",
+                        "url": "https://eswatinimobile.co.sz/wp-content/uploads/2025/02/Customer-Brochure-002.pdf",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
