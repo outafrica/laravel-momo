@@ -9,6 +9,7 @@ Every release is listed here, newest first.
 - Burundi: Lumicash's send money. Its fields come from HaloPesa in Tanzania, another Viettel service. EcoCash and Lumicash's merchant payments wait for published steps.
 - South Sudan: MTN MoMo and m-GURUSH, send money and Buy Goods. MTN's fields come from MTN Uganda; m-GURUSH publishes its own. m-GURUSH holds pounds and US dollars, the first wallet with a foreign currency, so its dollar options are `international`.
 - DR Congo: M-Pesa, Orange Money and Airtel Money, each in francs and dollars. Send money for all three; Buy Goods for M-Pesa and Airtel Money, as Orange publishes only a QR code. Airtel's send money fields come from Airtel Uganda.
+- Somalia: EVC Plus (send money, in dollars or shillings), ZAAD (send money and Buy Goods, in dollars) and Sahal (Buy Goods and pay bill, in dollars).
 
 ## 0.3.0 (2026-12-19)
 

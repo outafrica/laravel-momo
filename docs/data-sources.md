@@ -391,3 +391,60 @@ Provider Airtel Money RDC. Telco `Airtel`. Currencies CDF and USD.
 ### Not checked
 
 The Banque Centrale du Congo's register of e-money institutions, which wasn't found online. Press reports name Airtel Money, Orange Money and Vodacash (2012), Afrimobile Money (2015) and Wave (2026).
+
+## Somalia
+
+**Status:** EVC Plus, ZAAD and Sahal approved by the maintainer on 2026-12-19. Every source below was read on the provider's site on 2026-12-19.
+
+Somalia's mobile numbers have seven, eight or nine digits after a trunk 0, as Google's phone data gives them. The telco names are Google's: Hormuud (61, 77, 78), Telesom (63, 24, 73), Golis Telecom (90, 60, 70, 72), Somtel (62, 65, 66, 76, 79), Amtel (71, 75), Nationlink, Somali Networks and AirSom.
+
+Most payments are in US dollars. Dollars are not the country's own currency, so a dollar option is `international`, as in South Sudan and DR Congo.
+
+### EVC Plus (`so.evc_plus`)
+
+Provider Hormuud Telecom. Telco `Hormuud`. Currencies USD and SOS.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [EVC Plus](https://hormuud.com/EvcPlus), How to Send Money | Hormuud's own steps |
+
+- **Send money:** `*770#`, PIN, 4, then "Enter the phone number", the amount, and 1 to confirm.
+- **Currencies:** the current pages name none. [Hormuud's blog](https://hormuud.medium.com/how-evc-plus-changed-an-entrepreneurs-business-and-life-b8104929de63) (2021) says "EVC Plus runs on the US dollar and accepts the Somali shilling."
+- **Left out:** `buy_goods`: the [merchant page](https://hormuud.com/Merchant) says EVC Plus is used in-store but not what a payer types, and no Hormuud service is listed elsewhere to borrow from. `pay_bill`: bills are named, with nothing typed shown. `pay_business_phone` and `top_up`: nothing found.
+
+### ZAAD (`so.zaad`)
+
+Provider Telesom. Telco `Telesom`. Currency USD.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Dollar to personal accounts | `phone` "Mobile number" | none documented | [ZAAD Services](https://telesom.com/personal/zaad), short codes | Telesom's own short code |
+| `buy_goods` | Buy Goods (Send Dollar to Merchant accounts) | `till` "Merchant number" | none documented | [ZAAD Services](https://telesom.com/personal/zaad), short codes | Telesom's own short code |
+
+- **Short codes:** `*880*mobile-number*Amount#` and `*883*merchant-number*Amount#`. The data labels the merchant journey `Buy Goods`, as everywhere.
+- **Currencies:** ZAAD also holds Somaliland shillings, which have no ISO 4217 code, so only dollars are listed.
+- **Where:** Telesom says ZAAD is "licensed by the central bank of Somaliland". It is listed under Somalia because Google's phone data puts Telesom's numbers there.
+- **Left out:** `pay_bill` (e-Billing is a menu service, with nothing typed shown); `pay_business_phone`; `top_up` is airtime only.
+
+### Sahal (`so.sahal`)
+
+Provider Golis Telecom. Telco `Golis Telecom`. Currency USD.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `buy_goods` | Buy Goods (Buy goods & services) | `till` "Store account number" | none documented | [Sahal](https://golistelecom.com/sahal/) | Golis's own steps |
+| `pay_bill` | Paybill | `business` "Business number"; `account` "Account number" | none documented | [Sahal](https://golistelecom.com/sahal/) | Golis's own steps |
+
+- **Buy goods:** `*884*account number*amount#`, "paying directly to the store account number"; the merchant's name is shown before the PIN.
+- **Paybill:** `*888#`, Pay Bill, the company's "business number", the bill's "account number", then an amount between US$1 and US$2,000.
+- **Currencies:** every amount on the page is in US dollars.
+- **Left out:** `send_money`: Golis says Sahal sends "to anyone within Somalia" but not what is typed, and no Golis service is listed elsewhere to borrow from. `pay_business_phone` and `top_up`: nothing found.
+
+### Not included
+
+- **e-Dahab (Somtel):** Somtel's site has a TLS certificate this computer doesn't trust, so it wasn't read.
+- Amtel, Nationlink, Somali Networks and AirSom: no mobile money found.
+
+### Not checked
+
+The Central Bank of Somalia's register of mobile money licences, which wasn't found online. Press reports say EVC Plus received the first licence in 2021.
