@@ -20,6 +20,7 @@ Every release is listed here, newest first.
 - Eswatini: MTN MoMo's send money, with MTN Zambia's fields, and Buy Goods, with MTN's retail code and a required reference; and e-Mali's send money and Buy Goods, from its customer brochure.
 - Congo (Brazzaville): MTN MoMo's send money, with MTN Zambia's fields, and Buy Goods, with MTN's merchant ID; and Airtel Money's send money and Buy Goods, with Airtel Money RDC's fields.
 - Botswana: Orange Money's send money and Buy Goods, from Orange's own steps; MyZaka's send money, with a plain phone field; and Smega's send money, from BTC's own steps.
+- Ghana: MTN MoMo's send money, with MTN's required reference, and Buy Goods, with MTN Congo's field; Telecel Cash's send money, with its required reference; and AT Money's send money, with a plain phone field. Telecel's and AT's wording comes from search results, as their sites could not be read.
 
 ## 0.3.0 (2026-12-19)
 

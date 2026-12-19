@@ -1,0 +1,124 @@
+{
+    "country": "GH",
+    "services": [
+        {
+            "service": "gh.mtn_momo",
+            "name": "MTN MoMo",
+            "provider": "MTN Ghana",
+            "telcos": [
+                "MTN"
+            ],
+            "currencies": [
+                "GHS"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile Number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Ghana Help Center: How do I send money to another MTN MoMo user? (*170#, Transfer Money, Mobile Money User, \"Enter 'Mobile Number'\", confirm it, \"Enter 'Amount'\", \"Enter 'Reference'\", PIN).",
+                        "url": "https://help-center.mtn.com.gh/hc/en-us/articles/5229783406354-How-do-I-send-money-to-another-MTN-MoMo-user",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant ID"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Ghana Help Center: How do I request for a MoMo merchant/agent sim? (MoMo merchants). MTN Ghana's MoMo Pay steps could not be read, so the field is MTN Congo's Payer avec MoMo \"identifiant du merchant\".",
+                        "url": "https://help-center.mtn.com.gh/hc/en-us/articles/10592332845202-How-do-I-request-for-a-MoMo-merchant-agent-sim",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "gh.telecel_cash",
+            "name": "Telecel Cash",
+            "provider": "Telecel Ghana",
+            "telcos": [
+                "Telecel"
+            ],
+            "currencies": [
+                "GHS"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient phone number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Telecel Ghana: Mobile Money Interoperability (*110#, \"Enter recipient phone number\", re-enter it, \"Enter Amount\", \"Enter Reference\", \"Enter PIN\"). The site blocks automated visits, so the steps were read from a web search result for this page.",
+                        "url": "https://telecel.com.gh/personal/telecel-cash/free-p2p/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "gh.at_money",
+            "name": "AT Money",
+            "provider": "AT Ghana",
+            "telcos": [
+                "at"
+            ],
+            "currencies": [
+                "GHS"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "AT Ghana: Terms & Conditions for AT Money (send money to registered AT users, unregistered customers and other networks). The site did not resolve, so this was read from a web search result; no prompts are published, so the field is a plain phone field and the label is not AT's wording.",
+                        "url": "https://www.at.com.gh/learn-more/-terms-&-conditions-for-atmoney",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}

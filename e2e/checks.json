@@ -200,5 +200,11 @@
     {"service": "bw.orange_money", "journey": "send_money", "field": "phone", "value": "74 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+26774123456", "warnings": ["other_telco"], "why": "Orange sends to other networks, so a Mascom number only warns"},
     {"service": "bw.myzaka", "journey": "send_money", "field": "phone", "value": "+267 75 412 345", "valid": true, "complete": true, "can_complete": true, "formatted": "+26775412345", "why": "a Mascom block inside 75, which is split three ways"},
     {"service": "bw.smega", "journey": "send_money", "field": "phone", "value": "73 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+26773123456", "why": "BTC's range"},
-    {"service": "bw.orange_money", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
+    {"service": "bw.orange_money", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
+    {"service": "gh.mtn_momo", "journey": "send_money", "field": "phone", "value": "024 123 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+233241234567", "why": "MTN's range"},
+    {"service": "gh.mtn_momo", "journey": "send_money", "field": "phone", "value": "020 123 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+233201234567", "warnings": ["other_telco"], "why": "MTN sends to other networks, so a Telecel number only warns"},
+    {"service": "gh.telecel_cash", "journey": "send_money", "field": "phone", "value": "+233 20 123 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+233201234567", "why": "Telecel's range; the trunk 0 is dropped after +233"},
+    {"service": "gh.at_money", "journey": "send_money", "field": "phone", "value": "027 123 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+233271234567", "why": "AT's range"},
+    {"service": "gh.mtn_momo", "journey": "send_money", "field": "reference", "value": "   ", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "MTN's steps ask for a reference"},
+    {"service": "gh.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
 ]

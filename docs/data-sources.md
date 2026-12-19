@@ -818,3 +818,54 @@ Provider BTC. Telco `BTC Mobile`. Currency BWP.
 ### Not checked
 
 The Bank of Botswana's register.
+
+## Ghana
+
+**Status:** MTN MoMo, Telecel Cash and AT Money approved by the maintainer on 2026-12-19, including the two that rest on search results. The sources below were read on 2026-12-19.
+
+Currency GHS. The telco names are Google's: MTN (24, 25, 53, 54, 55, 59), Telecel (20, 50), at (23, 26, 27, 56, 57), Expresso (28).
+
+**Weaker sources than usual:** telecel.com.gh blocked automated visits (Incapsula), and at.com.gh did not resolve. For those two, the wording below was read from web search results for the cited pages, not from the pages themselves. Recheck them first.
+
+### MTN MoMo (`gh.mtn_momo`)
+
+Provider MTN Ghana. Telco `MTN`. Currency GHS.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Mobile Number"; `reference` "Reference" (kind `reason`, required) | none documented | [How do I send money to another MTN MoMo user?](https://help-center.mtn.com.gh/hc/en-us/articles/5229783406354-How-do-I-send-money-to-another-MTN-MoMo-user) | MTN's own steps |
+| `buy_goods` | Buy Goods | `till` "Merchant ID" | none documented | [How do I request for a MoMo merchant/agent sim?](https://help-center.mtn.com.gh/hc/en-us/articles/10592332845202-How-do-I-request-for-a-MoMo-merchant-agent-sim) | MTN Congo |
+
+- **Send money:** `*170#`, 1 "Transfer Money", 1 "Mobile Money User", "Enter 'Mobile Number'", confirm it, amount, "Enter 'Reference'", PIN. The reference is MTN's own step, so it is required.
+- **Buy Goods:** MTN Ghana's MoMo Pay pages return 404, so the field is MTN Congo's "identifiant du merchant"; the help article confirms MoMo merchants.
+- **Left out:** `pay_bill`: billers picked from menus.
+
+### Telecel Cash (`gh.telecel_cash`)
+
+Provider Telecel Ghana. Telco `Telecel`. Currency GHS.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient phone number"; `reference` "Reference" (kind `reason`, required) | none documented | [Mobile Money Interoperability](https://telecel.com.gh/personal/telecel-cash/free-p2p/) (via search result) | Telecel's own steps |
+
+- **Send money:** `*110#`, "Enter recipient phone number", re-enter it, "Enter Amount", "Enter Reference", "Enter PIN".
+- **Left out:** `buy_goods` and `pay_bill`: no steps seen.
+
+### AT Money (`gh.at_money`)
+
+Provider AT Ghana. Telco `at`. Currency GHS.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Terms & Conditions for AT Money](https://www.at.com.gh/learn-more/-terms-&-conditions-for-atmoney) (via search result) | a plain phone field |
+
+- **Send money:** the terms allow sending to registered AT users, unregistered customers and other networks, so other networks' numbers only warn. No prompts are published, so this is a plain phone field: **the label is not AT's wording**.
+- **Left out:** `buy_goods`: merchant payments are mentioned, with no steps.
+
+### Not included
+
+Expresso: no wallet looked at.
+
+### Not checked
+
+The Bank of Ghana's register.
