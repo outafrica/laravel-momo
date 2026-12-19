@@ -1,0 +1,116 @@
+{
+    "country": "CI",
+    "services": [
+        {
+            "service": "ci.moov_money",
+            "name": "Moov Money",
+            "provider": "Moov Africa Côte d'Ivoire",
+            "telcos": [
+                "Moov"
+            ],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's phone number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Moov Africa Côte d'Ivoire: Moov Money FAQ (*155#, 1 transfert, « Entrez le numéro de téléphone du destinataire », the amount, « Attribuez une référence à votre transfert », the PIN; or *155#, 2, to any national number, « Entrer le numéro mobile du bénéficiaire », with no reference, so the reference is optional).",
+                        "url": "https://www.moov-africa.ci/moov-money/ouvrir-un-compte-moov-money/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ci.orange_money",
+            "name": "Orange Money",
+            "provider": "Orange Côte d'Ivoire",
+            "telcos": [
+                "Orange"
+            ],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Côte d'Ivoire: Orange Money dans Max it (« Transfère de l'argent facilement à tes proches disposant d'un compte Orange Money »). No prompts are published, so the field is Orange RDC's (« Saisissez le numéro du bénéficiaire »).",
+                        "url": "https://www.orange.ci/fr/max-it/orange-money/transferts-depots.html",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant Code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Côte d'Ivoire: Les services de paiement Orange Money (« Paiement marchand : … le paiement de vos achats chez nos marchands agréés »; the merchant page shows QR payment in Max it). No prompts are published, so the field is Orange Sierra Leone's (\"Enter the Merchant Code\").",
+                        "url": "https://www.orange.ci/fr/services-de-paiement-om.html",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ci.wave",
+            "name": "Wave",
+            "provider": "Wave Côte d'Ivoire",
+            "telcos": [],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Wave: Conditions Générales d'Utilisation, Côte d'Ivoire (issued by UBA Côte d'Ivoire; a transfer goes to a « Bénéficiaire »). No prompts are published, so the field is Wave Senegal's plain \"Phone number\", not Wave's wording.",
+                        "url": "https://www.wave.com/fr/terms_uba_ci/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
