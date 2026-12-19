@@ -1,8 +1,8 @@
 [
-    {"journey": "send_money", "countries": ["BF", "BI", "BW", "CD", "CG", "CI", "ET", "GH", "GM", "GN", "KE", "LR", "LS", "MG", "ML", "MZ", "NE", "RW", "SL", "SN", "SO", "SS", "SZ", "TZ", "UG", "ZM", "ZW"]},
+    {"journey": "send_money", "countries": ["BF", "BI", "BJ", "BW", "CD", "CG", "CI", "ET", "GH", "GM", "GN", "KE", "LR", "LS", "MG", "ML", "MZ", "NE", "RW", "SL", "SN", "SO", "SS", "SZ", "TZ", "UG", "ZM", "ZW"]},
     {"journey": "top_up", "countries": ["KE"], "why": "only Kenya has a provider that documents top up"},
     {"journey": "pay_business_phone", "countries": ["KE"]},
     {"journey": "pay_bill", "countries": ["ET", "KE", "SO", "TZ", "UG"]},
-    {"journey": "buy_goods", "countries": ["BW", "CD", "CG", "CI", "ET", "GH", "KE", "LR", "LS", "MG", "ML", "MZ", "NE", "RW", "SL", "SN", "SO", "SS", "SZ", "TZ", "UG", "ZM", "ZW"]},
+    {"journey": "buy_goods", "countries": ["BJ", "BW", "CD", "CG", "CI", "ET", "GH", "KE", "LR", "LS", "MG", "ML", "MZ", "NE", "RW", "SL", "SN", "SO", "SS", "SZ", "TZ", "UG", "ZM", "ZW"]},
     {"journey": "pay_rent", "error": true}
 ]
