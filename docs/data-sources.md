@@ -731,3 +731,45 @@ Provider Eswatini Mobile. Telco `Eswatini Mobile`. Currency SZL.
 ### Not checked
 
 The Central Bank of Eswatini's register.
+
+## Congo (Brazzaville)
+
+**Status:** MTN MoMo and Airtel Money approved by the maintainer on 2026-12-19. The sources below were read on 2026-12-19.
+
+Currency XAF: both sites price in FCFA. The telco names are Google's: MTN (06), Airtel (05), Warid (04), Equateur Telecom (01). Both providers write in French; as for DR Congo, field labels are English, with the French quoted in each source.
+
+### MTN MoMo (`cg.mtn_momo`)
+
+Provider MTN Congo. Telco `MTN`. Currency XAF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's Phone Number"; `reason` "Reason for sending" (optional) | none documented | [Transfert d'argent vers un abonné MoMo](https://www.mtn.cg/momo/particuliers/transfert-dargent-vers-un-abonne-momo/) | MTN Zambia and Uganda |
+| `buy_goods` | Buy Goods | `till` "Merchant ID" | none documented | [Payer avec MoMo](https://www.mtn.cg/momo/momo-marchand/momopay/) | MTN's own steps |
+
+- **Send money:** `*105#`, "Envoi d'argent", "Abonné Mobile Money"; no prompts are published.
+- **Buy Goods:** `*105#`, 6, "Saisir l'identifiant du merchant", the amount, then the reason, which is picked from a menu ("tapez 1") and so is not a field.
+- **Left out:** `pay_bill`: named billers (electricity, Startimes, Canal+).
+
+### Airtel Money (`cg.airtel_money`)
+
+Provider Airtel Congo. Telco `Airtel`. Currency XAF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Transfert d'argent au Congo](https://www.airtel.cg/transfer-dagent) | Airtel Money RDC |
+| `buy_goods` | Buy Goods | `till` "Till number" | none documented | [Comment ça marche](https://www.airtel.cg/airtelmoney/howItWork) | Airtel Money RDC |
+
+- **Send money:** fees are listed for Airtel to Airtel and for "Envoi Airtel money vers les autres opérateurs du Congo", so other networks' numbers only warn.
+- **Buy Goods:** `*128#`, "3 - Payer la facture", for supermarkets, fuel stations and pharmacies.
+- **Warid:** Google still names 04 numbers Warid. Neither site says Airtel took Warid over, so Warid is not one of Airtel's telcos and an 04 number warns.
+- **Left out:** `pay_bill`: named billers (SNE, SNDE, Canal+, Startimes).
+
+### Not included
+
+- Congo Telecom and Equateur Telecom: no wallet looked at.
+- GIMAC transfers to other CEMAC countries.
+
+### Not checked
+
+The Bank of Central African States (BEAC) register.

@@ -190,5 +190,10 @@
     {"service": "sz.emali", "journey": "send_money", "field": "phone", "value": "+268 7912 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+26879123456", "why": "Eswatini Mobile's range"},
     {"service": "sz.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
     {"service": "sz.mtn_momo", "journey": "buy_goods", "field": "reference", "value": " INV  2041 ", "valid": true, "complete": true, "can_complete": true, "formatted": "INV 2041", "why": "MTN's reference is free text"},
-    {"service": "sz.mtn_momo", "journey": "buy_goods", "field": "reference", "value": "   ", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "MTN's steps ask for the reference"}
+    {"service": "sz.mtn_momo", "journey": "buy_goods", "field": "reference", "value": "   ", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "MTN's steps ask for the reference"},
+    {"service": "cg.mtn_momo", "journey": "send_money", "field": "phone", "value": "06 612 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+242066123456", "why": "MTN's range"},
+    {"service": "cg.mtn_momo", "journey": "send_money", "field": "phone", "value": "05 512 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+242055123456", "warnings": ["other_telco"], "why": "an Airtel number only warns"},
+    {"service": "cg.airtel_money", "journey": "send_money", "field": "phone", "value": "+242 05 512 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+242055123456", "why": "Airtel's range; the leading 0 stays after +242"},
+    {"service": "cg.airtel_money", "journey": "send_money", "field": "phone", "value": "04 412 3456", "valid": true, "complete": true, "can_complete": true, "formatted": "+242044123456", "warnings": ["other_telco"], "why": "Google still names 04 Warid, so it only warns"},
+    {"service": "cg.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
 ]
