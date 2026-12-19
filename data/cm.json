@@ -1,0 +1,114 @@
+{
+    "country": "CM",
+    "services": [
+        {
+            "service": "cm.mtn_momo",
+            "name": "MTN MoMo",
+            "provider": "MTN Cameroon",
+            "telcos": [
+                "MTN Cameroon"
+            ],
+            "currencies": [
+                "XAF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's Phone Number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reason for sending"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Cameroon: MoMo Account Management (\"Dial *126# and enter the MoMo Menu. From there you have the option to either send money\"; to a non-MTN number: \"Choose “1” for “money transfer” • Choose “2” for “to non-MTN number” • Enter the number\"). MTN-to-MTN prompts aren't published, so the fields are MTN Congo's.",
+                        "url": "https://mtn.cm/helppersonal/momo-account/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "cm.orange_money",
+            "name": "Orange Money",
+            "provider": "Orange Cameroun",
+            "telcos": [],
+            "currencies": [
+                "XAF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Money Cameroun: FAQ (« Transférer de l'argent sur toute l'étendue du territoire camerounais »; « Vous pouvez avoir un compte Orange Money, Peu importe votre réseau »). No prompts are published, so the field is Orange Côte d'Ivoire's.",
+                        "url": "https://orangemoney.orange.cm/fr/assistance/faq-orange-money.html",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Money Cameroun: Paiement marchand (« Payer en composant le #150*47# … et saisir le code du marchand puis insérer votre code secret Orange Money »).",
+                        "url": "https://orangemoney.orange.cm/fr/om-paiement/flash-pay.html",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "cm.wave",
+            "name": "Wave",
+            "provider": "Wave Cameroun",
+            "telcos": [],
+            "currencies": [
+                "XAF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Wave: Conditions Générales d'Utilisation, Cameroun (issued by Commercial Bank-Cameroun with WAVE TRANSFER S.A.; « transfert d'argent domestique d'un portefeuille de Monnaie Électronique à un autre »). No prompts are published, so the field is Wave Senegal's plain \"Phone number\", not Wave's wording.",
+                        "url": "https://www.wave.com/fr/terms_cbc_cm/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
