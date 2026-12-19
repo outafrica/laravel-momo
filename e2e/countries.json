@@ -1,5 +1,5 @@
 [
-    {"journey": "send_money", "countries": ["BF", "BI", "BW", "CD", "CG", "CI", "ET", "GH", "GM", "KE", "LR", "LS", "MG", "ML", "MZ", "RW", "SL", "SN", "SO", "SS", "SZ", "TZ", "UG", "ZM", "ZW"]},
+    {"journey": "send_money", "countries": ["BF", "BI", "BW", "CD", "CG", "CI", "ET", "GH", "GM", "GN", "KE", "LR", "LS", "MG", "ML", "MZ", "RW", "SL", "SN", "SO", "SS", "SZ", "TZ", "UG", "ZM", "ZW"]},
     {"journey": "top_up", "countries": ["KE"], "why": "only Kenya has a provider that documents top up"},
     {"journey": "pay_business_phone", "countries": ["KE"]},
     {"journey": "pay_bill", "countries": ["ET", "KE", "SO", "TZ", "UG"]},

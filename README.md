@@ -98,6 +98,7 @@ The app's screen decides the journey; the package never guesses it.
 | Burkina Faso | Moov Money | `send_money` |
 | Burkina Faso | Orange Money | `send_money` |
 | Burkina Faso | Wave | `send_money` |
+| Guinea | Wave | `send_money` |
 
 Each journey's source, from the provider's own pages, is in [docs/data-sources.md](docs/data-sources.md). Where a provider publishes no rule for a field, the field has none, so a real payment is never refused on a guess. Where a provider shows a service works but publishes no prompts, as in Rwanda and Burundi, the fields are the same provider's, or a sister service's, from a country already listed.
 
@@ -121,7 +122,7 @@ use Outafrica\Momo\Facades\Momo;
 
 Momo::options('KE', 'KES', 'pay_bill');   // M-PESA and T-Kash, with the fields each needs
 Momo::check('ke.mpesa', 'pay_bill', 'business', '888 880');   // an Answer
-Momo::countries('send_money');            // ['BF', 'BI', 'BW', 'CD', 'CG', 'CI', 'ET', 'GH', 'GM', 'KE', 'LR', 'LS', 'MG', 'ML', 'MZ', 'RW', 'SL', 'SN', 'SO', 'SS', 'SZ', 'TZ', 'UG', 'ZM', 'ZW']
+Momo::countries('send_money');            // ['BF', 'BI', 'BW', 'CD', 'CG', 'CI', 'ET', 'GH', 'GM', 'GN', 'KE', 'LR', 'LS', 'MG', 'ML', 'MZ', 'RW', 'SL', 'SN', 'SO', 'SS', 'SZ', 'TZ', 'UG', 'ZM', 'ZW']
 ```
 
 A validation rule for form requests fails only when the value isn't valid, so a warning never blocks:
