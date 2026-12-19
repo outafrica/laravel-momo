@@ -654,3 +654,39 @@ Provider Airtel Money Madagascar. Telco `Airtel`. Currency MGA.
 ### Not checked
 
 The Banque Centrale de Madagascar's register.
+
+## Lesotho
+
+**Status:** M-Pesa and EcoCash approved by the maintainer on 2026-12-19. Every source below was read on the provider's site on 2026-12-19.
+
+Currency LSL: Vodacom's fees are in maloti ("M5,001"). The rand also circulates, but no wallet is documented as holding it. Lesotho's numbers have eight digits and no trunk 0, so `05812 3456` is invalid. The telco names are Google's: "Vodacom Lesotho (Pty) Ltd" (5x) and "Econet Ezi-Cel Lesotho" (6x).
+
+### M-Pesa (`ls.mpesa`)
+
+Provider Vodacom Lesotho. Telco `Vodacom Lesotho (Pty) Ltd`. Currency LSL.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's phone number" | none documented | [About M-Pesa](https://www.vodacom.co.ls/financial-services/getting-started/about-mpesa/) | Vodacom RDC's M-Pesa |
+| `buy_goods` | Buy Goods | `till` "Till number" | none documented | [M-Pesa Merchant](https://www.vodacom.co.ls/financial-services/getting-started/mpesa-merchant-information/) | Vodacom RDC's M-Pesa |
+
+- **Corridor:** the pages say M-Pesa sends money "to anyone, anywhere in the country" and makes "direct merchant payments at participating retailers", with no prompts, so the fields are Vodacom RDC's, as for Mozambique.
+- **Left out:** `pay_bill`: electricity, water and DSTV are named billers, with no steps shown.
+
+### EcoCash (`ls.ecocash`)
+
+Provider Econet Telecom Lesotho. Telco `Econet Ezi-Cel Lesotho`. Currency LSL.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Wallet Services](https://etl.co.ls/ecocash/wallet-services/) | EcoCash Zimbabwe |
+| `buy_goods` | Buy Goods | `till` "Merchant code" | none documented | [Wallet Services](https://etl.co.ls/ecocash/wallet-services/) | the page and EcoCash Zimbabwe |
+
+- **Menu:** `*199#`: 1 Airtime & Bundles, 2 Send Money, 3 Cash Out, 4 Pay Merchant, 5 Pay Bill.
+- **Send money:** "Transfer money instantly to another EcoCash wallet". The field is EcoCash Zimbabwe's, a plain phone field the maintainer chose, so the label is not Econet's wording.
+- **Buy Goods:** "Pay businesses using merchant codes or POS", as EcoCash Zimbabwe's "Enter Merchant Code".
+- **Left out:** `pay_bill`: named billers (WASCO, DStv, insurance). The National Payment Switch to other wallets, and bank transfers.
+
+### Not checked
+
+The Central Bank of Lesotho's register. etl.co.ls returned 429 (too many requests) on some resources, so only three of its pages were read.
