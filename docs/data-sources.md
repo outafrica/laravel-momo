@@ -291,3 +291,46 @@ Provider Lumitel S.A., part of Viettel, as Halotel is in Tanzania. Telco `Lumite
 ### Not checked
 
 The Bank of the Republic of Burundi's list of licensed e-money issuers, which isn't published online.
+
+## South Sudan
+
+**Status:** MTN MoMo and m-GURUSH approved by the maintainer on 2026-12-19, with m-GURUSH holding South Sudanese pounds and US dollars. Every source below was read on the provider's site on 2026-12-19.
+
+South Sudan's numbers have nine digits after a trunk 0. The telco names are those Google's phone data gives them: Zain (091), MTN (092, 099), Digitel (098), Gemtel (097), Network of the World (095) and Sudatel (012).
+
+### MTN MoMo (`ss.mtn_momo`)
+
+Provider MTN South Sudan. Telco `MTN`. Currency SSP.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send and receive money | `phone` "Recipient's Phone Number"; `reason` "Reason for sending", optional | none documented | [MoMo](https://www.mtn.com.ss/momo-ss/) | MTN Uganda's `send_money` |
+| `buy_goods` | Pay for goods and Services, MoMo Pay | `till` "Merchant Code", digits | none documented | [MoMo](https://www.mtn.com.ss/momo-ss/) | MTN Uganda's `buy_goods` |
+
+- **Send money:** the page says MoMo "allows you to send and receive money, pay bills, receive money from abroad", with no steps. The reason is optional, as in Rwanda.
+- **MoMo Pay:** "Pay for goods and Services", dialled on `*200*4#`. No code length is published, so the field requires digits but no length.
+- **Left out:** `pay_bill` (no business number is shown; electricity tokens are a menu item); `pay_business_phone` and `top_up` (nothing found).
+
+### m-GURUSH (`ss.mgurush`)
+
+Provider Trinity Technologies Limited, on Zain's network. Telco `Zain`. Currencies SSP and USD.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [FAQs](https://mgurush.com/assets/doc/m-GURUSH-FAQ-SHEET-2-1.pdf), 6; [Offerings](https://mgurush.com/offerings.html) | m-GURUSH's own steps |
+| `buy_goods` | m-GURUSH Pay | `till` "Merchant Code" | none documented | [FAQs](https://mgurush.com/assets/doc/m-GURUSH-FAQ-SHEET-2-1.pdf), 8 and 18 | m-GURUSH's own steps |
+
+- **Send money:** "dial *355#, select Send Money and enter details such as phone number and amount". The FAQ is a PDF whose text only some readers can extract.
+- **m-GURUSH Pay:** "select m-GURUSH Pay, enter the Merchant Code displayed at the shop/ service point". Merchants get "a unique merchant code". No format is published, so the code has no rule.
+- **Currencies:** the [customer page](https://mgurush.com/customer.html) says customers "Manage your money in both South Sudanese pounds (SSP) and US dollars (USD)". The older FAQ says "All in South Sudanese Pounds"; the maintainer chose the current page. A dollar option is `international`, as for any foreign currency a wallet holds.
+- **Left out:** `pay_bill` (option 8 of `*355#`, but no page says what is typed); `pay_business_phone` and `top_up` (nothing found).
+
+### Not included
+
+- **DigiCash (Digitel):** news and the Bank of South Sudan's pages show it runs, but no DigiCash page of its own was found.
+- **NilePay (on Zain):** only launch coverage from 2019; no current page of its own.
+- Gemtel, Network of the World and Sudatel: no mobile money found.
+
+### Not checked
+
+The Bank of South Sudan's register of e-money issuers, which isn't published online.
