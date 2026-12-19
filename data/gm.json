@@ -1,0 +1,35 @@
+{
+    "country": "GM",
+    "services": [
+        {
+            "service": "gm.afrimoney",
+            "name": "Afrimoney",
+            "provider": "Africell Gambia",
+            "telcos": [
+                "Africell"
+            ],
+            "currencies": [
+                "GMD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Receiver's number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Africell Gambia: Afrimoney, Send Money (*777#, 1 Send Money, 1 Send to mobile user, \"Enter the receiver's number\", then the amount; the recipient need not have Afrimoney and can withdraw with a secret code).",
+                        "url": "https://www.africell.gm/afribundles/send-money/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
