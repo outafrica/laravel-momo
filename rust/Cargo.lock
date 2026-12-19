@@ -142,7 +142,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-momo"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "laravel-country-utils",
  "serde",
