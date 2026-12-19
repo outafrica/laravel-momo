@@ -96,5 +96,20 @@
     {"service": "ug.mtn_momo", "journey": "buy_goods", "field": "till", "value": "1234567", "valid": true, "complete": true, "can_complete": true, "formatted": "1234567", "why": "digits, but no length: MTN may lengthen its codes"},
     {"service": "ug.mtn_momo", "journey": "buy_goods", "field": "till", "value": "12A456", "valid": false, "complete": false, "can_complete": false, "formatted": "12A456", "reason": "bad_characters"},
     {"service": "ug.airtel_money", "journey": "pay_bill", "field": "business", "value": "ABC 12", "valid": true, "complete": true, "can_complete": true, "formatted": "ABC12", "why": "Airtel publishes no rule"},
-    {"service": "ug.airtel_money", "journey": "pay_bill", "field": "reason", "value": "Fuel at Total", "valid": true, "complete": true, "can_complete": true, "formatted": "Fuel at Total"}
+    {"service": "ug.airtel_money", "journey": "pay_bill", "field": "reason", "value": "Fuel at Total", "valid": true, "complete": true, "can_complete": true, "formatted": "Fuel at Total"},
+    {"service": "rw.mtn_momo", "journey": "send_money", "field": "phone", "value": "0788 123456", "valid": true, "complete": true, "can_complete": true, "formatted": "+250788123456"},
+    {"service": "rw.mtn_momo", "journey": "send_money", "field": "phone", "value": "+250 790 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+250790123456"},
+    {"service": "rw.mtn_momo", "journey": "send_money", "field": "phone", "value": "0722 123456", "valid": true, "complete": true, "can_complete": true, "formatted": "+250722123456", "warnings": ["other_telco"], "why": "Airtel's range: may have moved to MTN"},
+    {"service": "rw.airtel_money", "journey": "send_money", "field": "phone", "value": "0732 123456", "valid": true, "complete": true, "can_complete": true, "formatted": "+250732123456"},
+    {"service": "rw.airtel_money", "journey": "send_money", "field": "phone", "value": "0788 123456", "valid": true, "complete": true, "can_complete": true, "formatted": "+250788123456", "warnings": ["other_telco"], "why": "MTN's range: may have moved to Airtel"},
+    {"service": "rw.airtel_money", "journey": "send_money", "field": "phone", "value": "0772 123456", "valid": true, "complete": true, "can_complete": true, "formatted": "+250772123456", "warnings": ["other_telco"], "why": "KtRN's range"},
+    {"service": "rw.mtn_momo", "journey": "send_money", "field": "phone", "value": "0752 123456", "valid": true, "complete": true, "can_complete": true, "formatted": "+250752123456", "warnings": ["unknown_prefix"], "why": "a range not given to anyone yet"},
+    {"service": "rw.mtn_momo", "journey": "send_money", "field": "phone", "value": "0788 12345", "valid": false, "complete": false, "can_complete": true, "formatted": "078812345", "why": "a digit short: the 0 doesn't count"},
+    {"service": "rw.mtn_momo", "journey": "send_money", "field": "phone", "value": "0252 123456", "valid": false, "complete": true, "can_complete": false, "formatted": "0252123456", "reason": "invalid_number", "why": "a Kigali landline"},
+    {"service": "rw.mtn_momo", "journey": "send_money", "field": "phone", "value": "+256 772 123 456", "valid": false, "complete": false, "can_complete": false, "formatted": "+256772123456", "reason": "invalid_number", "why": "a Ugandan number"},
+    {"service": "rw.mtn_momo", "journey": "send_money", "field": "reason", "value": "   ", "valid": true, "complete": true, "can_complete": true, "formatted": "", "why": "the reason is optional in Rwanda"},
+    {"service": "rw.mtn_momo", "journey": "send_money", "field": "reason", "value": " school  fees ", "valid": true, "complete": true, "can_complete": true, "formatted": "school fees"},
+    {"service": "rw.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
+    {"service": "rw.airtel_money", "journey": "buy_goods", "field": "till", "value": "1234567", "valid": true, "complete": true, "can_complete": true, "formatted": "1234567", "why": "digits, but no length: none is published"},
+    {"service": "rw.airtel_money", "journey": "buy_goods", "field": "till", "value": "12A456", "valid": false, "complete": false, "can_complete": false, "formatted": "12A456", "reason": "bad_characters"}
 ]
