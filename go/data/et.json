@@ -1,0 +1,146 @@
+{
+    "country": "ET",
+    "services": [
+        {
+            "service": "et.telebirr",
+            "name": "telebirr",
+            "provider": "Ethio Telecom",
+            "telcos": [
+                "Ethio Telecom"
+            ],
+            "currencies": [
+                "ETB"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Ethio Telecom: telebirr, Send and Receive Money (*127# or the app, Send Money, \"Enter/Select recipient's phone number\", then the amount and PIN).",
+                        "url": "https://www.ethiotelecom.et/telebirr/send-money-telebirr/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "pay_bill": {
+                    "label": "Pay Bills",
+                    "fields": [
+                        {
+                            "name": "business",
+                            "kind": "business_number",
+                            "required": true,
+                            "label": "Short code"
+                        },
+                        {
+                            "name": "account",
+                            "kind": "account_reference",
+                            "required": true,
+                            "label": "Reference number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Ethio Telecom: telebirr, Ethio Bill Payment (*127#, Pay Bills, \"Enter short code of the merchant\", \"Enter your reference number/payment account number\", then the amount and PIN). No formats are published, so neither field has a rule.",
+                        "url": "https://www.ethiotelecom.et/telebirr/ethio-bill-payment/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Ethio Telecom: telebirr, Rapid USSD (Pay for merchant: *127*6*MerchantCode*Amount#). No format is published, so the code has no rule.",
+                        "url": "https://ethiotelecom.et/telebirr/ussd-rapid-menu",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "et.mpesa",
+            "name": "M-PESA",
+            "provider": "Safaricom Ethiopia",
+            "telcos": [
+                "Safaricom",
+                "Ethio Telecom"
+            ],
+            "currencies": [
+                "ETB"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone No."
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "M-PESA Ethiopia: FAQs (\"Send Money to anyone with a mobile phone in Ethiopia\"); the home page says money goes \"to anyone on any network\". No prompts are published, so the field is Kenya's M-PESA send money: a phone number.",
+                        "url": "https://m-pesa.safaricom.et/faqs",
+                        "date": "2026-12-19"
+                    }
+                },
+                "pay_bill": {
+                    "label": "Pay Bill",
+                    "fields": [
+                        {
+                            "name": "business",
+                            "kind": "business_number",
+                            "required": true,
+                            "label": "Business Number"
+                        },
+                        {
+                            "name": "account",
+                            "kind": "account_reference",
+                            "required": true,
+                            "label": "Account Number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "M-PESA Ethiopia: FAQs (\"Pay Businesses, Government, Utilities and other bills\"). No prompts are published, so the fields are Kenya's M-PESA Pay Bill: a business number and an account number.",
+                        "url": "https://m-pesa.safaricom.et/faqs",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Till Number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "M-PESA Ethiopia: Business (payments \"collected easily through an M-PESA till\"). No prompts are published, so the field is Kenya's M-PESA Buy Goods: a till number.",
+                        "url": "https://m-pesa.safaricom.et/business",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
