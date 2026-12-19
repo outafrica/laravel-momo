@@ -15,6 +15,7 @@ Every release is listed here, newest first.
 - Zambia: MTN MoMo's send money and Buy Goods. MTN Zambia publishes no prompts, so the fields come from MTN Uganda. Airtel's site couldn't be read, and Zamtel publishes no steps.
 - Mozambique: M-Pesa's send money and Buy Goods, with Vodacom RDC's fields, and e-Mola's send money, with HaloPesa's, another Viettel service. Mozambican numbers have no trunk 0.
 - Zimbabwe: EcoCash's send money and Buy Goods, in dollars, and OneMoney's send money, in dollars and ZiG. Send money is a plain phone field, as neither publishes its prompts.
+- Madagascar: MVola's send money and Buy Goods, with Mixx by Yas's fields; Orange Money's send money, with Orange RDC's field, and Buy Goods, from its own steps; and Airtel Money's send money, with Airtel Uganda's field. MVola takes customers on every network but Blueline.
 
 ## 0.3.0 (2026-12-19)
 

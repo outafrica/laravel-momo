@@ -174,5 +174,10 @@
     {"service": "zw.ecocash", "journey": "send_money", "field": "phone", "value": "0771 234 567", "valid": true, "complete": true, "can_complete": true, "formatted": "+263771234567", "why": "Econet's range"},
     {"service": "zw.ecocash", "journey": "send_money", "field": "phone", "value": "0712 345 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+263712345678", "warnings": ["other_telco"], "why": "EcoCash sends to other networks, so a Net*One number only warns"},
     {"service": "zw.onemoney", "journey": "send_money", "field": "phone", "value": "+263 71 234 5678", "valid": true, "complete": true, "can_complete": true, "formatted": "+263712345678", "why": "Net*One's range"},
-    {"service": "zw.ecocash", "journey": "buy_goods", "field": "till", "value": "12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
+    {"service": "zw.ecocash", "journey": "buy_goods", "field": "till", "value": "12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
+    {"service": "mg.mvola", "journey": "send_money", "field": "phone", "value": "034 12 345 67", "valid": true, "complete": true, "can_complete": true, "formatted": "+261341234567", "why": "Yas's range"},
+    {"service": "mg.mvola", "journey": "send_money", "field": "phone", "value": "032 12 345 67", "valid": true, "complete": true, "can_complete": true, "formatted": "+261321234567", "why": "MVola Fô opens accounts for Orange customers, so no warning"},
+    {"service": "mg.mvola", "journey": "send_money", "field": "phone", "value": "039 12 345 67", "valid": true, "complete": true, "can_complete": true, "formatted": "+261391234567", "warnings": ["other_telco"], "why": "Blueline is not one of MVola's networks"},
+    {"service": "mg.orange_money", "journey": "send_money", "field": "phone", "value": "+261 33 12 345 67", "valid": true, "complete": true, "can_complete": true, "formatted": "+261331234567", "warnings": ["other_telco"], "why": "an Airtel number for Orange Money"},
+    {"service": "mg.orange_money", "journey": "buy_goods", "field": "till", "value": "1234 56", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
 ]

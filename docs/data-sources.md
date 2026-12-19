@@ -603,3 +603,54 @@ Provider NetOne. Telco `Net*One`. Currencies USD and ZWG.
 ### Not checked
 
 The Reserve Bank of Zimbabwe's register. ecocashholdings.co.zw was down (Cloudflare 522), and EcoCash's tariffs page returns 404.
+
+## Madagascar
+
+**Status:** MVola, Orange Money and Airtel Money approved by the maintainer on 2026-12-19. Every source below was read on the provider's site on 2026-12-19.
+
+Currency MGA. The telco names are Google's: Orange (032, 037), Airtel (033), Yas (034, 038) and Blueline (039).
+
+### MVola (`mg.mvola`)
+
+Provider Yas (formerly Telma). Telcos `Yas`, `Orange` and `Airtel`. Currency MGA.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Receiver number" | none documented | [Transfert d'argent](https://www.mvola.mg/transfert-dargent/) | Mixx by Yas Tanzania |
+| `buy_goods` | Buy Goods | `till` "Merchant number" | none documented | [Paiement commerçant](https://www.mvola.mg/paiement-commercant-qr-code/) | Mixx by Yas Tanzania |
+
+- **Telcos:** the [home page](https://www.mvola.mg/) says that with MVola Fô, customers on 032, 033, 034, 037 or 038 can open an MVola account, so Orange and Airtel numbers do not warn. A Blueline number does.
+- **Corridor:** no prompts are published, so the fields are Mixx by Yas's, the same group's service in Tanzania.
+- **Left out:** `pay_bill`: the [bills page](https://www.mvola.mg/paiement-facture-et-partenaires/) names billers such as Jirama but shows no steps.
+
+### Orange Money (`mg.orange_money`)
+
+Provider Orange Madagascar. Telco `Orange`. Currency MGA.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's number" | none documented | [Alefa amin'azy](https://www.orange.mg/fr/alefa-aminazy.html) | Orange RDC |
+| `buy_goods` | Buy Goods | `till` "Merchant code" | none documented | [Paiement marchand](https://www.orange.mg/fr/paiement-marchand.html) | Orange's own steps |
+
+- **Send money:** `#144#1*1#`, also "vers les autres opérateurs", so another telco's number only warns. No prompts are published, so the field is Orange RDC's.
+- **Buy Goods:** `#144#`, 3 Paiements partenaires, 2 Paiement marchand, "entrez le code marchand puis le montant".
+- **Left out:** `pay_bill`: the [bills page](https://www.orange.mg/fr/paiement-facture.html) gives each biller its own short code, like a menu. Izy Cash, bank transfers and the Visa card.
+
+### Airtel Money (`mg.airtel_money`)
+
+Provider Airtel Money Madagascar. Telco `Airtel`. Currency MGA.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Service Airtel Money](https://airtelmoney.mg/howItWork) | Airtel Uganda |
+
+- **Send money:** `*436*2*1#` to Airtel and `*436*2*3#` to Orange Money. No prompts are published, so the field is Airtel Uganda's.
+- **Left out:** "Paiement facture" is listed with no steps, and no merchant payments are mentioned.
+
+### Not included
+
+- Blueline: not looked at.
+
+### Not checked
+
+The Banque Centrale de Madagascar's register.
