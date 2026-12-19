@@ -131,5 +131,16 @@
     {"service": "ss.mtn_momo", "journey": "send_money", "field": "reason", "value": "", "valid": true, "complete": true, "can_complete": true, "formatted": "", "why": "the reason is optional in South Sudan"},
     {"service": "ss.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
     {"service": "ss.mtn_momo", "journey": "buy_goods", "field": "till", "value": "12A456", "valid": false, "complete": false, "can_complete": false, "formatted": "12A456", "reason": "bad_characters"},
-    {"service": "ss.mgurush", "journey": "buy_goods", "field": "till", "value": "AB 1234", "valid": true, "complete": true, "can_complete": true, "formatted": "AB1234", "why": "m-GURUSH publishes no format"}
+    {"service": "ss.mgurush", "journey": "buy_goods", "field": "till", "value": "AB 1234", "valid": true, "complete": true, "can_complete": true, "formatted": "AB1234", "why": "m-GURUSH publishes no format"},
+    {"service": "cd.mpesa", "journey": "send_money", "field": "phone", "value": "0812 345 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+243812345678"},
+    {"service": "cd.mpesa", "journey": "send_money", "field": "phone", "value": "+243 862 345 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+243862345678"},
+    {"service": "cd.mpesa", "journey": "send_money", "field": "phone", "value": "0972 345 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+243972345678", "warnings": ["other_telco"], "why": "Airtel's range: M-Pesa sends to other networks"},
+    {"service": "cd.orange_money", "journey": "send_money", "field": "phone", "value": "0842 345 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+243842345678"},
+    {"service": "cd.orange_money", "journey": "send_money", "field": "phone", "value": "0822 345 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+243822345678", "warnings": ["other_telco"], "why": "Vodacom's range"},
+    {"service": "cd.airtel_money", "journey": "send_money", "field": "phone", "value": "0992 345 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+243992345678"},
+    {"service": "cd.airtel_money", "journey": "send_money", "field": "phone", "value": "0932 345 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+243932345678", "warnings": ["unknown_prefix"], "why": "a range not given to anyone yet"},
+    {"service": "cd.airtel_money", "journey": "send_money", "field": "phone", "value": "0992 345 67", "valid": false, "complete": false, "can_complete": true, "formatted": "099234567", "why": "a digit short: the 0 doesn't count"},
+    {"service": "cd.airtel_money", "journey": "send_money", "field": "phone", "value": "+250 788 123 456", "valid": false, "complete": false, "can_complete": false, "formatted": "+250788123456", "reason": "invalid_number", "why": "a Rwandan number"},
+    {"service": "cd.mpesa", "journey": "buy_goods", "field": "till", "value": "12 345", "valid": true, "complete": true, "can_complete": true, "formatted": "12345"},
+    {"service": "cd.airtel_money", "journey": "buy_goods", "field": "till", "value": "AB 1234", "valid": true, "complete": true, "can_complete": true, "formatted": "AB1234", "why": "Airtel publishes no format for a till number"}
 ]

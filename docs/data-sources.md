@@ -334,3 +334,60 @@ Provider Trinity Technologies Limited, on Zain's network. Telco `Zain`. Currenci
 ### Not checked
 
 The Bank of South Sudan's register of e-money issuers, which isn't published online.
+
+## DR Congo
+
+**Status:** M-Pesa, Orange Money and Airtel Money approved by the maintainer on 2026-12-19, each in Congolese francs and US dollars. Every source below was read on the provider's site on 2026-12-19.
+
+DR Congo's mobile numbers have nine digits after a trunk 0. The telco names are those Google's phone data gives them: Vodacom (081, 082, 083, 086), Orange (080, 084, 085, 089), Airtel (096 to 099) and Africell (090, 091).
+
+The providers write in French. Field labels are English, with the French prompt quoted in each source; journey labels are the provider's own names, as everywhere else.
+
+Every wallet holds francs and dollars. Dollars are used every day in DR Congo, but they are not the country's own currency, so a dollar option is `international`, as in South Sudan.
+
+### M-Pesa (`cd.mpesa`)
+
+Provider Vodacash, on Vodacom's network. Telco `Vodacom`. Currencies CDF and USD.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Envoi Argent | `phone` "Recipient's phone number" | none documented | [Comment envoyer de l'argent](https://www.vodacom.cd/particulier/m-pesa/transferer-de-l-argent) | M-Pesa's own steps |
+| `buy_goods` | Buy Goods (Achat Produit) | `till` "Till number" | none documented | [Tous les paiements par mpesa](https://www.vodacom.cd/fr/particulier/m-pesa/service-financier/mes-paiements-par-mpesa) | M-Pesa's own steps |
+
+- **Send money:** `*1122#`, the USD or FC account, Envoi Argent, then "Insérez le numéro de Téléphone du Bénéficiaire (Vodacom ou autre réseau)". Sending to other networks is allowed, so another telco's number only warns.
+- **Achat Produit:** Mes Paiements, Achat Produit, then "Entrez le numéro de la Caisse". No format is published, so the number has no rule.
+- **Left out:** `pay_bill` (bills are named menu items, with nothing typed shown); `pay_business_phone` and `top_up` (nothing found).
+
+### Orange Money (`cd.orange_money`)
+
+Provider Orange RDC. Telco `Orange`. Currencies CDF and USD.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Je transfère l'argent | `phone` "Recipient's number" | none documented | [Transfert d'argent](https://www.orange.cd/fr/orange-money-transfert-dargent/transferts-national.html) | Orange's own steps |
+
+- **Send money:** `*144#`, the Franc or Dollar account, Je transfère l'argent, transfert National, then "Saisissez le numéro du bénéficiaire". The recipient's name is shown before the secret code, but no lookup is published to call.
+- **Left out:** `buy_goods`: the [merchant page](https://www.orange.cd/fr/paiement-marchand.html) says to pay on `*144#` or by scanning a QR code in the app, and never says what a payer types. No Orange service is listed in another country to borrow from. `pay_bill`, `pay_business_phone` and `top_up`: nothing found.
+
+### Airtel Money (`cd.airtel_money`)
+
+Provider Airtel Money RDC. Telco `Airtel`. Currencies CDF and USD.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Envoi Argent | `phone` "Phone number" | none documented | [Comment ça marche](https://www.airtelmoney.cd/howItWork) | Airtel Uganda's `send_money` |
+| `buy_goods` | Buy Goods (Paiement marchands) | `till` "Till number" | none documented | [Paiement marchands](https://www.airtelmoney.cd/paiement-marchands) | Airtel's own steps |
+
+- **Send money:** `*501#`, 1 for USD or 2 for CDF, Envoi Argent, to Airtel Money or to other networks, then "suivre les instructions". No prompts are published, so the field is Airtel Uganda's. The [interoperability page](https://www.airtel.cd/airtelmoney/interopearbilite-avec-orange-money-m-pesa) lists the Orange and M-Pesa prefixes it accepts.
+- **Paiement marchands:** Paiements, Paiement factures, Payer Facture, with the shop's "numéro caisse". No format is published, so the number has no rule. A cashier can also start the payment, leaving only a PIN to type.
+- **Left out:** `pay_bill` (electricity, Regideso and TV are menu items, with nothing typed shown); `pay_business_phone` and `top_up` (nothing found).
+
+### Not included
+
+- **Afrimoney (Africell):** africell.cd did not answer on two tries, and no DR Congo page of its own was found.
+- **Wave:** licensed by the Banque Centrale du Congo in November 2026, per press reports; no service pages yet.
+- Tatem Telecom and YTT: no mobile money found.
+
+### Not checked
+
+The Banque Centrale du Congo's register of e-money institutions, which wasn't found online. Press reports name Airtel Money, Orange Money and Vodacash (2012), Afrimobile Money (2015) and Wave (2026).
