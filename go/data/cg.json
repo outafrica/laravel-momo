@@ -1,0 +1,105 @@
+{
+    "country": "CG",
+    "services": [
+        {
+            "service": "cg.mtn_momo",
+            "name": "MTN MoMo",
+            "provider": "MTN Congo",
+            "telcos": [
+                "MTN"
+            ],
+            "currencies": [
+                "XAF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's Phone Number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reason for sending"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Congo: Transfert d'argent vers un abonné MoMo (*105#, Envoi d'argent, Abonné Mobile Money). No prompts are published, so the fields are MTN Zambia's and Uganda's send money; the reason is optional outside Uganda.",
+                        "url": "https://www.mtn.cg/momo/particuliers/transfert-dargent-vers-un-abonne-momo/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant ID"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Congo: Payer avec MoMo (*105#, 6, \"Saisir l'identifiant du merchant\", the amount, the reason picked from a menu, then the PIN).",
+                        "url": "https://www.mtn.cg/momo/momo-marchand/momopay/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "cg.airtel_money",
+            "name": "Airtel Money",
+            "provider": "Airtel Congo",
+            "telcos": [
+                "Airtel"
+            ],
+            "currencies": [
+                "XAF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel Congo: Transfert d'argent au Congo (fees to Airtel and to \"les autres opérateurs du Congo\"). No prompts are published, so the field is Airtel Money RDC's send money.",
+                        "url": "https://www.airtel.cg/transfer-dagent",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Till number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel Congo: Comment ça marche (*128#, 3 - Payer la facture, for supermarkets, fuel stations and pharmacies). No prompts are published, so the field is Airtel Money RDC's \"numéro caisse\".",
+                        "url": "https://www.airtel.cg/airtelmoney/howItWork",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
