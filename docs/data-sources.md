@@ -498,3 +498,31 @@ Provider Safaricom Ethiopia. Telcos `Safaricom` and `Ethio Telecom`. Currency ET
 ### Not checked
 
 The National Bank of Ethiopia's register of payment instrument issuers.
+
+## Zambia
+
+**Status:** MTN MoMo approved by the maintainer on 2026-12-19. Every source below was read on the provider's site on 2026-12-19.
+
+Zambia's mobile numbers have nine digits after a trunk 0, as Google's phone data gives them. The telco names are Google's: MTN (096, 076, 056), Airtel (097, 077, 057), ZAMTEL (095, 075, 055) and Beeline Telecoms (098, 078, 058). Currency ZMW.
+
+### MTN MoMo (`zm.mtn_momo`)
+
+Provider MTN Zambia. Telco `MTN`. Currency ZMW.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's Phone Number"; `reason` "Reason for sending" (optional) | none documented | [MoMo](https://www.mtn.zm/momo/) | MTN Uganda |
+| `buy_goods` | Buy Goods | `till` "Merchant Code" (digits) | none documented | [MoMo](https://www.mtn.zm/momo/) | MTN Uganda |
+
+- **Corridor:** MTN Zambia's page names "sending and receiving money, bill payment" and making "purchases", with no prompts, so the fields are MTN Uganda's, as in Rwanda and South Sudan. The reason is optional, as nothing in Zambia shows it.
+- **Left out:** `pay_bill`: the page names bill payment, but MTN Uganda has no pay bill journey to borrow.
+
+### Not included
+
+- **Airtel Money:** airtel.co.zm shows a blank page behind what looks like a bot check, which wasn't bypassed, so there is no Zambian page to cite.
+- **Zamtel Money (Zamtel Kwacha):** [Zamtel's page](https://www.zamtel.zm/zamtel-money) names sending and receiving money, but no prompts, and no Zamtel service is listed elsewhere to borrow from.
+- Zoona and Zeepay Zambia: no official pages read.
+
+### Not checked
+
+The Bank of Zambia's register of payment system businesses.

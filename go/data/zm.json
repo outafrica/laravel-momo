@@ -1,0 +1,59 @@
+{
+    "country": "ZM",
+    "services": [
+        {
+            "service": "zm.mtn_momo",
+            "name": "MTN MoMo",
+            "provider": "MTN Zambia",
+            "telcos": [
+                "MTN"
+            ],
+            "currencies": [
+                "ZMW"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's Phone Number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reason for sending"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Zambia: MoMo (\"sending and receiving money, bill payment\"). No prompts are published, so the fields are MTN Uganda's send money; its reason is optional here, as nothing in Zambia shows it.",
+                        "url": "https://www.mtn.zm/momo/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant Code",
+                            "characters": "digits"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Zambia: MoMo (\"Transfer funds and make purchases using your phone\"). No payer steps are published, so the field is MTN Uganda's MoMoPay: digits, no length.",
+                        "url": "https://www.mtn.zm/momo/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
