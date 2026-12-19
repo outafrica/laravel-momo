@@ -1,0 +1,80 @@
+{
+    "country": "ML",
+    "services": [
+        {
+            "service": "ml.orange_money",
+            "name": "Orange Money",
+            "provider": "Orange Mali",
+            "telcos": [
+                "Orange"
+            ],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Mali: Transfert national (« #144#1*1* Numéro de téléphone du bénéficiaire *Montant à transférer *1* Code Secret # »; transfers go « vers les numéros Orange »).",
+                        "url": "https://www.orangemali.com/fr/transfert/transfert-national.html",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Mali: Le paiement marchand: Sarali (« Composez le #144# option 8. Entrez ensuite le code marchand que le vendeur vous donnera », then the amount and PIN).",
+                        "url": "https://www.orangemali.com/fr/paiement/le-paiement-marchand-sarali.html",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ml.wave",
+            "name": "Wave",
+            "provider": "Wave Mali",
+            "telcos": [],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Wave: Conditions Générales d'Utilisation, Mali (issued by UBA Mali; a transfer goes to a « Bénéficiaire »). No prompts are published, so the field is Wave Senegal's plain \"Phone number\", not Wave's wording.",
+                        "url": "https://www.wave.com/fr/terms_uba_ml/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}

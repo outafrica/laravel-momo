@@ -225,5 +225,9 @@
     {"service": "ci.moov_money", "journey": "send_money", "field": "phone", "value": "+225 07 07 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+2250707123456", "warnings": ["other_telco"], "why": "Moov sends to any national number, so an Orange number only warns"},
     {"service": "ci.moov_money", "journey": "send_money", "field": "reference", "value": "", "valid": true, "complete": true, "can_complete": true, "formatted": "", "why": "the reference is optional: Moov's second menu doesn't ask for it"},
     {"service": "ci.wave", "journey": "send_money", "field": "phone", "value": "05 05 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+2250505123456", "why": "Wave is not tied to a network, so an MTN number doesn't warn"},
-    {"service": "ci.orange_money", "journey": "buy_goods", "field": "till", "value": "123456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
+    {"service": "ci.orange_money", "journey": "buy_goods", "field": "till", "value": "123456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
+    {"service": "ml.orange_money", "journey": "send_money", "field": "phone", "value": "76 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+22376123456", "why": "Orange's range; Mali has no trunk 0"},
+    {"service": "ml.orange_money", "journey": "send_money", "field": "phone", "value": "66 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+22366123456", "warnings": ["other_telco"], "why": "Orange sends to Orange numbers, so a Sotelma number warns"},
+    {"service": "ml.wave", "journey": "send_money", "field": "phone", "value": "50 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+22350123456", "why": "Wave is not tied to a network, so an Atel number doesn't warn"},
+    {"service": "ml.orange_money", "journey": "buy_goods", "field": "till", "value": "123456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
 ]
