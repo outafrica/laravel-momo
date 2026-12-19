@@ -1,0 +1,107 @@
+{
+    "country": "SS",
+    "services": [
+        {
+            "service": "ss.mtn_momo",
+            "name": "MTN MoMo",
+            "provider": "MTN South Sudan",
+            "telcos": [
+                "MTN"
+            ],
+            "currencies": [
+                "SSP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's Phone Number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reason for sending"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN South Sudan: MoMo (send and receive money). No prompts are published, so the fields are MTN Uganda's send money; its reason is optional here, as nothing in South Sudan shows it.",
+                        "url": "https://www.mtn.com.ss/momo-ss/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant Code",
+                            "characters": "digits"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN South Sudan: MoMo (Pay for goods and Services, MoMo Pay on *200*4#). No payer steps are published, so the field is MTN Uganda's MoMoPay: digits, no length.",
+                        "url": "https://www.mtn.com.ss/momo-ss/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ss.mgurush",
+            "name": "m-GURUSH",
+            "provider": "Trinity Technologies",
+            "telcos": [
+                "Zain"
+            ],
+            "currencies": [
+                "SSP",
+                "USD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "m-GURUSH: FAQs, 6. How do I send Money (select Send Money and enter details such as phone number and amount). The customer page says wallets hold SSP and US dollars.",
+                        "url": "https://mgurush.com/assets/doc/m-GURUSH-FAQ-SHEET-2-1.pdf",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant Code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "m-GURUSH: FAQs, 8. How can I pay for goods and services (select m-GURUSH Pay, enter the Merchant Code displayed at the shop). No format is published, so the code has no rule.",
+                        "url": "https://mgurush.com/assets/doc/m-GURUSH-FAQ-SHEET-2-1.pdf",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}

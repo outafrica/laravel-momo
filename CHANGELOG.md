@@ -7,6 +7,7 @@ Every release is listed here, newest first.
 - Rwanda: MTN MoMo and Airtel Money, send money and Buy Goods. Neither provider publishes the prompts for sending money in Rwanda, so those fields are the same provider's in Uganda; each journey's source is the Rwandan page that shows the service works.
 - MTN Rwanda's reason for sending is the first optional field.
 - Burundi: Lumicash's send money. Its fields come from HaloPesa in Tanzania, another Viettel service. EcoCash and Lumicash's merchant payments wait for published steps.
+- South Sudan: MTN MoMo and m-GURUSH, send money and Buy Goods. MTN's fields come from MTN Uganda; m-GURUSH publishes its own. m-GURUSH holds pounds and US dollars, the first wallet with a foreign currency, so its dollar options are `international`.
 
 ## 0.3.0 (2026-12-19)
 
