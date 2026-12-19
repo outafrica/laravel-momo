@@ -1,0 +1,99 @@
+{
+    "country": "BF",
+    "services": [
+        {
+            "service": "bf.moov_money",
+            "name": "Moov Money",
+            "provider": "Moov Africa Burkina",
+            "telcos": [
+                "Moov Africa"
+            ],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's phone number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Moov Africa Burkina: Moov Money (« Transfert National » and « Paiement Marchands » under *555#). No prompts are published, so the fields are Moov Money Côte d'Ivoire's (« Entrez le numéro de téléphone du destinataire », « Attribuez une référence à votre transfert »).",
+                        "url": "https://moov-africa.bf/moov-money2/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "bf.orange_money",
+            "name": "Orange Money",
+            "provider": "Orange Burkina Faso",
+            "telcos": [
+                "Orange"
+            ],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Burkina Faso: Envoyer de l'argent (« Comment envoyer de l'argent au Burkina ? » *144#, 2, 1, « saisir numéro du bénéficiaire », the amount, the PIN).",
+                        "url": "https://www.orange.bf/fr/assistance/envoyer-de-argent.html",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "bf.wave",
+            "name": "Wave",
+            "provider": "Wave Burkina Faso",
+            "telcos": [],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Wave: Conditions Générales d'Utilisation, Burkina Faso (issued by UBA Burkina; a transfer goes to a « Bénéficiaire »). No prompts are published, so the field is Wave Senegal's plain \"Phone number\", not Wave's wording.",
+                        "url": "https://www.wave.com/fr/terms_uba_bf/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
