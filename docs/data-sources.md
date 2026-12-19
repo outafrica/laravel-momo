@@ -1104,3 +1104,47 @@ The terms define « Bénéficiaire » and list « Transfert d'argent via un port
 ### Not checked
 
 The BCEAO's register of e-money issuers.
+
+## Burkina Faso
+
+**Status:** Moov Money, Orange Money and Wave approved by the maintainer on 2026-12-19. The sources below were read on 2026-12-19.
+
+The currency is XOF. Burkinabè numbers are eight digits, with no trunk 0. The telco names are Google's: Orange, Moov Africa and Telecel Faso. Field labels are in English, with the French quoted below. No provider here documents a merchant prompt, so there is no `buy_goods`.
+
+### Moov Money (`bf.moov_money`)
+
+Provider Moov Africa Burkina. Telco `Moov Africa`. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's phone number"; `reference` "Reference" (kind `reason`, optional) | none documented | [Moov Money](https://moov-africa.bf/moov-money2/) | Moov Money Côte d'Ivoire |
+
+Moov lists « Transfert National » and « Paiement Marchands » under `*555#`, with no prompts. The fields are Moov Côte d'Ivoire's. Moov confirms merchant payments, but no Moov country so far publishes a merchant prompt to borrow, so there is no Buy Goods.
+
+### Orange Money (`bf.orange_money`)
+
+Provider Orange Burkina Faso. Telco `Orange`. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source |
+|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's number" | none documented | [Envoyer de l'argent](https://www.orange.bf/fr/assistance/envoyer-de-argent.html) |
+
+« Comment envoyer de l'argent au Burkina ? »: `*144#`, 2, 1, « saisir numéro du bénéficiaire », the amount, the PIN. The page doesn't say whether domestic transfers reach other networks, so other networks' numbers warn. Orange Burkina's Orange Money help pages say nothing about paying a merchant.
+
+### Wave (`bf.wave`)
+
+Provider Wave Burkina Faso; the e-money issuer is UBA Burkina. No telcos. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Conditions Générales d'Utilisation « Wave », Burkina Faso](https://www.wave.com/fr/terms_uba_bf/) | Wave Senegal |
+
+The terms define « Bénéficiaire » and list « Transfert d'argent via un porte-monnaie électronique ». The label is Wave Senegal's plain "Phone number", not Wave's wording.
+
+### Not included
+
+Telecel Faso's wallet: not researched yet.
+
+### Not checked
+
+The BCEAO's register of e-money issuers.
