@@ -47,8 +47,10 @@ The app's screen decides the journey; the package never guesses it.
 | Tanzania | HaloPesa (Halotel) | `send_money` |
 | Tanzania | T-Pesa (TTCL) | `send_money`, `buy_goods` |
 | Tanzania | AzamPesa, on any network | `send_money`, `buy_goods` |
+| Uganda | MTN MoMo | `send_money`, `buy_goods` |
+| Uganda | Airtel Money | `send_money`, `pay_bill` |
 
-Each journey's source, from the provider's own pages, is in [docs/data-sources.md](docs/data-sources.md). Where a provider publishes no rule for a field, the field has none, so a real payment is never refused on a guess. Uganda comes next, then the rest of East Africa, one country per release.
+Each journey's source, from the provider's own pages, is in [docs/data-sources.md](docs/data-sources.md). Where a provider publishes no rule for a field, the field has none, so a real payment is never refused on a guess. Rwanda comes next, then the rest of East Africa, one country per release.
 
 ## Phone numbers
 
@@ -70,7 +72,7 @@ use Outafrica\Momo\Facades\Momo;
 
 Momo::options('KE', 'KES', 'pay_bill');   // M-PESA and T-Kash, with the fields each needs
 Momo::check('ke.mpesa', 'pay_bill', 'business', '888 880');   // an Answer
-Momo::countries('send_money');            // ['KE', 'TZ']
+Momo::countries('send_money');            // ['KE', 'TZ', 'UG']
 ```
 
 A validation rule for form requests fails only when the value isn't valid, so a warning never blocks:

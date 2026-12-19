@@ -120,7 +120,11 @@ class Momo
         $answer = new Answer($service, $journey, $field, false, false, true, '', Data::source($rules));
 
         $spaces = $found->kind === Kind::Phone ? '/['.substr(self::SPACES, 1, -1).self::PHONE_SEPARATORS.']+/u' : '/'.self::SPACES.'+/u';
-        $cleaned = preg_replace($spaces, '', $value);
+        // Words keep one space between them; codes and numbers lose every space.
+        $cleaned = $found->kind->hasWords()
+            ? preg_replace($spaces, ' ', $value)
+            : preg_replace($spaces, '', $value);
+        $cleaned = $cleaned === null ? null : trim($cleaned, ' ');
         if ($cleaned === null) {
             return self::answer($answer, false, false, false, '', Reason::BadCharacters);
         }

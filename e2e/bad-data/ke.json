@@ -147,7 +147,7 @@
                     }
                 },
                 "buy_goods": {
-                    "label": "Buy Goods with Airtel Money Till",
+                    "label": "Buy Goods",
                     "fields": [
                         {
                             "name": "till",

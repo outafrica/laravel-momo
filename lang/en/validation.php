@@ -6,4 +6,5 @@ return [
     'till_number' => 'The :attribute must be a valid till number.',
     'account_reference' => 'The :attribute must be a valid account reference.',
     'name' => 'The :attribute must be a valid name.',
+    'reason' => 'The :attribute must be a valid reason.',
 ];

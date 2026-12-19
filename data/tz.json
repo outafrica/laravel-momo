@@ -30,7 +30,7 @@
                     }
                 },
                 "buy_goods": {
-                    "label": "Lipa Kwa Simu",
+                    "label": "Buy Goods",
                     "fields": [
                         {
                             "name": "till",
@@ -100,7 +100,7 @@
                     }
                 },
                 "buy_goods": {
-                    "label": "Lipa Kwa Simu",
+                    "label": "Buy Goods",
                     "fields": [
                         {
                             "name": "till",
@@ -173,7 +173,7 @@
                     }
                 },
                 "buy_goods": {
-                    "label": "Lipa Kwa Simu",
+                    "label": "Buy Goods",
                     "fields": [
                         {
                             "name": "till",
@@ -250,7 +250,7 @@
                     }
                 },
                 "buy_goods": {
-                    "label": "Lipa kwa T-PESA",
+                    "label": "Buy Goods",
                     "fields": [
                         {
                             "name": "till",
@@ -295,7 +295,7 @@
                     }
                 },
                 "buy_goods": {
-                    "label": "Lipa Hapa",
+                    "label": "Buy Goods",
                     "fields": [
                         {
                             "name": "till",

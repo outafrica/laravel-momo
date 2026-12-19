@@ -255,12 +255,18 @@ func Check(service string, journey Journey, field, value string) (Answer, error)
 	if !utf8.ValidString(value) {
 		return answer(base, false, false, false, "", ReasonBadCharacters), nil
 	}
-	cleaned := strings.Map(func(r rune) rune {
-		if unicode.IsSpace(r) || (found.Kind == KindPhone && strings.ContainsRune("-.()/", r)) {
-			return -1
-		}
-		return r
-	}, value)
+	var cleaned string
+	if found.Kind == KindName || found.Kind == KindReason {
+		// Words keep one space between them; codes and numbers lose every space.
+		cleaned = strings.Join(strings.FieldsFunc(value, unicode.IsSpace), " ")
+	} else {
+		cleaned = strings.Map(func(r rune) rune {
+			if unicode.IsSpace(r) || (found.Kind == KindPhone && strings.ContainsRune("-.()/", r)) {
+				return -1
+			}
+			return r
+		}, value)
+	}
 	if cleaned == "" {
 		if found.Required {
 			return answer(base, false, false, true, "", ReasonEmpty), nil

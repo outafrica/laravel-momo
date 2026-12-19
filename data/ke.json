@@ -67,7 +67,7 @@
                     "source": {"name": "Airtel Money Kenya: getting started", "url": "https://www.airtelmoney.ke/gettingstarted", "date": "2026-12-18"}
                 },
                 "buy_goods": {
-                    "label": "Buy Goods with Airtel Money Till",
+                    "label": "Buy Goods",
                     "fields": [
                         {"name": "till", "kind": "till_number", "required": true, "label": "Till number"}
                     ],
@@ -101,7 +101,7 @@
                     "source": {"name": "Telkom: T-kash Paybill. Paybill numbers are \"currently 6 digits\", so no length is set; businesses define their own accounts.", "url": "https://telkom.co.ke/t-kash/t-kash-business/t-kash-pay-bills/", "date": "2026-12-18"}
                 },
                 "buy_goods": {
-                    "label": "T-kash Till",
+                    "label": "Buy Goods",
                     "fields": [
                         {"name": "till", "kind": "till_number", "required": true, "label": "Till Number"}
                     ],

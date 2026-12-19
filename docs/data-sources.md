@@ -6,6 +6,8 @@ A source must be the provider's own published document: its website, terms, deve
 
 Where a provider documents no rule for a field, the entry uses the loosest rule its documents allow, usually none, so a real payment is never refused because a rule was guessed.
 
+Every `buy_goods` journey's label is "Buy Goods", whatever the provider calls it, so apps show the same journey the same way: the maintainer's decision on 2026-12-19. The tables below keep each provider's own name for it, so payers' menus can be matched to it.
+
 ## Kenya
 
 **Status:** M-PESA, Airtel Money and T-Kash approved by the maintainer on 2026-12-18; Equitel not ready. Every source below was read on the provider's site on 2026-12-18.
@@ -164,3 +166,53 @@ Provider AzamPesa Tanzania Limited. No telco: "It is not tied to a specific mobi
 - **Left out:**
   - `pay_bill`: [Bill payments](https://azampesa.co.tz/en/bill-payments) has payers "select Company" from a list, then "Enter Reference Number". There is no business number to type, so it doesn't fit `pay_bill`.
   - `pay_business_phone` and `top_up`: AzamPesa documents neither. Its business pages link no developer documents.
+
+## Uganda
+
+**Status:** MTN MoMo and Airtel Money approved by the maintainer on 2026-12-19, with these decisions: MTN's merchant codes are digits with no length rule; the reason both providers ask for is a required `reason` field; every `buy_goods` is labelled "Buy Goods"; each service keeps its telco, so another network's number gets the `other_telco` warning. Every source below was read on the provider's site on 2026-12-19.
+
+The telco names are those Google's phone data gives Uganda's numbers, which laravel-country-utils' `carrier` returns.
+
+### MTN MoMo (`ug.mtn_momo`)
+
+Provider MTN Mobile Money Uganda. Telco `MTN`. Currency UGX.
+
+| Journey | Label | Fields | Lookups | Source |
+|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Enter Recipient's Phone Number"; `reason` "Enter Reason for sending" | none documented | [Customer](https://www.mtn.co.ug/momo/customer/) |
+| `buy_goods` | Pay with MOMO, MoMoPay ("Option 1: Merchant Code") | `till` merchant code "Enter the merchant code provided", digits | none: the page says only "Confirm the details", not a name | [Pay with MOMO](https://www.mtn.co.ug/momo/pay-with-momo/); [MoMoPay FAQs](https://www.mtn.co.ug/helppersonal/momopay/); [Merchant](https://www.mtn.co.ug/momo/merchant/) |
+
+- **Send money:** the steps are "Dial *165#", "Select Send Money", "Choose to send Money to a Mobile User", then the number, the amount and "Enter Reason for sending". The page says nothing about skipping the reason, so it is required. MTN publishes no rule for it, so it has none.
+- **Other networks:** the page says money can also go to a number "on MTN or another network", by a secret code the receiver cashes at an agent. That way has no number to type, so the `phone` field is for MoMo wallets, and a number another telco was given gets the `other_telco` warning. It never blocks.
+- **Merchant codes:** the FAQs say merchant premises display "a 6 digit merchant code", and the merchant page calls it "a 6-digit unique number". The field requires digits but no length, so a real payment is never refused if MTN lengthens its codes.
+- **Lookups:** no MTN page says the recipient's or merchant's name is shown before the payer confirms. The send money steps go straight from the reason to "Confirm Enter PIN Code".
+- **Left out:**
+  - `pay_bill`: billers such as KCCA, URA and schools are picked from a menu, then a reference is typed. There is no business number to type, so it doesn't fit `pay_bill`, as with AzamPesa in Tanzania.
+  - `pay_business_phone`: MTN documents payments to merchants only by merchant code.
+  - `top_up`: MTN Uganda's [MTN Open API FAQ](https://www.mtn.co.ug/helppersonal/mtn-open-api/) names RequestToPay and points to momodeveloper.mtn.com, whose documentation shows only its menu and "Sign in" without an account.
+
+### Airtel Money (`ug.airtel_money`)
+
+Provider Airtel Money Uganda. Telco `Airtel`. Currency UGX.
+
+Airtel Uganda's Airtel Money site is [airtelmoney.ug](https://www.airtelmoney.ug/), linked from airtel.co.ug. The airtel.co.ug pages found by search refuse every reader (403), but airtelmoney.ug reads normally. It was read in a browser without signing in, declining optional cookies.
+
+| Journey | Label | Fields | Lookups | Source |
+|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Enter the phone number (person you are sending to)" | none documented | [Getting started](https://www.airtelmoney.ug/getting_started) |
+| `pay_bill` | Pay bill ("Select Other") | `business` business number "Enter Business Number"; `reason` "Enter Reason" | none documented | [Getting started](https://www.airtelmoney.ug/getting_started), Bill Payment |
+
+- **Send money:** the steps are "*185# > 1. Send Money", then the number, the amount and the PIN. The page's fee table has a column for "Sending to MTN", and its Q&A says money can go "to any phone owner or user in Uganda". Airtel keeps its telco, so an MTN number gets the `other_telco` warning, which never blocks.
+- **Pay bill:** documented under Bill Payment for Total and Mo Gas stations: "Select Pay bill", "Select Other", "Enter Business Number", then the amount and "Enter Reason". The examples are fuel stations, but "Other" is pay bill's general entry. Billers with their own menu entry (water, UMEME, pay TV, school fees) are picked from a menu, so they aren't `pay_bill`.
+- **Business numbers and reasons:** Airtel publishes no length or character rule for either, so neither field has one. The page says nothing about skipping the reason, so it is required.
+- **Left out:**
+  - `buy_goods`: Airtel Money Pay's [merchant FAQ](https://cdn-webportal.airtelstream.net/website/uganda/assets/pdf/Airtel-Money-Pay-Merchant-FAQs-2026.pdf), linked from [Airtel Money Pay](https://www.airtelmoney.ug/airtelmoneypay), is written for merchants. It says each merchant gets "a seven-digit merchant code" but gives no steps or prompts for the payer, so the journey has no source yet.
+  - `pay_business_phone`: Airtel documents no way to pay a business by its phone number.
+  - `top_up`: Airtel's developer portal sent every documentation page to a country login for Kenya and Tanzania.
+
+### Not included
+
+- **Wave (Wave Transfer Limited):** it operates in Uganda, but its only Uganda document, its [terms](https://wave.com/en/terms_ug), gives no steps, prompts or merchant payments.
+- **Lyca Money:** not launched. LycaMobile's site documents no mobile money service.
+- **M-Sente (UTL):** no current UTL page documents it.
+- **Africell Money:** Africell left Uganda in 2021.

@@ -6,6 +6,7 @@
     "ke.airtel_money buy_goods till: min_length is a whole number from 1",
     "ke.airtel_money buy_goods: source url must be https",
     "ke.tkash send_money: source date \"2999-01-01\" is not a real day in the past",
+    "ke.tkash buy_goods: buy_goods is labelled Buy Goods",
     "ke.tkash buy_goods phone: a phone field's rules are the country's",
     "ke.tkash buy_goods: source date \"2026-02-30\" is not a real day in the past",
     "ke.tkash top_up: unknown lookup call_back",

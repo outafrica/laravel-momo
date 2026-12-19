@@ -32,7 +32,7 @@ Each option has these fields:
 | `currency` | text | The currency asked for. |
 | `scope` | text | `domestic` when the currency is the country's own, `international` when it is a foreign currency a wallet there holds. |
 | `journey` | text | The journey asked for. |
-| `label` | text | The service's own name for the journey, such as `Lipa na M-PESA Pay Bill`. |
+| `label` | text | The service's own name for the journey, such as `Lipa na M-PESA Pay Bill`. Every `buy_goods` journey is labelled `Buy Goods`. |
 | `fields` | list of objects | What the user types, in order. See below. |
 | `lookups` | list of text | Checks the provider offers for this journey, such as `name_check`, for information. Laravel Momo never calls them. |
 | `source` | object | Where the entry comes from: `name`, `url` and `date` (`YYYY-MM-DD`), the day it was last checked against the source. |
@@ -45,8 +45,8 @@ Each option has these fields:
 | `kind` | text | What it holds. One code from the list below. |
 | `required` | true or false | Whether the user must fill it. |
 | `label` | text | The service's own label, such as `Business number`. |
-| `min_length` | number or null | The fewest characters, once spaces are removed. |
-| `max_length` | number or null | The most characters, once spaces are removed. |
+| `min_length` | number or null | The fewest characters, once spaces are removed or, for names and reasons, made single. |
+| `max_length` | number or null | The most characters, counted the same way. |
 | `characters` | text | Which characters are allowed: `digits`, `letters_digits` or `any`. |
 
 A `phone` field has no lengths: the country's phone rules decide.
@@ -76,9 +76,9 @@ A form should stop the user only when `valid` is false. Laravel validation rules
 
 ### How a value is read
 
-- Spaces are removed first: Unicode's White_Space characters, such as the no-break space that copying from a page brings.
+- Spaces are removed first: Unicode's White_Space characters, such as the no-break space that copying from a page brings. Names and reasons are words, so they keep one space wherever there were spaces between words, and lose those at the start and end.
 - **Nothing left:** for a required field, `valid` and `complete` are false, `can_complete` is true and the reason is `empty`. For an optional field, the answer is valid and complete.
-- `formatted` is the value without its spaces, unless a rule below says otherwise.
+- `formatted` is the value so cleaned, unless a rule below says otherwise.
 
 ### Phone fields
 
@@ -96,10 +96,10 @@ The service's country and telcos decide, through laravel-country-utils (Google's
 
 ### Other fields
 
-Business numbers, tills, account references and names follow the field's rules:
+Business numbers, tills, account references, names and reasons follow the field's rules:
 
 1. A character its `characters` doesn't allow is `bad_characters`, and it can't complete. `digits` allows 0 to 9, `letters_digits` a to z, A to Z and 0 to 9. `any` allows everything but control characters.
-2. Lengths are counted in characters, once spaces are removed:
+2. Lengths are counted in characters, once the value is cleaned:
    - over `max_length` is `bad_length`, and it can't complete;
    - under `min_length` isn't complete yet, with no reason.
 3. Otherwise it's complete and valid. A field without lengths is complete as soon as anything is typed.
@@ -135,8 +135,9 @@ A service lists only the journeys it has.
 | `till_number` | A till's number. |
 | `account_reference` | The account at the business, such as an invoice or meter number. |
 | `name` | A person's or business's name. |
+| `reason` | What the payment is for, in the payer's words, such as MTN MoMo's "Reason for sending". |
 
-Business numbers, tills and references are checked for format only: length, characters, and any check digit the provider publishes.
+Business numbers, tills, references and reasons are checked for format only: length, characters, and any check digit the provider publishes.
 
 ### Lookups
 
