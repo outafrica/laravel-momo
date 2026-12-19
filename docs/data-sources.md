@@ -1066,3 +1066,41 @@ MTN MoMo: mtn.ci answered with a Cloudflare 522 (the server timed out). Recheck 
 ### Not checked
 
 The BCEAO's register of e-money issuers.
+
+## Mali
+
+**Status:** Orange Money and Wave approved by the maintainer on 2026-12-19. The sources below were read on 2026-12-19.
+
+The currency is XOF. Malian numbers are eight digits, with no trunk 0. The telco names are Google's: Orange, Sotelma (Moov Africa Malitel) and Atel (Telecel). Field labels are in English, with the French quoted below.
+
+### Orange Money (`ml.orange_money`)
+
+Provider Orange Mali. Telco `Orange`. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source |
+|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's phone number" | none documented | [Transfert national](https://www.orangemali.com/fr/transfert/transfert-national.html) |
+| `buy_goods` | Buy Goods | `till` "Merchant code" | none documented | [Le paiement marchand: Sarali](https://www.orangemali.com/fr/paiement/le-paiement-marchand-sarali.html) |
+
+- **Send money:** « #144#1*1* Numéro de téléphone du bénéficiaire *Montant à transférer *1* Code Secret # ». Orange says you can send « partout au Mali vers les numéros Orange », so other networks' numbers warn.
+- **Buy Goods (Sarali):** « Composez le #144# option 8. Entrez ensuite le code marchand que le vendeur vous donnera », then the amount and PIN. In Orange's other mode the seller types the customer's number, so there is no field to fill in.
+- **Left out:** `pay_bill`: named billers (ISAGO, water and electricity, TV, Orange bills).
+
+### Wave (`ml.wave`)
+
+Provider Wave Mali; the e-money issuer is UBA Mali. No telcos. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Conditions Générales d'Utilisation « Wave », Mali](https://www.wave.com/fr/terms_uba_ml/) | Wave Senegal |
+
+The terms define « Bénéficiaire » and list « Transfert d'argent via un porte-monnaie électronique ». The label is Wave Senegal's plain "Phone number", not Wave's wording.
+
+### Not included
+
+- Moov Money (Moov Africa Malitel): moov-africa.ml didn't answer twice. Recheck later.
+- Telecel Mali's wallet: not researched yet.
+
+### Not checked
+
+The BCEAO's register of e-money issuers.
