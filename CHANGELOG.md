@@ -14,6 +14,7 @@ Every release is listed here, newest first.
 - Ethiopia: telebirr and M-PESA, send money, pay bill and Buy Goods. telebirr publishes its own steps; M-PESA's fields come from Kenya's M-PESA, and it sends to any network.
 - Zambia: MTN MoMo's send money and Buy Goods. MTN Zambia publishes no prompts, so the fields come from MTN Uganda. Airtel's site couldn't be read, and Zamtel publishes no steps.
 - Mozambique: M-Pesa's send money and Buy Goods, with Vodacom RDC's fields, and e-Mola's send money, with HaloPesa's, another Viettel service. Mozambican numbers have no trunk 0.
+- Zimbabwe: EcoCash's send money and Buy Goods, in dollars, and OneMoney's send money, in dollars and ZiG. Send money is a plain phone field, as neither publishes its prompts.
 
 ## 0.3.0 (2026-12-19)
 

@@ -1,0 +1,83 @@
+{
+    "country": "ZW",
+    "services": [
+        {
+            "service": "zw.ecocash",
+            "name": "EcoCash",
+            "provider": "EcoCash Zimbabwe",
+            "telcos": [
+                "Econet"
+            ],
+            "currencies": [
+                "USD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "EcoCash: Send Money (\"send money to a single or multiple mobile wallets\"); the FAQs say you can send to someone who isn't an Econet customer. No prompts are published and no sister service has been done, so the maintainer chose a plain phone field; the label is not the provider's wording.",
+                        "url": "https://ecocash.co.zw/ecocash-send-money/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "EcoCash: Pay Merchant. *151#, PIN, Make Payment, Merchant, \"Enter Merchant Code\", then the amount.",
+                        "url": "https://ecocash.co.zw/pay-merchant/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "zw.onemoney",
+            "name": "OneMoney",
+            "provider": "NetOne",
+            "telcos": [
+                "Net*One"
+            ],
+            "currencies": [
+                "USD",
+                "ZWG"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "NetOne: How to fund your OneMoney Wallet (the sender uses \"the Send Money option on their *111# menu\" with your registered NetOne number). No prompts are published and no sister service has been done, so the maintainer chose a plain phone field; the label is not the provider's wording.",
+                        "url": "https://www.netone.co.zw/posts/how-to-fund-your-onemoney-wallet-",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
