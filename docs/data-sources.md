@@ -1148,3 +1148,28 @@ Telecel Faso's wallet: not researched yet.
 ### Not checked
 
 The BCEAO's register of e-money issuers.
+
+## Guinea
+
+**Status:** Wave approved by the maintainer on 2026-12-19. The source below was read on 2026-12-19.
+
+The currency is GNF. Guinean numbers are nine digits, with no trunk 0. Google's telco names are Orange, Areeba (MTN), Cellcom, Sotelgui and Intercel.
+
+### Wave (`gn.wave`)
+
+Provider Wave Mobile Money (WAVE MOBILE MONEY SA, licensed by the Banque Centrale de la République de Guinée). No telcos. Currency GNF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Conditions Générales d'Utilisation « Wave », Guinée](https://www.wave.com/fr/terms_gn/) | Wave Senegal |
+
+The terms cover transfers between e-money accounts and make you responsible for the beneficiary's details (« des numéros de téléphone de Bénéficiaires incorrects »). The label is Wave Senegal's plain "Phone number", not Wave's wording.
+
+### Not included
+
+- Orange Money Guinée: orange-guinee.com didn't answer twice. Recheck later.
+- MTN MoMo Guinée: mtn.com.gn's TLS certificate doesn't match its address. Recheck later.
+
+### Not checked
+
+The BCRG's register of e-money issuers.

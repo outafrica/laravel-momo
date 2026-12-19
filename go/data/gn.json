@@ -1,0 +1,33 @@
+{
+    "country": "GN",
+    "services": [
+        {
+            "service": "gn.wave",
+            "name": "Wave",
+            "provider": "Wave Mobile Money",
+            "telcos": [],
+            "currencies": [
+                "GNF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Wave: Conditions Générales d'Utilisation, Guinea (WAVE MOBILE MONEY SA, licensed by the BCRG; transfers go to a Bénéficiaire's phone number). No prompts are published, so the field is Wave Senegal's plain \"Phone number\", not Wave's wording.",
+                        "url": "https://www.wave.com/fr/terms_gn/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}

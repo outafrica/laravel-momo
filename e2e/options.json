@@ -7,6 +7,8 @@
     {"country": " ken ", "currency": "kes", "journey": "top_up", "options": [{"service": "ke.mpesa", "service_name": "M-PESA", "provider": "Safaricom", "country": "KE", "currency": "KES", "scope": "domestic", "journey": "top_up", "label": "M-PESA Express", "fields": [{"name": "phone", "kind": "phone", "required": true, "label": "Phone number", "min_length": null, "max_length": null, "characters": "any"}], "lookups": [], "source": {"name": "Safaricom Daraja: M-Pesa Express", "url": "https://developer.safaricom.co.ke/apis/MpesaExpressSimulate", "date": "2026-12-18"}}], "why": "an alpha-3 code and small letters are read as KE and KES"},
     {"country": "KE", "currency": "USD", "journey": "send_money", "services": [], "why": "no Kenyan wallet holds dollars"},
     {"country": "MW", "currency": "MWK", "journey": "send_money", "services": [], "why": "a real country with no data yet"},
+    {"country": "GN", "currency": "GNF", "journey": "send_money", "services": ["gn.wave"], "why": "Wave sends Guinean francs"},
+    {"country": "GN", "currency": "XOF", "journey": "send_money", "services": [], "why": "Guinea uses the franc guinéen, not the CFA franc"},
     {"country": "BF", "currency": "XOF", "journey": "send_money", "services": ["bf.moov_money", "bf.orange_money", "bf.wave"], "why": "three wallets send CFA francs in Burkina Faso"},
     {"country": "BF", "currency": "XOF", "journey": "buy_goods", "services": [], "why": "no provider in Burkina Faso documents a merchant prompt"},
     {"country": "ML", "currency": "XOF", "journey": "send_money", "services": ["ml.orange_money", "ml.wave"], "why": "two wallets send CFA francs in Mali"},

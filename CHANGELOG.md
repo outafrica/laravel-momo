@@ -28,6 +28,7 @@ Every release is listed here, newest first.
 - Côte d'Ivoire: Moov Money's send money, from Moov's own steps, Orange Money's send money and Buy Goods with Orange's fields from other countries, and Wave's send money with Wave Senegal's field, in XOF.
 - Mali: Orange Money's send money and Buy Goods (Sarali), from Orange's own steps, and Wave's send money with Wave Senegal's field, in XOF.
 - Burkina Faso: Orange Money's send money, from Orange's own steps, Moov Money's send money with Moov Côte d'Ivoire's fields, and Wave's send money with Wave Senegal's field, in XOF.
+- Guinea: Wave's send money with Wave Senegal's field, in GNF.
 
 ## 0.3.0 (2026-12-19)
 
