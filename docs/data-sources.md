@@ -1270,3 +1270,52 @@ Provider Celtiis Bénin. No telcos: an account opens on any network. Currency XO
 ### Not checked
 
 The BCEAO's register of e-money issuers.
+
+## Cameroon
+
+**Status:** MTN MoMo, Orange Money and Wave approved by the maintainer on 2026-12-19. The sources below were read on 2026-12-19.
+
+The currency is XAF, the Central African CFA franc. Cameroonian mobiles are nine digits starting 6, with no trunk 0; the old eight-digit form is no longer valid. The telco names are Google's: MTN Cameroon, Orange, NEXTTEL and Camtel.
+
+### MTN MoMo (`cm.mtn_momo`)
+
+Provider MTN Cameroon. Telco `MTN Cameroon`. Currency XAF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's Phone Number"; `reason` "Reason for sending" (optional) | none documented | [MoMo Account Management](https://mtn.cm/helppersonal/momo-account/) | MTN Congo |
+
+"Dial \*126# and enter the MoMo Menu. From there you have the option to either send money…". For a non-MTN number: "Dial \*126# • Choose “1” for “money transfer” • Choose “2” for “to non-MTN number” • Enter the number • Enter the amount • Choose a secret code…", so other networks' numbers only warn. MTN-to-MTN prompts aren't published, so the fields are MTN Congo's.
+
+No Buy Goods: mtn.cm's MoMo Pay link goes to MTN Group's generic momo.mtn.com, which says nothing about Cameroon.
+
+### Orange Money (`cm.orange_money`)
+
+Provider Orange Cameroun. No telcos: an account opens on any network. Currency XAF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's number" | none documented | [FAQ Orange Money](https://orangemoney.orange.cm/fr/assistance/faq-orange-money.html) | Orange Côte d'Ivoire |
+| `buy_goods` | Buy Goods | `till` "Merchant code" | none documented | [Paiement marchand](https://orangemoney.orange.cm/fr/om-paiement/flash-pay.html) | Orange Cameroun |
+
+- **Send money:** « Transférer de l'argent sur toute l'étendue du territoire camerounais », with no prompts. « Vous pouvez avoir un compte Orange Money, Peu importe votre réseau », so no number warns.
+- **Buy Goods:** « Payer en composant le #150\*47# … et saisir le code du marchand puis insérer votre code secret Orange Money », and « soit grâce à un Code Marchand, soit à partir du QR Code ».
+
+### Wave (`cm.wave`)
+
+Provider Wave Cameroun; the payment service provider is Commercial Bank-Cameroun (C.B.C.), with WAVE TRANSFER S.A. as distributor. No telcos. Currency XAF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Conditions Générales d'Utilisation « Wave », Cameroun (C.B.C.)](https://www.wave.com/fr/terms_cbc_cm/) | Wave Senegal |
+
+The terms list « transfert d'argent domestique d'un portefeuille de Monnaie Électronique à un autre » and define « Bénéficiaire ». The label is Wave Senegal's plain "Phone number", not Wave's wording. The terms also list « paiement marchand », with no prompts, so Buy Goods is left out.
+
+### Not included
+
+- NEXTTEL's and Camtel's wallets: not researched yet.
+- Named billers (ENEO, Camwater, Canal+): `pay_bill` is left out.
+
+### Not checked
+
+The BEAC's register of e-money issuers.

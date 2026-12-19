@@ -38,6 +38,7 @@ pub(crate) const FILES: &[&str] = &[
     include_str!("../data/gn.json"),
     include_str!("../data/ne.json"),
     include_str!("../data/bj.json"),
+    include_str!("../data/cm.json"),
 ];
 
 /// The longest national number in Google's phone data.
