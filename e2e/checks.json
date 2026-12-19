@@ -162,5 +162,8 @@
     {"service": "et.telebirr", "journey": "send_money", "field": "phone", "value": "0701 234 567", "valid": true, "complete": true, "can_complete": true, "formatted": "+251701234567", "warnings": ["other_telco"], "why": "Safaricom's range"},
     {"service": "et.mpesa", "journey": "send_money", "field": "phone", "value": "0911 234 567", "valid": true, "complete": true, "can_complete": true, "formatted": "+251911234567", "why": "M-PESA sends to any network, so no warning"},
     {"service": "et.telebirr", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
-    {"service": "et.mpesa", "journey": "pay_bill", "field": "account", "value": "AB 12", "valid": true, "complete": true, "can_complete": true, "formatted": "AB12"}
+    {"service": "et.mpesa", "journey": "pay_bill", "field": "account", "value": "AB 12", "valid": true, "complete": true, "can_complete": true, "formatted": "AB12"},
+    {"service": "zm.mtn_momo", "journey": "send_money", "field": "phone", "value": "0966 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+260966123456", "why": "MTN's range"},
+    {"service": "zm.mtn_momo", "journey": "send_money", "field": "phone", "value": "0971 234 567", "valid": true, "complete": true, "can_complete": true, "formatted": "+260971234567", "warnings": ["other_telco"], "why": "Airtel's range"},
+    {"service": "zm.mtn_momo", "journey": "buy_goods", "field": "till", "value": "12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"}
 ]
