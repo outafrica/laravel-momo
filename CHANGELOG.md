@@ -30,6 +30,7 @@ Every release is listed here, newest first.
 - Burkina Faso: Orange Money's send money, from Orange's own steps, Moov Money's send money with Moov Côte d'Ivoire's fields, and Wave's send money with Wave Senegal's field, in XOF.
 - Guinea: Wave's send money with Wave Senegal's field, in GNF.
 - Niger: Airtel Money's send money and Buy Goods with Airtel Congo's fields, Moov Money's send money with Moov Côte d'Ivoire's fields, and Wave's send money with Wave Senegal's field, in XOF.
+- Benin: MTN MoMo's send money and Buy Goods (Buy Goods with MTN Congo's field), Moov Money's send money and Buy Goods, and Celtiis Cash's send money and Buy Goods, in XOF.
 
 ## 0.3.0 (2026-12-19)
 

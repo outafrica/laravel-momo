@@ -1219,3 +1219,54 @@ The wallets on Google's "Orange" ranges and on Niger Telecoms: not researched ye
 ### Not checked
 
 The BCEAO's register of e-money issuers.
+
+## Benin
+
+**Status:** MTN MoMo, Moov Money and Celtiis Cash approved by the maintainer on 2026-12-19. The sources below were read on 2026-12-19.
+
+The currency is XOF. Beninese numbers are ten digits starting 01; the old eight-digit form is no longer valid. The telco names are Google's: MTN, Moov and Celtiis.
+
+### MTN MoMo (`bj.mtn_momo`)
+
+Provider MTN Bénin. Telco `MTN`. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's number"; `reference` "Reference" (kind `reason`, required) | none documented | [Envoyer de l'argent](https://www.mtn.bj/momo/particulier/envoyer-de-largent/) | MTN Bénin |
+| `buy_goods` | Buy Goods | `till` "Merchant ID" | none documented | [MoMo](https://www.mtn.bj/momo/) | MTN Congo |
+
+- **Send money:** « Composez \*880# et choisissez 1. Entrez le numéro du destinataire et répétez ce numéro. Entrez le montant à transférer et entrez une référence (Par exemple: argent d'anniversaire, frais de scolarité). » Option 2 sends to a non-MTN number, whose holder gets a 12-digit code, so other networks' numbers only warn. The reference is required because MTN's own steps ask for it, as MTN Ghana's do.
+- **Buy Goods:** the MoMo page says « Transférez des fonds et effectuez des achats à l'aide de votre téléphone » and links to MoMo Pay. The [MoMo Pay page](https://www.mtn.bj/momo/particulier/momo-pay/) did not finish loading on two tries, so the field is MTN Congo's.
+
+### Moov Money (`bj.moov_money`)
+
+Provider Moov Africa Bénin. Telco `Moov`. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's number" | none documented | [Transfert d'argent](https://www.moov-africa.bj/transfert-dargent/) | Moov Africa Bénin |
+| `buy_goods` | Buy Goods | `merchant` "Merchant number" (kind `phone`); `reference` "Reference" (kind `reason`, required) | none documented | [Paiement marchand](https://www.moov-africa.bj/paiement-marchand/) | Moov Africa Bénin |
+
+- **Send money:** « Pour transférer de l'argent, le client saisit le numéro du destinataire, le montant et le valide avec son code secret » (`*855*1*1*1#`). Sending to another network (`*855*1*2#`) also asks for the recipient's first and family names; Momo has no name field, so that path is left out and other networks' numbers warn.
+- **Buy Goods:** « \*855\*4\*choisir principal (1)\* numéro du marchand\* montant\* référence\* code secret# », and « La référence est relative à la nature de l'achat effectué ». Merchants hold a Moov Money « marchand » SIM, so the merchant number is checked as a phone number.
+
+### Celtiis Cash (`bj.celtiis_cash`)
+
+Provider Celtiis Bénin. No telcos: an account opens on any network. Currency XOF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Pourquoi C'cash ?](https://www.celtiis.bj/particuliers/celtiis-cash/pourquoi-ccash/) | none: a plain label |
+| `buy_goods` | Buy Goods | `till` "Merchant code" | none documented | [Paiement C'cash](https://www.celtiis.bj/particuliers/celtiis-cash/paiement-ccash/) | Celtiis Bénin |
+
+- **Send money:** « Envoyez et recevez de l'argent facilement entre utilisateurs C'cash », and « Pas besoin d'une SIM Celtiis… Ouvrez vous-même votre compte quel que soit votre réseau ». No prompts are published and there is no sister service, so "Phone number" is not Celtiis's wording.
+- **Buy Goods:** « Scannez le QR code du marchand ou insérez son code puis renseignez le montant à payer. »
+
+### Not included
+
+- Wave: its terms list no Benin issuer.
+- Named billers (SBEE, SONEB, SGDS, Canal+): `pay_bill` is left out.
+
+### Not checked
+
+The BCEAO's register of e-money issuers.

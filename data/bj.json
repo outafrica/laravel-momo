@@ -1,0 +1,156 @@
+{
+    "country": "BJ",
+    "services": [
+        {
+            "service": "bj.mtn_momo",
+            "name": "MTN MoMo",
+            "provider": "MTN Bénin",
+            "telcos": [
+                "MTN"
+            ],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Bénin: Envoyer de l'argent (« Composez *880# et choisissez 1. Entrez le numéro du destinataire et répétez ce numéro. Entrez le montant à transférer et entrez une référence »; option 2 sends to a non-MTN number).",
+                        "url": "https://www.mtn.bj/momo/particulier/envoyer-de-largent/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant ID"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN Bénin: MoMo (« Transférez des fonds et effectuez des achats à l'aide de votre téléphone », with a MoMo Pay link). No prompts are published, so the field is MTN Congo's.",
+                        "url": "https://www.mtn.bj/momo/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "bj.moov_money",
+            "name": "Moov Money",
+            "provider": "Moov Africa Bénin",
+            "telcos": [
+                "Moov"
+            ],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Moov Africa Bénin: Transfert d'argent (« le client saisit le numéro du destinataire, le montant et le valide avec son code secret », *855*1*1*1#). Sending to other networks also asks for the recipient's names and is left out.",
+                        "url": "https://www.moov-africa.bj/transfert-dargent/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Merchant number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Moov Africa Bénin: Paiement marchand (« *855*4*choisir principal (1)* numéro du marchand* montant* référence* code secret# »; « La référence est relative à la nature de l'achat effectué »).",
+                        "url": "https://www.moov-africa.bj/paiement-marchand/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "bj.celtiis_cash",
+            "name": "Celtiis Cash",
+            "provider": "Celtiis Bénin",
+            "telcos": [],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Celtiis Bénin: Pourquoi C'cash ? (« Envoyez et recevez de l'argent facilement entre utilisateurs C'cash »; « Pas besoin d'une SIM Celtiis… quel que soit votre réseau »). No prompts are published and there is no sister service, so \"Phone number\" is not Celtiis's wording.",
+                        "url": "https://www.celtiis.bj/particuliers/celtiis-cash/pourquoi-ccash/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Celtiis Bénin: Paiement C'cash (« Scannez le QR code du marchand ou insérez son code puis renseignez le montant à payer »).",
+                        "url": "https://www.celtiis.bj/particuliers/celtiis-cash/paiement-ccash/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
