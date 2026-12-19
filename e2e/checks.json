@@ -111,5 +111,12 @@
     {"service": "rw.mtn_momo", "journey": "send_money", "field": "reason", "value": " school  fees ", "valid": true, "complete": true, "can_complete": true, "formatted": "school fees"},
     {"service": "rw.mtn_momo", "journey": "buy_goods", "field": "till", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
     {"service": "rw.airtel_money", "journey": "buy_goods", "field": "till", "value": "1234567", "valid": true, "complete": true, "can_complete": true, "formatted": "1234567", "why": "digits, but no length: none is published"},
-    {"service": "rw.airtel_money", "journey": "buy_goods", "field": "till", "value": "12A456", "valid": false, "complete": false, "can_complete": false, "formatted": "12A456", "reason": "bad_characters"}
+    {"service": "rw.airtel_money", "journey": "buy_goods", "field": "till", "value": "12A456", "valid": false, "complete": false, "can_complete": false, "formatted": "12A456", "reason": "bad_characters"},
+    {"service": "bi.lumicash", "journey": "send_money", "field": "phone", "value": "69 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+25769123456"},
+    {"service": "bi.lumicash", "journey": "send_money", "field": "phone", "value": "+257 61 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+25761123456"},
+    {"service": "bi.lumicash", "journey": "send_money", "field": "phone", "value": "79 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+25779123456", "warnings": ["other_telco"], "why": "Leo's range: may have moved to Lumitel"},
+    {"service": "bi.lumicash", "journey": "send_money", "field": "phone", "value": "73 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+25773123456", "warnings": ["unknown_prefix"], "why": "a range not given to anyone yet"},
+    {"service": "bi.lumicash", "journey": "send_money", "field": "phone", "value": "69 12 34 5", "valid": false, "complete": false, "can_complete": true, "formatted": "6912345", "why": "a digit short"},
+    {"service": "bi.lumicash", "journey": "send_money", "field": "phone", "value": "22 22 12 34", "valid": false, "complete": true, "can_complete": false, "formatted": "22221234", "reason": "invalid_number", "why": "a Bujumbura landline"},
+    {"service": "bi.lumicash", "journey": "send_money", "field": "phone", "value": "+250 788 123 456", "valid": false, "complete": false, "can_complete": false, "formatted": "+250788123456", "reason": "invalid_number", "why": "a Rwandan number"}
 ]

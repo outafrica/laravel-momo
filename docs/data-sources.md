@@ -6,7 +6,7 @@ A source must be the provider's own published document: its website, terms, deve
 
 Where a provider documents no rule for a field, the entry uses the loosest rule its documents allow, usually none, so a real payment is never refused because a rule was guessed.
 
-Where a provider's own pages show a service works but don't publish its prompts, the journey takes its fields from the same provider's journey in a country already listed, unless what the new country does publish differs: the maintainer's rule of 2026-12-19. Its source is still the new country's own page that shows the service, and the source's note names the journey the fields come from.
+Where a provider's own pages show a service works but don't publish its prompts, the journey takes its fields from the same provider's journey in a country already listed, unless what the new country does publish differs: the maintainer's rule of 2026-12-19. A sister service of the same group, such as Viettel's Lumicash and HaloPesa, counts as the same provider. Its source is still the new country's own page that shows the service, and the source's note names the journey the fields come from.
 
 Every `buy_goods` journey's label is "Buy Goods", whatever the provider calls it, so apps show the same journey the same way: the maintainer's decision on 2026-12-19. The tables below keep each provider's own name for it, so payers' menus can be matched to it.
 
@@ -261,3 +261,33 @@ Both providers say money can go to other networks. Each service keeps its telco,
 ### Not checked
 
 KtRN as a mobile money provider; the National Bank of Rwanda's list of licensed payment service providers.
+
+## Burundi
+
+**Status:** Lumicash's send money approved by the maintainer on 2026-12-19; Lumicash's merchant payments and EcoCash not ready. Every source below was read on the provider's site on 2026-12-19.
+
+Burundi's numbers have eight digits and no trunk 0. The telco names are those Google's phone data gives them: Lumitel (6x), Leo (29, 71, 72, 76, 79), Smart Mobile (75, 78) and Onatel (77).
+
+### Lumicash (`bi.lumicash`)
+
+Provider Lumitel S.A., part of Viettel, as Halotel is in Tanzania. Telco `Lumitel`. Currency BIF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send money to any Lumitel customer | `phone` "Phone number" | none documented | [Lumicash](https://lumitel.bi/package-vas/1629461669794) | HaloPesa Tanzania's `send_money` |
+
+- **Send money:** the page lists "Send money to any Lumitel customer", says to dial *163# and follow the instructions, and has a transfer tariff for registered and unregistered receivers. It names no prompts. HaloPesa's send money, another Viettel service, is a phone number with no named prompt, so Lumicash's is too.
+- **Other networks:** the page names only Lumitel customers. Lumicash keeps its telco, so another network's number gets the `other_telco` warning. It never blocks.
+- **Left out:**
+  - `buy_goods`: the page lists "Pay merchants" and a merchant payment tariff, but no steps or fields, and no Viettel service here documents a merchant field to take one from.
+  - `pay_bill`: OBR and town hall payments are picked from a menu, with no business number.
+  - `pay_business_phone` and `top_up`: nothing found. Lumitel's FAQ page has no Lumicash entries.
+
+### Not included
+
+- **EcoCash (Econet Leo):** [EcoCash Burundi](https://econet.bi/index.php/ecocash) lists bank services, WorldRemit, town hall and StarTimes payments and loans, and "composez *100#". No page documents sending to another wallet in Burundi or paying a merchant, its tariffs page is empty, and no EcoCash in another listed country has fields to take.
+- **Smart Pesa (Smart Mobile)** and **Onatel:** no current page found.
+
+### Not checked
+
+The Bank of the Republic of Burundi's list of licensed e-money issuers, which isn't published online.
