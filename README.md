@@ -41,6 +41,7 @@ The app's screen decides the journey; the package never guesses it.
 | Kenya | M-PESA (Safaricom) | `send_money`, `pay_bill`, `buy_goods`, `pay_business_phone`, `top_up` |
 | Kenya | Airtel Money | `send_money`, `buy_goods` |
 | Kenya | T-Kash (Telkom) | `send_money`, `pay_bill`, `buy_goods` |
+| Kenya | Equitel | `send_money`, `buy_goods` |
 | Tanzania | M-Pesa (Vodacom) | `send_money`, `buy_goods` |
 | Tanzania | Airtel Money | `send_money`, `pay_bill`, `buy_goods` |
 | Tanzania | Mixx by Yas | `send_money`, `pay_bill`, `buy_goods` |

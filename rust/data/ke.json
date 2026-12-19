@@ -109,6 +109,31 @@
                     "source": {"name": "Telkom: T-kash Buy Goods. No rule is published for till numbers, so none is set.", "url": "https://telkom.co.ke/t-kash/t-kash-personal/buy-goods/", "date": "2026-12-18"}
                 }
             }
+        },
+        {
+            "service": "ke.equitel",
+            "name": "Equitel",
+            "provider": "Finserve Africa",
+            "telcos": ["Airtel", "Finserve"],
+            "currencies": ["KES"],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {"name": "phone", "kind": "phone", "required": true, "label": "Recipient's phone number"}
+                    ],
+                    "lookups": [],
+                    "source": {"name": "Equitel: FAQs (money sent to an Equitel line: \"the sender specifies the recipient's mobile phone number\"). The Send Money page confirms free Equitel to Equitel transfers.", "url": "https://equitel.com/faqs/", "date": "2026-12-19"}
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {"name": "till", "kind": "till_number", "required": true, "label": "Till number"}
+                    ],
+                    "lookups": [],
+                    "source": {"name": "Equity Bank Kenya: Pay with Equity (Equitel: Menu > My Money > Pay for goods & services, to \"one merchant Till Number\"). No format is published, so the number has no rule.", "url": "https://equitygroupholdings.com/ke/pay-send-money/sme-small-business/payment-services/pay-with-equity/", "date": "2026-12-19"}
+                }
+            }
         }
     ]
 }
