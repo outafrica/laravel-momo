@@ -142,5 +142,16 @@
     {"service": "cd.airtel_money", "journey": "send_money", "field": "phone", "value": "0992 345 67", "valid": false, "complete": false, "can_complete": true, "formatted": "099234567", "why": "a digit short: the 0 doesn't count"},
     {"service": "cd.airtel_money", "journey": "send_money", "field": "phone", "value": "+250 788 123 456", "valid": false, "complete": false, "can_complete": false, "formatted": "+250788123456", "reason": "invalid_number", "why": "a Rwandan number"},
     {"service": "cd.mpesa", "journey": "buy_goods", "field": "till", "value": "12 345", "valid": true, "complete": true, "can_complete": true, "formatted": "12345"},
-    {"service": "cd.airtel_money", "journey": "buy_goods", "field": "till", "value": "AB 1234", "valid": true, "complete": true, "can_complete": true, "formatted": "AB1234", "why": "Airtel publishes no format for a till number"}
+    {"service": "cd.airtel_money", "journey": "buy_goods", "field": "till", "value": "AB 1234", "valid": true, "complete": true, "can_complete": true, "formatted": "AB1234", "why": "Airtel publishes no format for a till number"},
+    {"service": "so.evc_plus", "journey": "send_money", "field": "phone", "value": "061 234 5678", "valid": true, "complete": true, "can_complete": true, "formatted": "+252612345678"},
+    {"service": "so.evc_plus", "journey": "send_money", "field": "phone", "value": "+252 77 234 5678", "valid": true, "complete": true, "can_complete": true, "formatted": "+252772345678"},
+    {"service": "so.evc_plus", "journey": "send_money", "field": "phone", "value": "062 234 5678", "valid": true, "complete": true, "can_complete": true, "formatted": "+252622345678", "warnings": ["other_telco"], "why": "Somtel's range"},
+    {"service": "so.zaad", "journey": "send_money", "field": "phone", "value": "063 234 5678", "valid": true, "complete": true, "can_complete": true, "formatted": "+252632345678"},
+    {"service": "so.zaad", "journey": "send_money", "field": "phone", "value": "061 234 5678", "valid": true, "complete": true, "can_complete": true, "formatted": "+252612345678", "warnings": ["other_telco"], "why": "Hormuud's range"},
+    {"service": "so.evc_plus", "journey": "send_money", "field": "phone", "value": "061 234", "valid": false, "complete": false, "can_complete": true, "formatted": "061234", "why": "too short"},
+    {"service": "so.evc_plus", "journey": "send_money", "field": "phone", "value": "+254 712 345 678", "valid": false, "complete": false, "can_complete": false, "formatted": "+254712345678", "reason": "invalid_number", "why": "a Kenyan number"},
+    {"service": "so.zaad", "journey": "buy_goods", "field": "till", "value": "500 123", "valid": true, "complete": true, "can_complete": true, "formatted": "500123"},
+    {"service": "so.sahal", "journey": "buy_goods", "field": "till", "value": "AB 12", "valid": true, "complete": true, "can_complete": true, "formatted": "AB12", "why": "Golis publishes no format"},
+    {"service": "so.sahal", "journey": "pay_bill", "field": "business", "value": "123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "123456"},
+    {"service": "so.sahal", "journey": "pay_bill", "field": "account", "value": "INV-0042", "valid": true, "complete": true, "can_complete": true, "formatted": "INV-0042"}
 ]

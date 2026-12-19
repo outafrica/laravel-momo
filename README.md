@@ -57,8 +57,11 @@ The app's screen decides the journey; the package never guesses it.
 | DR Congo | M-Pesa (Vodacom), in francs or dollars | `send_money`, `buy_goods` |
 | DR Congo | Orange Money, in francs or dollars | `send_money` |
 | DR Congo | Airtel Money, in francs or dollars | `send_money`, `buy_goods` |
+| Somalia | EVC Plus (Hormuud), in dollars or shillings | `send_money` |
+| Somalia | ZAAD (Telesom), in dollars | `send_money`, `buy_goods` |
+| Somalia | Sahal (Golis), in dollars | `buy_goods`, `pay_bill` |
 
-Each journey's source, from the provider's own pages, is in [docs/data-sources.md](docs/data-sources.md). Where a provider publishes no rule for a field, the field has none, so a real payment is never refused on a guess. Where a provider shows a service works but publishes no prompts, as in Rwanda and Burundi, the fields are the same provider's, or a sister service's, from a country already listed. Somalia comes next.
+Each journey's source, from the provider's own pages, is in [docs/data-sources.md](docs/data-sources.md). Where a provider publishes no rule for a field, the field has none, so a real payment is never refused on a guess. Where a provider shows a service works but publishes no prompts, as in Rwanda and Burundi, the fields are the same provider's, or a sister service's, from a country already listed.
 
 ## Phone numbers
 
@@ -80,7 +83,7 @@ use Outafrica\Momo\Facades\Momo;
 
 Momo::options('KE', 'KES', 'pay_bill');   // M-PESA and T-Kash, with the fields each needs
 Momo::check('ke.mpesa', 'pay_bill', 'business', '888 880');   // an Answer
-Momo::countries('send_money');            // ['BI', 'CD', 'KE', 'RW', 'SS', 'TZ', 'UG']
+Momo::countries('send_money');            // ['BI', 'CD', 'KE', 'RW', 'SO', 'SS', 'TZ', 'UG']
 ```
 
 A validation rule for form requests fails only when the value isn't valid, so a warning never blocks:

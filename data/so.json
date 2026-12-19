@@ -1,0 +1,136 @@
+{
+    "country": "SO",
+    "services": [
+        {
+            "service": "so.evc_plus",
+            "name": "EVC Plus",
+            "provider": "Hormuud Telecom",
+            "telcos": [
+                "Hormuud"
+            ],
+            "currencies": [
+                "USD",
+                "SOS"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Hormuud: EVC Plus, How to Send Money (*770#, PIN, 4, \"Enter the phone number\", then the amount and 1 to confirm). Hormuud's blog says EVC Plus runs on the US dollar and accepts the Somali shilling.",
+                        "url": "https://hormuud.com/EvcPlus",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "so.zaad",
+            "name": "ZAAD",
+            "provider": "Telesom",
+            "telcos": [
+                "Telesom"
+            ],
+            "currencies": [
+                "USD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Dollar to personal accounts",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Telesom: ZAAD Services, short codes (*880*mobile-number*Amount# sends dollars to a personal account). Somaliland shillings have no ISO code, so only dollars are listed.",
+                        "url": "https://telesom.com/personal/zaad",
+                        "date": "2026-12-19"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Telesom: ZAAD Services, short codes (*883*merchant-number*Amount# sends dollars to a merchant account). No format is published, so the number has no rule.",
+                        "url": "https://telesom.com/personal/zaad",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        },
+        {
+            "service": "so.sahal",
+            "name": "Sahal",
+            "provider": "Golis Telecom",
+            "telcos": [
+                "Golis Telecom"
+            ],
+            "currencies": [
+                "USD"
+            ],
+            "journeys": {
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Store account number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Golis Telecom: Sahal, Buy goods & services (*884*account number*amount#, paying \"directly to the store account number\", then confirm the merchant name). No format is published, so the number has no rule.",
+                        "url": "https://golistelecom.com/sahal/",
+                        "date": "2026-12-19"
+                    }
+                },
+                "pay_bill": {
+                    "label": "Paybill",
+                    "fields": [
+                        {
+                            "name": "business",
+                            "kind": "business_number",
+                            "required": true,
+                            "label": "Business number"
+                        },
+                        {
+                            "name": "account",
+                            "kind": "account_reference",
+                            "required": true,
+                            "label": "Account number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Golis Telecom: Sahal, Paybill (*888#, Pay Bill, \"Enter 'business number' of the company\", \"Enter the 'account number' of the bill\", then the amount in US$). No formats are published, so neither field has a rule.",
+                        "url": "https://golistelecom.com/sahal/",
+                        "date": "2026-12-19"
+                    }
+                }
+            }
+        }
+    ]
+}
