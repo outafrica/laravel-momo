@@ -35,6 +35,7 @@ Every release is listed here, newest first.
 - Gabon: Airtel Money's send money and Buy Goods, in XAF.
 - Chad: Airtel Money's send money and Buy Goods, and Moov Money's send money with Moov Côte d'Ivoire's fields and Buy Goods with Moov Bénin's, in XAF.
 - Central African Republic: Telecel Money's send money with Telecel Ghana's fields, in XAF.
+- Equatorial Guinea: Muni Dinero's send money, in XAF.
 
 ## 0.3.0 (2026-12-19)
 

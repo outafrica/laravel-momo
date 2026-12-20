@@ -259,5 +259,8 @@
     {"service": "cf.telecel_money", "journey": "send_money", "field": "phone", "value": "75 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+23675123456", "why": "Telecel's range; no trunk 0"},
     {"service": "cf.telecel_money", "journey": "send_money", "field": "phone", "value": "72 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+23672123456", "warnings": ["other_telco"], "why": "Telecel sends to other networks, so an Orange number only warns"},
     {"service": "cf.telecel_money", "journey": "send_money", "field": "phone", "value": "71 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+23671123456", "warnings": ["unknown_prefix"], "why": "71 is no known range, which warns rather than fails"},
-    {"service": "cf.telecel_money", "journey": "send_money", "field": "reference", "value": "", "valid": true, "complete": true, "can_complete": true, "formatted": "", "why": "the borrowed reference is optional"}
+    {"service": "cf.telecel_money", "journey": "send_money", "field": "reference", "value": "", "valid": true, "complete": true, "can_complete": true, "formatted": "", "why": "the borrowed reference is optional"},
+    {"service": "gq.muni_dinero", "journey": "send_money", "field": "phone", "value": "551 23 45 67", "valid": true, "complete": true, "can_complete": true, "formatted": "+240551234567", "why": "Muni's range; no trunk 0"},
+    {"service": "gq.muni_dinero", "journey": "send_money", "field": "phone", "value": "222 45 67 89", "valid": true, "complete": true, "can_complete": true, "formatted": "+240222456789", "warnings": ["other_telco"], "why": "a GETESA number only warns for Muni Dinero"},
+    {"service": "gq.muni_dinero", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the phone number is required"}
 ]
