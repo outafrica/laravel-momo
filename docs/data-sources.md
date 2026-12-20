@@ -1444,3 +1444,31 @@ Provider Muni Dinero S.A. Telco `Muni`. Currency XAF.
 ### Not checked
 
 The BEAC's register of e-money issuers.
+
+## Comoros
+
+**Status:** MVola approved by the maintainer on 2026-12-20, and its source read that day.
+
+The currency is KMF. Comorian numbers are seven digits, with no trunk 0. The telco names are Google's: Comores Telecom and TELCO.
+
+### MVola (`km.mvola`)
+
+Provider MVola Comores. Telco `TELCO`. Currency KMF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Receiver number" | none documented | [Mvola Comores on the App Store](https://apps.apple.com/us/app/mvola-comores/id6472446298) | MVola Madagascar |
+| `buy_goods` | Buy Goods | `till` "Merchant number" (kind `till_number`) | none documented | [Mvola Comores on the App Store](https://apps.apple.com/us/app/mvola-comores/id6472446298) | MVola Madagascar |
+
+- The listing's seller is Telecom Malagasy, MVola Madagascar's operator. It says « Transferez de l’argent a vos proches sans avoir a vous deplacer », « Payez vos achats : factures internet, eau et electricite, television et media, courses » and « Faites-vous payer plus facilement grace a la technologie QR Code ». It publishes no prompts, so the fields are MVola Madagascar's.
+- The telco is TELCO only, the network MVola Comores runs on (now branded Yas Comores). MVola Madagascar lists every network because MVola there says it sends to them; MVola Comores doesn't say so. A Comores Telecom number only warns.
+
+### Not included
+
+- Huri Money (Comores Telecom): comorestelecom.km links to its Huri Money app, but the Play listing returns "not found", and the site has no Huri Money page. To recheck.
+- Holo (Banque de Développement des Comores): a bank wallet, not researched.
+- Named billers: `pay_bill` is left out.
+
+### Not checked
+
+The Banque Centrale des Comores' register of e-money issuers.
