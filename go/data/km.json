@@ -1,0 +1,52 @@
+{
+    "country": "KM",
+    "services": [
+        {
+            "service": "km.mvola",
+            "name": "MVola",
+            "provider": "MVola Comores",
+            "telcos": [
+                "TELCO"
+            ],
+            "currencies": [
+                "KMF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Receiver number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MVola: Mvola Comores on the App Store (« Transferez de l’argent a vos proches sans avoir a vous deplacer »). No prompts are published, so the fields are MVola Madagascar's.",
+                        "url": "https://apps.apple.com/us/app/mvola-comores/id6472446298",
+                        "date": "2026-12-20"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MVola: Mvola Comores on the App Store (« Payez vos achats : … courses »; « Faites-vous payer plus facilement grace a la technologie QR Code »). No prompts are published, so the fields are MVola Madagascar's.",
+                        "url": "https://apps.apple.com/us/app/mvola-comores/id6472446298",
+                        "date": "2026-12-20"
+                    }
+                }
+            }
+        }
+    ]
+}
