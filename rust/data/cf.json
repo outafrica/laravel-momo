@@ -1,0 +1,41 @@
+{
+    "country": "CF",
+    "services": [
+        {
+            "service": "cf.telecel_money",
+            "name": "Telecel Money",
+            "provider": "Telecel Centrafrique",
+            "telcos": [
+                "Telecel"
+            ],
+            "currencies": [
+                "XAF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient phone number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Telecel Centrafrique: Telecel Money (\"Send cash to family\"; Transfers: \"Transfer between Telecel subscribers\", \"Transfer to another network\"). No prompts are published, so the fields are Telecel Ghana's, with the reference optional.",
+                        "url": "https://telecel-rca.com/telecel-money/",
+                        "date": "2026-12-20"
+                    }
+                }
+            }
+        }
+    ]
+}
