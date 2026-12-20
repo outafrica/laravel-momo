@@ -7,6 +7,8 @@
     {"country": " ken ", "currency": "kes", "journey": "top_up", "options": [{"service": "ke.mpesa", "service_name": "M-PESA", "provider": "Safaricom", "country": "KE", "currency": "KES", "scope": "domestic", "journey": "top_up", "label": "M-PESA Express", "fields": [{"name": "phone", "kind": "phone", "required": true, "label": "Phone number", "min_length": null, "max_length": null, "characters": "any"}], "lookups": [], "source": {"name": "Safaricom Daraja: M-Pesa Express", "url": "https://developer.safaricom.co.ke/apis/MpesaExpressSimulate", "date": "2026-12-18"}}], "why": "an alpha-3 code and small letters are read as KE and KES"},
     {"country": "KE", "currency": "USD", "journey": "send_money", "services": [], "why": "no Kenyan wallet holds dollars"},
     {"country": "MW", "currency": "MWK", "journey": "send_money", "services": [], "why": "a real country with no data yet"},
+    {"country": "GQ", "currency": "XAF", "journey": "send_money", "services": ["gq.muni_dinero"], "why": "Muni Dinero sends CFA francs in Equatorial Guinea"},
+    {"country": "GQ", "currency": "XAF", "journey": "buy_goods", "options": [], "why": "no Buy Goods journey is documented for Equatorial Guinea"},
     {"country": "CF", "currency": "XAF", "journey": "send_money", "services": ["cf.telecel_money"], "why": "Telecel Money sends CFA francs in the Central African Republic"},
     {"country": "CF", "currency": "XAF", "journey": "buy_goods", "options": [], "why": "no Buy Goods journey is documented for the Central African Republic"},
     {"country": "TD", "currency": "XAF", "journey": "send_money", "services": ["td.airtel_money", "td.moov_money"], "why": "two wallets send CFA francs in Chad"},

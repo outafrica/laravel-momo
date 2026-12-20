@@ -1,0 +1,35 @@
+{
+    "country": "GQ",
+    "services": [
+        {
+            "service": "gq.muni_dinero",
+            "name": "Muni Dinero",
+            "provider": "Muni Dinero S.A.",
+            "telcos": [
+                "Muni"
+            ],
+            "currencies": [
+                "XAF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Muni Dinero S.A.: Muni Dinero on Google Play (\"send and receive money from Equatorial Guinea, the CEMAC region, and from other countries\"). No prompts are published and Momo has no sister service, so the label is a plain \"Phone number\", not Muni's own wording.",
+                        "url": "https://play.google.com/store/apps/details?id=com.munidinero.subscriber.prod",
+                        "date": "2026-12-20"
+                    }
+                }
+            }
+        }
+    ]
+}

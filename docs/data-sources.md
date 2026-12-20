@@ -1416,3 +1416,31 @@ Provider Telecel Centrafrique. Telco `Telecel`. Currency XAF.
 ### Not checked
 
 The BEAC's register of e-money issuers.
+
+## Equatorial Guinea
+
+**Status:** Muni Dinero approved by the maintainer on 2026-12-20, and its source read that day.
+
+The currency is XAF. Equatoguinean numbers are nine digits, with no trunk 0. The telco names are Google's: GETESA and Muni.
+
+### Muni Dinero (`gq.muni_dinero`)
+
+Provider Muni Dinero S.A. Telco `Muni`. Currency XAF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Muni Dinero on Google Play](https://play.google.com/store/apps/details?id=com.munidinero.subscriber.prod) | none: a plain label |
+
+- **Send money:** Muni Dinero S.A.'s own app listing says the app lets you "send and receive money from Equatorial Guinea, the CEMAC region, and from other countries". It publishes no prompts, and Momo has no sister service to borrow from, so the field is a plain "Phone number". **This is not Muni's own wording.**
+- munidinero.com, whose services page is said to give `*423#` then 2 for a national transfer, blocked the browser with a Cloudflare page. To recheck.
+- **Buy Goods:** the listing names billers (SEGESA, Canal+) and Muni's own products, not merchant payments, so it is left out.
+
+### Not included
+
+- GETESA: getesa.gq lists only airtime transfers (« \*111\*N° teléfono\*monto\*PIN# Transferencia P2P — Enviar saldo a otro número »), not a money wallet.
+- BGFIMobile, BGFIBank's wallet: not researched.
+- Named billers (SEGESA, Canal+): `pay_bill` is left out.
+
+### Not checked
+
+The BEAC's register of e-money issuers.
