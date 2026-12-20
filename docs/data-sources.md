@@ -1388,3 +1388,31 @@ Provider Moov Africa Tchad. Telco `Moov`. Currency XAF.
 ### Not checked
 
 The BEAC's register of e-money issuers.
+
+## Central African Republic
+
+**Status:** Telecel Money approved by the maintainer on 2026-12-20, and its source read that day.
+
+The currency is XAF. Central African numbers are eight digits, with no trunk 0. The telco names are Google's: Orange, Telecel, Nationlink and A-Cell.
+
+### Telecel Money (`cf.telecel_money`)
+
+Provider Telecel Centrafrique. Telco `Telecel`. Currency XAF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient phone number"; `reference` "Reference" (kind `reason`, optional) | none documented | [Telecel Money](https://telecel-rca.com/telecel-money/) | Telecel Ghana |
+
+- **Send money:** the page offers "Send cash to family", "Transfer between Telecel subscribers" and "Transfer to another network". It publishes no prompts or USSD steps, so the fields are Telecel Ghana's, Telecel Centrafrique's sister service. Telecel Ghana's own steps ask for a reference; it is optional here because Telecel Centrafrique doesn't say it asks for one.
+- Since Telecel sends to other networks, an Orange, Nationlink or A-Cell number only warns.
+- **Buy Goods:** the page lists "Merchant payment", but publishes no prompts, and Telecel Ghana has no Buy Goods journey to borrow, so it is left out.
+
+### Not included
+
+- Orange Money (Orange Centrafrique): orange.cf didn't answer, twice. To recheck.
+- Moov Money (Moov Africa Centrafrique): moov-africa.cf didn't answer, twice. To recheck.
+- Named billers (ENERCA): `pay_bill` is left out.
+
+### Not checked
+
+The BEAC's register of e-money issuers.
