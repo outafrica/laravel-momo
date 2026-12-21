@@ -2127,3 +2127,31 @@ The currency is NPR. Google lists NCell, Nepal Telecom, NDCL, Smart Telecom, UTL
 ### Not checked
 
 - The other 11 licensed wallets: QPay, MOCO, Nimbuzz Pay, Dpaisa, YOApp, Yatra Card, DigiPay, iPay, iCash, N-Cash and City Pay.
+
+## Bhutan
+
+**Status:** all four approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is BTN. Google lists two networks: B-Mobile of Bhutan Telecom and TashiCell of Tashi InfoComm.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| eTeeru (`bt.eteeru`) | TashiCell | TashiCell of Tashi InfoComm | `send_money` | `phone` "Mobile number" | none documented | [eTeeru: keep it simple](https://www.tashicell.com/eteeru/eteeru-keep-it-simple), Send Money | the provider's own page |
+| MyPay (`bt.mypay`) | Bhutan National Bank | none | `send_money` | `phone` "Mobile number" | none documented | [Registration form](https://bnb.bt/wp-content/uploads/2023/05/MyPay-Application-Form.pdf), terms | the provider's own terms, not the prompt |
+| goBoB (`bt.gobob`) | Bank of Bhutan | none | `send_money` | `phone` "Mobile number" | none documented | [goBoB](https://www.bob.bt/personal-banking/digital-banking/gobob/) | not the provider's prompt |
+| B-Ngul (`bt.b_ngul`) | Bhutan Telecom | B-Mobile of Bhutan Telecom | `send_money` | `account` "Account number" | none documented | [Registration form](https://bt.bt/wp-content/uploads/2024/11/B-Wallet-B-Ngul-Registration-Form-1.pdf), terms of B-Ngul | the provider's own terms, not the prompt |
+
+- **eTeeru:** "You can either send to a registered eTeeru user or simply send to a mobile number". TashiCell's [FAQ](https://www.tashicell.com/eteeru) says "Users with TashiCell mobile number" can register, so another network's number gets a warning.
+- **MyPay:** "The Mobile Number will be assigned to your MyPay wallet", and the customer is responsible for "keying in the correct mobile number or account number for the fund transfer". The account number is a BNB bank account, so it is left out. The wallet needs no bank account.
+- **goBoB:** it lists "Pay Money through your Contacts" and "Request and Send Money", and needs a mobile number to register, but doesn't say what is typed. It needs no bank account. Tourists register with a number from their own country, which this field refuses.
+- **B-Ngul:** the customer is responsible for "keying in the correct account number for the fund transfer request". Nothing says what an account number looks like. It may be the wallet's mobile number, but that isn't confirmed, so the field accepts anything. This and goBoB are the weakest sources here.
+
+### Not included
+
+- B-Wallet: it pays from a bank account.
+- Paying shops: a QR code, with no shop code found for any wallet.
+
+### Not checked
+
+- GerabPay and TBank Wallet: searches found nothing about them.
+- The Royal Monetary Authority's list of e-money issuers.

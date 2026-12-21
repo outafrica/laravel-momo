@@ -62,6 +62,7 @@ Every release is listed here, newest first.
 - Sri Lanka: eZ Cash's send money, Buy Goods and pay bill, mCash's send money and Buy Goods, and FriMi's send money, in LKR.
 - Nepal: eSewa's, Khalti's, Moru's and Namaste Pay's send money, in NPR.
 - A new field kind, `phone_or_email`, for eSewa, whose accounts are under a mobile number or an email address. Apps that handle each kind by name need to add it.
+- Bhutan: eTeeru's, MyPay's, goBoB's and B-Ngul's send money, in BTN.
 
 ## 0.3.0 (2026-12-19)
 
