@@ -90,7 +90,8 @@ The service's country and telcos decide, through laravel-country-utils (Google's
 4. **The length of the country's mobile numbers** is complete, then:
    - a valid mobile number is valid, in E.164. If Google's data gives it to a telco that isn't one of the service's, the warning is `other_telco`. A number with no telco in the data gets no warning, and nor does any number for a service with no telcos, such as AzamPesa, which takes every network's numbers;
    - a valid number that isn't mobile, such as a landline or toll-free number: `invalid_number`;
-   - not a valid number, so a range Google's data doesn't have yet: valid, with the warning `unknown_prefix`, in E.164 too.
+   - not a valid number, but more digits could still give one of the country's mobile lengths: not complete yet, with no reason. Some countries, such as Liberia, have mobile numbers of several lengths, and a short one that Google's data doesn't know is more likely half-typed;
+   - otherwise a range Google's data doesn't have yet: valid, with the warning `unknown_prefix`, in E.164 too.
 
 `formatted` is E.164 once valid, and the cleaned value (digits, and `+` if typed) before.
 

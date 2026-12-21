@@ -267,7 +267,14 @@ class Momo
             return self::answer($answer, false, true, $this->canGrow($cleaned, $country), $cleaned, Reason::InvalidNumber);
         }
 
-        return self::answer($answer, true, true, true, $this->e164($cleaned, $code, $country), null, [Warning::UnknownPrefix]);
+        $formatted = $this->e164($cleaned, $code, $country);
+        // Some countries have mobile numbers of several lengths, so an unknown number of a shorter
+        // one is more likely half-typed than new.
+        if ($this->canGrow($formatted, $country)) {
+            return self::answer($answer, false, false, true, $cleaned);
+        }
+
+        return self::answer($answer, true, true, true, $formatted, null, [Warning::UnknownPrefix]);
     }
 
     /**
@@ -287,14 +294,15 @@ class Momo
 
     /**
      * A number of mobile length that Google's data doesn't know, in E.164: the national number is
-     * what follows the calling code or the leading 0.
+     * what follows the calling code or the trunk 0. In countries such as Côte d'Ivoire the leading
+     * 0 is part of the number: without it, what is left hasn't the length of a mobile number.
      */
     private function e164(string $cleaned, string $code, string $country): string
     {
         if ($cleaned[0] === '+') {
             return $cleaned;
         }
-        if ($cleaned[0] === '0') {
+        if ($cleaned[0] === '0' && $this->phone->hasMobileLength('+'.$code.substr($cleaned, 1), $country)) {
             return '+'.$code.substr($cleaned, 1);
         }
         $rest = substr($cleaned, strlen($code));
