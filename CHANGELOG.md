@@ -67,6 +67,7 @@ Every release is listed here, newest first.
 - Afghanistan: ATOMA Pay's and e& money's send money and Buy Goods, and My Money's and HesabPay's send money, in AFN.
 - India: FinoPay's, MobiKwik's and the Airtel wallet's send money, in INR.
 - Iran: Iran Wallet's and JibJet's send money, in IRR.
+- Cambodia: TrueMoney's, Asia Weiluy's and eMoney's send money, in KHR and USD.
 
 ## 0.3.0 (2026-12-19)
 
