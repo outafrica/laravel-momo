@@ -2293,3 +2293,36 @@ The currencies are KHR and USD, which all three wallets hold. Phone numbers have
 - Pi Pay: its [site](https://www.pipay.com/the-app), dated 2021, mentions transfers but not what is typed.
 - DaraPay: its web address no longer resolves, and no steps naming the field were found.
 - Paying shops: the pages read describe QR codes, with no shop code to type.
+
+## Indonesia
+
+**Status:** all seven approved by the maintainer on 2026-12-21. The sources were read that day; i.saku's and AstraPay's through search results only.
+
+The currency is IDR. Mobile numbers have 9 to 12 digits after the first 0. Google lists no number portability for Indonesia. None of the wallets' pages ties it to one network, so no number gets a warning for its network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| GoPay (`id.gopay`) | PT Dompet Anak Bangsa | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://gopay.co.id/bantuan/transfer/bagaimana-cara-transfer-ke-pengguna-gopay) | the provider's own help page |
+| OVO (`id.ovo`) | PT Visionet Internasional | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://helpcenter.ovo.id/article/360025451112) | the provider's own help page |
+| DANA (`id.dana`) | PT Espay Debit Indonesia Koe | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://www.dana.id/help-center/article/how-to-send-money-to-dana-users-1) | the provider's own help page |
+| LinkAja (`id.linkaja`) | Finarya | none | `send_money` | `phone` "Phone number" | none documented | [Guide](https://company.linkaja.id/news/cara-kirim-uang-pakai-linkaja-praktis-ke-sesama-linkaja-atau-rekening-bank) | the provider's own steps |
+| ShopeePay (`id.shopeepay`) | Shopee | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://help.shopee.co.id/portal/11/article/160410) | the provider's own help page |
+| i.saku (`id.isaku`) | PT Inti Dunia Sukses | none | `send_money` | `phone` "Phone number" | none documented | [Guide](https://www.i-saku.com/kirim-uang/) | the provider's own steps (via search result) |
+| AstraPay (`id.astrapay`) | AstraPay | none | `send_money` | `phone` "Phone number" | none documented | [FAQ](https://webview-faq.astrapay.com/webview/faq) | the provider's own steps (via search result) |
+
+- **GoPay:** Transfer dan terima, then a QR code or "Transfer GoPay" by phone number, and the amount. The sender needs GoPay Plus.
+- **OVO:** Transfer, Ke Sesama OVO, then the receiver's number and the amount. The last step asks you to check the phone number and the receiver's name. The sender needs OVO Premier.
+- **DANA:** Send, Send to a Friend, "Enter the destination number", then the amount. Its [blog](https://www.dana.id/blog/cara-transfer-uang-di-dana/) says it is the phone number (via search result).
+- **LinkAja:** Kirim Uang, Ke Pengguna LinkAja, then the receiver's phone number and the amount. The sender needs a Full Service account.
+- **ShopeePay:** Transfer, Transfer ke Kontak, then a phone number, a contact's name or a Shopee username. This field takes the phone number only.
+- **i.saku:** Transfer, then a contact or the receiver's i.saku number and the amount. Other sites say that is a phone number (via search result). Its own site refused the visit.
+- **AstraPay:** Transfer & Top-up, Sesama Member, No Handphone, then the receiver's phone number and the amount. Its site blocks automated visits and the FAQ's address didn't resolve.
+
+### Not included
+
+- DOKU e-Wallet: its help page gave a phone number or a DOKU ID (via search result), but has been removed.
+- TrueMoney: its [site](https://www.truemoney.co.id/) describes sending cash with a pickup code, not wallet to wallet.
+- BTPN Wow!: a bank account.
+- PayTren: only old reports were found, such as a freeze on its top-ups in 2017.
+- Nusapay, Saldomu, Virgo and EiduPay: no steps for sending to a person were found.
+- Paying shops: done with QR codes; no shop code to type was found.

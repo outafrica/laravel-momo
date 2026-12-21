@@ -1,0 +1,201 @@
+{
+    "country": "ID",
+    "services": [
+        {
+            "service": "id.gopay",
+            "name": "GoPay",
+            "provider": "PT Dompet Anak Bangsa",
+            "telcos": [],
+            "currencies": [
+                "IDR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "GoPay: help page on transfers to GoPay users (Transfer dan terima, Transfer GoPay, by phone number).",
+                        "url": "https://gopay.co.id/bantuan/transfer/bagaimana-cara-transfer-ke-pengguna-gopay",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "id.ovo",
+            "name": "OVO",
+            "provider": "PT Visionet Internasional",
+            "telcos": [],
+            "currencies": [
+                "IDR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "OVO: help page on transfers between OVO users (Transfer, Ke Sesama OVO, the receiver's number and the amount).",
+                        "url": "https://helpcenter.ovo.id/article/360025451112",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "id.dana",
+            "name": "DANA",
+            "provider": "PT Espay Debit Indonesia Koe",
+            "telcos": [],
+            "currencies": [
+                "IDR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "DANA: help page on sending money to DANA users (Send, Send to a Friend, \"Enter the destination number\", the amount).",
+                        "url": "https://www.dana.id/help-center/article/how-to-send-money-to-dana-users-1",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "id.linkaja",
+            "name": "LinkAja",
+            "provider": "Finarya",
+            "telcos": [],
+            "currencies": [
+                "IDR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "LinkAja: guide to sending money (Kirim Uang, Ke Pengguna LinkAja, the receiver's phone number, the amount).",
+                        "url": "https://company.linkaja.id/news/cara-kirim-uang-pakai-linkaja-praktis-ke-sesama-linkaja-atau-rekening-bank",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "id.shopeepay",
+            "name": "ShopeePay",
+            "provider": "Shopee",
+            "telcos": [],
+            "currencies": [
+                "IDR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Shopee: help page on transfers between ShopeePay users (Transfer, Transfer ke Kontak, a phone number, contact name or Shopee username).",
+                        "url": "https://help.shopee.co.id/portal/11/article/160410",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "id.isaku",
+            "name": "i.saku",
+            "provider": "PT Inti Dunia Sukses",
+            "telcos": [],
+            "currencies": [
+                "IDR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "i.saku: Transfer Uang (Transfer, a contact or the receiver's i.saku number, the amount). Read through search results.",
+                        "url": "https://www.i-saku.com/kirim-uang/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "id.astrapay",
+            "name": "AstraPay",
+            "provider": "AstraPay",
+            "telcos": [],
+            "currencies": [
+                "IDR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "AstraPay: FAQ (Transfer & Top-up, Sesama Member, No Handphone, the receiver's phone number). Read through search results.",
+                        "url": "https://webview-faq.astrapay.com/webview/faq",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
