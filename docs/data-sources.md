@@ -1854,3 +1854,35 @@ The currency is STN. Sao Tomean mobile numbers are seven digits with no trunk 0.
 
 - CST and Unitel: web searches, their own sites included, found no wallet from either.
 - BISTP Mobile: a bank's app; how its transfers work isn't described.
+
+## Mauritius
+
+**Status:** my.t money, blink, MCB Juice, Pop and SBM Tag approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is MUR. Mauritian mobile numbers are eight digits with no trunk 0; landlines are mostly seven. Google lists three carriers: Cellplus (Mauritius Telecom), Emtel and MTML. None of the five services is tied to a network: my.t money is open to "anyone with a smartphone and a local SIM card", and the others work from a bank account.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| my.t money (`mu.myt_money`) | Mauritius Telecom | none | `send_money` | `phone` "Mobile number", `reason` "Note" | none documented | [my.t money FAQ](https://www.myt.mu/support/mytmoney/1/money) | my.t money's own steps |
+| my.t money | Mauritius Telecom | none | `buy_goods` | `merchant` "Mobile number" | none documented | [my.t money FAQ](https://www.myt.mu/support/mytmoney/1/money) | my.t money's own steps |
+| blink (`mu.blink`) | Emtel | none | `send_money` | `phone` "Mobile number", `reason` "Remarks" | none documented | [blink support](https://blink.emtel.com/support/) (via search result) | blink's own steps |
+| blink | Emtel | none | `buy_goods` | `merchant` "Mobile number" | none documented | [blink support](https://blink.emtel.com/support/) (via search result) | blink's own wording |
+| MCB Juice (`mu.mcb_juice`) | MCB | none | `send_money` | `phone` "Mobile number" | none documented | [MCB Juice](https://mcb.mu/juice) | not the provider's prompt |
+| Pop (`mu.pop`) | Bank One | none | `send_money` | `phone` "Mobile number", `reason` "Remarks" | none documented | [Send to a phone number](https://www.pop.mu/send-to-a-phone-number/) | Pop's own steps |
+| SBM Tag (`mu.sbm_tag`) | SBM Bank (Mauritius) | none | `send_money` | `phone` "Mobile number" | none documented | [SBM Tag](https://banking.sbmgroup.mu/sbm-tag) | not the provider's prompt |
+
+- **my.t money:** "Transfer by mobile number. Select the number from your contact list, add your amount, put down a note for your own reference". The note isn't said to be optional, so it is required here. A shop can be paid "via the mobile number displayed at your merchant QR code counter".
+- **blink (via search result):** "enter the mobile number of the beneficiary, enter the amount, enter the Remarks", and "as an alternative, you may pay using the merchant's mobile phone number". The support page refused our browser, so this is a weaker source. Only blink users can receive.
+- **MCB Juice:** "Send money to a bank account, card, or mobile number". No prompts are published; "Mobile number" is MCB's wording, not its prompt.
+- **Pop:** "enter a mobile number. Enter the amount you wish to send. Enter your remarks." The remarks aren't said to be optional, so they are required here.
+- **SBM Tag:** "Pay to mobile and Request money: Transfer funds or request payments from other SBM Tag users". No prompts are published.
+
+### Not included
+
+- `buy_goods` for MCB Juice, Pop and SBM Tag: shops are paid by QR code, so there is no number to type.
+- Transfers to bank accounts: these are bank payments, not mobile money.
+- Emtel Cash: its page no longer exists.
+
+### Not checked
+
+- Other banks' apps, such as MauBank's and Absa's.

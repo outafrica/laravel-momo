@@ -1,0 +1,197 @@
+{
+    "country": "MU",
+    "services": [
+        {
+            "service": "mu.myt_money",
+            "name": "my.t money",
+            "provider": "Mauritius Telecom",
+            "telcos": [],
+            "currencies": [
+                "MUR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Note"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Mauritius Telecom: my.t money FAQ (\"Transfer by mobile number … add your amount, put down a note for your own reference\").",
+                        "url": "https://www.myt.mu/support/mytmoney/1/money",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Mauritius Telecom: my.t money FAQ (\"Pay directly via the mobile number displayed at your merchant QR code counter\").",
+                        "url": "https://www.myt.mu/support/mytmoney/1/money",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "mu.blink",
+            "name": "blink",
+            "provider": "Emtel",
+            "telcos": [],
+            "currencies": [
+                "MUR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Remarks"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Emtel: blink support, read through search results (\"enter the mobile number of the beneficiary, enter the amount, enter the Remarks\").",
+                        "url": "https://blink.emtel.com/support/",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Emtel: blink support, read through search results (\"you may pay using the merchant's mobile phone number\").",
+                        "url": "https://blink.emtel.com/support/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "mu.mcb_juice",
+            "name": "MCB Juice",
+            "provider": "MCB",
+            "telcos": [],
+            "currencies": [
+                "MUR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MCB: Juice (\"Send money to a bank account, card, or mobile number\"). No prompts are published.",
+                        "url": "https://mcb.mu/juice",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "mu.pop",
+            "name": "Pop",
+            "provider": "Bank One",
+            "telcos": [],
+            "currencies": [
+                "MUR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Remarks"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Bank One: Pop, Send to a phone number (\"enter a mobile number. Enter the amount you wish to send. Enter your remarks\").",
+                        "url": "https://www.pop.mu/send-to-a-phone-number/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "mu.sbm_tag",
+            "name": "SBM Tag",
+            "provider": "SBM Bank (Mauritius)",
+            "telcos": [],
+            "currencies": [
+                "MUR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "SBM Bank: SBM Tag (\"Pay to mobile\", to other SBM Tag users). No prompts are published.",
+                        "url": "https://banking.sbmgroup.mu/sbm-tag",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}

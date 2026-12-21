@@ -49,6 +49,7 @@ Every release is listed here, newest first.
 - Namibia: MTC Maris's and PayPulse's send money and Buy Goods, and eWallet's, EasyWallet's and MobiMoney's send money, in NAD.
 - Guinea-Bissau: Orange Money's send money and Buy Goods, and TeleTaku's send money, in XOF.
 - São Tomé and Príncipe: Dobra Digital's send money and Buy Goods, in STN. It is the first send money by a reference instead of a phone number.
+- Mauritius: my.t money's and blink's send money and Buy Goods, and MCB Juice's, Pop's and SBM Tag's send money, in MUR.
 
 ## 0.3.0 (2026-12-19)
 
