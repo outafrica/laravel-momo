@@ -1,0 +1,181 @@
+{
+    "country": "NA",
+    "services": [
+        {
+            "service": "na.maris",
+            "name": "MTC Maris",
+            "provider": "MTC",
+            "telcos": [
+                "MTC"
+            ],
+            "currencies": [
+                "NAD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTC Maris: how it works. It lists sending money but no steps, so the label is the one its merchant steps use.",
+                        "url": "https://www.maris.com.na/how-it-works",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTC Maris: how it works (*140*682#, \"Select Pay merchant and enter their identifier (mobile number)\").",
+                        "url": "https://www.maris.com.na/how-it-works",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "na.paypulse",
+            "name": "PayPulse",
+            "provider": "Standard Bank Namibia",
+            "telcos": [],
+            "currencies": [
+                "NAD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Beneficiary mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "PayPulse: how to send money via USSD (*140*6626#, \"Enter Beneficiary mobile number\").",
+                        "url": "https://help.paypulse.na/how-to-send-money-via-ussd/",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant ID"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "PayPulse: how to pay a merchant via USSD (*140*6626#, option 8, \"Enter Merchant ID\"). No format is published for the ID, so none is set.",
+                        "url": "https://help.paypulse.na/how-to-pay-a-merchant-ussd/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "na.ewallet",
+            "name": "eWallet",
+            "provider": "FNB Namibia",
+            "telcos": [],
+            "currencies": [
+                "NAD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Cellphone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "FNB Namibia: eWallet (*140*321#, \"Key in the Cellphone number you want to send to\").",
+                        "url": "https://www.fnbnamibia.com.na/eWallet/index.html",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "na.easywallet",
+            "name": "EasyWallet",
+            "provider": "Bank Windhoek",
+            "telcos": [],
+            "currencies": [
+                "NAD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Bank Windhoek: Mobile App FAQs, EasyWallet (\"the phone number input field\").",
+                        "url": "https://www.bankwindhoek.com.na/Pages/FAQ/MobileAppFAQ.aspx",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "na.mobimoney",
+            "name": "MobiMoney",
+            "provider": "Nedbank Namibia",
+            "telcos": [],
+            "currencies": [
+                "NAD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Cellphone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Nedbank Namibia: MobiMoney (\"Send or receive money to or from a cellphone number\"). The label is from Nedbank's Send Money steps.",
+                        "url": "https://www.nedbank.com.na/personal/bank/digital-banking/mobimoney.html",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
