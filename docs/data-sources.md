@@ -1655,3 +1655,29 @@ The currency is TND. Tunisian numbers are eight digits, with no trunk 0. Google 
 ### Not checked
 
 The Central Bank of Tunisia's list of payment institutions.
+
+## Algeria
+
+**Status:** WIMPAY BNA approved by the maintainer on 2026-12-21. The sources were read that day.
+
+**No steps published:** one line in BNA's Google Play listing says that money can be sent to a mobile number. The label is the listing's own wording, not a prompt from a screen.
+
+The currency is DZD. Algerian mobile numbers are ten digits with the trunk 0. Google lists three carriers: Mobilis, Djezzy and Ooredoo. WIMPAY BNA is a bank's app, so it has no telco and no network's number warns.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| WIMPAY BNA (`dz.wimpay_bna`) | Banque Nationale d'Algérie | none | `send_money` | `phone` "Mobile phone number" | none documented | [Google Play listing](https://play.google.com/store/apps/details?id=com.beyn.bna.wimpay.customer) | BNA's own listing |
+
+- **WIMPAY BNA:** "Transférer de l'argent via un numéro de téléphone mobile". BNA's [service page](https://www.bna.dz/fr/particulier-wimpay-bna/) confirms "opérations de virements pour les utilisateurs « WIMPAY-BNA »", but doesn't say what is typed.
+
+### Not included
+
+- `buy_goods`: shops are paid by QR code, with no number to type.
+- WIMPAY DZ BNA, BNA's newer interbank app: its [page](https://www.bna.dz/fr/wimpay-bna-interbancaire/) says "Cherchez l'ALIAS (Pseudo) ou le RIB de votre bénéficiaire", not a phone number.
+- WIMPAY from BEA, BDL, CPA, CNEP and Al Salam Bank: their listings say "Envoyez de l'argent à vos proches sans saisir leur RIB", but not what is typed instead. bdl.dz didn't answer, and Al Salam Bank's site rejected the request.
+- BaridiMob (Algérie Poste): transfers use the recipient's RIP, a postal account number, and Barid Pay uses QR codes (via search result; poste.dz didn't answer).
+- Mobilis, Djezzy and Ooredoo: no wallet of their own was found.
+
+### Not checked
+
+The Bank of Algeria's list of payment providers.
