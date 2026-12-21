@@ -201,7 +201,7 @@ class DataFilesTest extends TestCase
         if (! is_string($field['label'] ?? null) || $field['label'] === '') {
             $problems[] = "{$at}: no label";
         }
-        if (in_array($field['kind'] ?? null, ['phone', 'phone_check_digit'], true) && array_intersect($keys, ['min_length', 'max_length', 'characters']) !== []) {
+        if (in_array($field['kind'] ?? null, ['phone', 'phone_check_digit', 'phone_or_email'], true) && array_intersect($keys, ['min_length', 'max_length', 'characters']) !== []) {
             $problems[] = "{$at}: a phone field's rules are the country's";
         }
         foreach (['min_length', 'max_length'] as $key) {

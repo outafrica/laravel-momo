@@ -1,0 +1,135 @@
+{
+    "country": "NP",
+    "services": [
+        {
+            "service": "np.esewa",
+            "name": "eSewa",
+            "provider": "Esewa",
+            "telcos": [],
+            "currencies": [
+                "NPR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "account",
+                            "kind": "phone_or_email",
+                            "required": true,
+                            "label": "eSewa ID"
+                        },
+                        {
+                            "name": "purpose",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Purpose"
+                        },
+                        {
+                            "name": "remarks",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Remarks"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "eSewa: How to load money in eSewa, Send Money (\"Enter the eSewa ID you want to transfer funds to\"). Its terms say an eSewa ID is the mobile number or email address used to register. It doesn't say the purpose or remarks are required.",
+                        "url": "https://blog.esewa.com.np/how-to-load-money-in-esewa",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "np.khalti",
+            "name": "Khalti by IME",
+            "provider": "IME Khalti",
+            "telcos": [],
+            "currencies": [
+                "NPR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        },
+                        {
+                            "name": "purpose",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Purpose"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Khalti: Support, Send/Request (\"Enter the mobile number of your friend registered with Khalti\"). It doesn't say the purpose is required.",
+                        "url": "https://khalti.com/info/support/load-fund/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "np.moru",
+            "name": "Moru",
+            "provider": "Pay Nep",
+            "telcos": [],
+            "currencies": [
+                "NPR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Moru ID"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Moru: App Store page (\"your mobile number will be your MORU id\"). It doesn't give the prompt.",
+                        "url": "https://apps.apple.com/np/app/moru-digital-wallet-nepal/id1497676739",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "np.namaste_pay",
+            "name": "Namaste Pay",
+            "provider": "Nepal Digital Payments Company",
+            "telcos": [],
+            "currencies": [
+                "NPR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Namaste Pay: App Store page (\"send money fast and easy to other wallets\"). That a wallet is under its owner's mobile number is from 2021 news, read through search results. The label is ours.",
+                        "url": "https://apps.apple.com/np/app/namaste-pay/id1592488606",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}

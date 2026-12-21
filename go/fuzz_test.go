@@ -94,7 +94,7 @@ func FuzzCheck(f *testing.F) {
 		if answer.Reason != nil && *answer.Reason == ReasonEmpty && answer.Formatted != "" {
 			fail("empty formats as nothing")
 		}
-		isPhone := kind == KindPhone || kind == KindPhoneCheckDigit
+		isPhone := kind == KindPhone || kind == KindPhoneCheckDigit || (kind == KindPhoneOrEmail && !strings.Contains(answer.Formatted, "@"))
 		if len(answer.Warnings) > 1 || (len(answer.Warnings) == 1 && (!answer.Valid || !isPhone)) {
 			fail("one warning at most, only on valid phone numbers")
 		}

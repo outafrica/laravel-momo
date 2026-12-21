@@ -55,7 +55,7 @@ The values above show the layout only; they are not checked facts.
 | `telcos` | The telcos whose numbers the service's wallets use, spelled as Google's phone data names their carriers in English, which is what laravel-country-utils' `carrier` returns. A phone number given to another telco gets the `other_telco` warning. Empty for a service that isn't tied to telcos. |
 | `currencies` | The ISO 4217 currencies its wallets hold in this country. The country's own currency makes its options `domestic`, any other `international`. |
 | `journeys` | Only the journeys the service has, each with its `label`, `fields`, `lookups` and `source`, as in [answers.md](answers.md). A `buy_goods` journey's label is always `Buy Goods`. |
-| `min_length`, `max_length`, `characters` | Left out for a `phone` or `phone_check_digit` field. Left out otherwise means no limit, and `characters` defaults to `any`. Where the provider documents no exact rule, the loosest rule its documents allow, and the source's `name` says so. |
+| `min_length`, `max_length`, `characters` | Left out for a `phone`, `phone_check_digit` or `phone_or_email` field. Left out otherwise means no limit, and `characters` defaults to `any`. Where the provider documents no exact rule, the loosest rule its documents allow, and the source's `name` says so. |
 
 Every journey has its own `source`, because a provider often documents each journey on its own page. A `date` is the day someone last checked the entry against that source, not the day the source was published.
 
@@ -67,5 +67,5 @@ Each language's tests read every file and fail when:
 - the country or a currency isn't laravel-country-utils', or the file's name doesn't match its country;
 - a service code is repeated, or a field name is repeated within a journey;
 - a `top_up` or `pay_business_phone` journey has anything but one `phone` field, or a `buy_goods` journey's label isn't `Buy Goods`;
-- a `phone` or `phone_check_digit` field has its own length or characters (the country's phone rules apply), or a length isn't a whole number from 1, or `min_length` is over `max_length`;
+- a `phone`, `phone_check_digit` or `phone_or_email` field has its own length or characters (the country's phone rules apply), or a length isn't a whole number from 1, or `min_length` is over `max_length`;
 - a source has no `name`, an `url` that isn't `https`, or a `date` that isn't a real day, not in the future.

@@ -135,6 +135,7 @@ class Momo
         return match ($found->kind) {
             Kind::Phone => $this->phone($answer, $country, $telcos, $cleaned),
             Kind::PhoneCheckDigit => $this->phoneCheckDigit($answer, $country, $telcos, $cleaned),
+            Kind::PhoneOrEmail => $this->phoneOrEmail($answer, $country, $telcos, $cleaned),
             default => $this->other($answer, $found, $cleaned),
         };
     }
@@ -298,6 +299,57 @@ class Momo
         return $phone->valid
             ? self::answer($answer, true, true, true, $phone->formatted.substr($cleaned, -1), null, $phone->warnings)
             : $whole;
+    }
+
+    /**
+     * A phone number, or an email address. Without an @ it can still be either: what a phone number
+     * can't hold is the start of an email address.
+     *
+     * @param  Answer  $answer  the service, journey, field and source to answer for
+     * @param  list<string>  $telcos
+     */
+    private function phoneOrEmail(Answer $answer, string $country, array $telcos, string $cleaned): Answer
+    {
+        $email = $this->email($answer, $cleaned);
+        $number = (string) preg_replace('/['.self::PHONE_SEPARATORS.']+/', '', $cleaned);
+        if ($number === '' || str_contains($cleaned, '@')) {
+            return $email;
+        }
+        $phone = $this->phone($answer, $country, $telcos, $number);
+        if ($phone->reason === Reason::BadCharacters) {
+            return $email;
+        }
+
+        return self::answer($answer, $phone->valid, $phone->complete, $phone->canComplete || $email->canComplete, $phone->formatted, $phone->reason, $phone->warnings);
+    }
+
+    /**
+     * An email address as people have them: plain letters, digits and a few signs, an @, and a
+     * domain with a dot. See docs/answers.md.
+     *
+     * @param  Answer  $answer  the service, journey, field and source to answer for
+     */
+    private function email(Answer $answer, string $cleaned): Answer
+    {
+        $halves = explode('@', $cleaned, 2);
+        $local = $halves[0];
+        $domain = $halves[1] ?? null;
+        if (preg_match('/^[A-Za-z0-9.!#$%&\'*+\/=?^_`{|}~-]*\z/', $local) !== 1 || preg_match('/^[A-Za-z0-9.-]*\z/', $domain ?? '') !== 1) {
+            return self::answer($answer, false, false, false, $cleaned, Reason::BadCharacters);
+        }
+        $parts = explode('.', $domain ?? '');
+        if (strlen($cleaned) > 254 || strlen($local) > 64 || max(array_map('strlen', $parts)) > 63) {
+            return self::answer($answer, false, false, false, $cleaned, Reason::BadLength);
+        }
+        $last = array_pop($parts);
+        $badLocal = str_starts_with($local, '.') || str_contains($local, '..') || ($domain !== null && ($local === '' || str_ends_with($local, '.')));
+        $badParts = array_filter($parts, fn (string $part) => $part === '' || $part[0] === '-' || str_ends_with($part, '-'));
+        if ($badLocal || $badParts !== [] || str_starts_with($last, '-')) {
+            return self::answer($answer, false, false, false, $cleaned, Reason::BadFormat);
+        }
+        $done = $parts !== [] && strlen($last) > 1 && ! str_ends_with($last, '-') && ! ctype_digit($last);
+
+        return self::answer($answer, $done, $done, true, $cleaned);
     }
 
     /**
