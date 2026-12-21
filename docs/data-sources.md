@@ -1553,3 +1553,34 @@ Provider BMCI. No telco: it is a bank's wallet. Currency MRU.
 ### Not checked
 
 The Banque Centrale de Mauritanie's register of payment institutions.
+
+## Egypt
+
+**Status:** Vodafone Cash, etisalat money, Orange Cash and WE Pay approved by the maintainer on 2026-12-21, including Vodafone Cash, which rests on search results. The sources were read that day.
+
+**Weaker source than usual:** web.vodafone.com.eg blocked the visit ("Request Rejected"), so Vodafone Cash's wording was read from web search results for the cited page, not from the page itself. Recheck it first.
+
+The currency is EGP. Egyptian mobiles are eleven digits with the trunk 0. Google lists four carriers: Vodafone (010), Etisalat (011), Orange (012) and TE (015), which is Telecom Egypt. Each wallet keeps its telco. All four send to other wallets in Egypt, so other networks' numbers only warn.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Vodafone Cash (`eg.vodafone_cash`) | Vodafone Egypt | `Vodafone` | `send_money` | `phone` "Mobile number" | none documented | [Money Transfer](https://web.vodafone.com.eg/en/money-transfer) (via search result) | Vodafone's own steps |
+| etisalat money (`eg.etisalat_money`) | e& Egypt | `Etisalat` | `send_money` | `phone` "Mobile number" | none documented | [etisalat money](https://www.etisalat.com.eg/portal/etisalat_money/etisalat_money) | e&'s own steps |
+| Orange Cash (`eg.orange_cash`) | Orange Egypt | `Orange` | `send_money` | `phone` "Mobile number" | none documented | [Orange Cash](https://www.orange.eg/en/services/orange-financial-services) | Orange's own steps |
+| WE Pay (`eg.we_pay`) | Telecom Egypt | `TE` | `send_money` | `phone` "Receiver's number" | none documented | [WE Pay](https://te.eg/en/web/guest/personal/we-pay) | WE Pay's own steps |
+
+- **Vodafone Cash:** `*9*7#`, money transfer, "Enter the mobile number that you will transfer money to", then the amount.
+- **etisalat money:** `*777*1#`, PIN, the amount, "enter the mobile number you want to transfer the money to", then "Re-enter the mobile number again". The FAQ's "How can you Transfer money to anyone?" has the steps.
+- **Orange Cash:** `#7115#`, "Select 1: Money transfer", a listed or non-listed recipient, "Enter the mobile number you want to transfer to (Example: 012xxxxxxxx)", then the amount.
+- **WE Pay:** "Money Transfer", then "Enter the Receiver's number and the amount to be sent".
+- None of the steps asks for a reference or says the recipient's name is shown.
+
+### Not included
+
+- `buy_goods`: etisalat money, Orange Cash and WE Pay describe paying shops by scanning a QR code, with nothing to type. etisalat money's menu lists "Merchant Requests" (`*777*5#`) without steps. No merchant code was found for Vodafone Cash.
+- InstaPay and bank wallets: not researched.
+- Bills and donations: billers picked from menus.
+
+### Not checked
+
+The Central Bank of Egypt's list of mobile wallets.
