@@ -48,7 +48,7 @@
                     }
                 },
                 "pay_bill": {
-                    "label": "Pay Bill",
+                    "label": "Institute Payment",
                     "fields": [
                         {
                             "name": "business",
