@@ -1967,3 +1967,38 @@ The currency is NGN. Nigerian mobile numbers are ten digits after a trunk 0, as 
 ### Not checked
 
 - Firstmonie, eaZyMoney, PocketMoni, Ecobank Mobile Money, KongaPay, Moniepoint and Kuda.
+
+## South Africa
+
+**Status:** all six approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is ZAR. Google lists Vodacom, MTN, Cell C, Telkom Mobile and Rain, among others. Every wallet here sends to any South African number, so none is tied to a network.
+
+**Lengths:** Google's data allows mobile numbers of 5 to 9 digits after the trunk 0, so it takes `082 345` as a whole number. ICASA, the regulator, says that "numbers are 10 digits long", counting the 0, "with the exception of machine-related numbers, which are 14 digits, and short codes" ([Numbering](https://www.icasa.org.za/pages/numbering)). The package asks for all 10. This is the one phone rule that doesn't come from Google's data; the maintainer approved it on 2026-12-21.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MTN MoMo (`za.mtn_momo`) | MTN South Africa | none | `send_money` | `phone` "Recipient's Phone Number", optional `reason` "Reason for sending" | none documented | [Google Play](https://play.google.com/store/apps/details?id=com.momosa) | MTN Uganda |
+| VodaPay (`za.vodapay`) | Vodacom | none | `send_money` | `phone` "Mobile number", optional `note` "Note" | none documented | [VodaPay FAQ](https://vodapay.vodacom.co.za/vodapay/personal/faq) | VodaPay's own steps |
+| eWallet (`za.ewallet`) | FNB | none | `send_money` | `phone` "Recipient's cellphone number", `first_name` "Name", `surname` "Surname" | none documented | [eWallet](https://www.fnb.co.za/send-money/eWallet/index.html) | FNB's own steps |
+| Instant Money (`za.instant_money`) | Standard Bank | none | `send_money` | `phone` "Recipient's cellphone number" | none documented | [Instant Money](https://www.standardbank.co.za/southafrica/personal/products-and-services/ways-to-bank/innovative-payment-solutions/instant-money) | the wallet's own steps (via search result) |
+| ChatWallet (`za.chatwallet`) | Absa | none | `send_money` | `phone` "Cellphone number" | none documented | [ChatWallet FAQs](https://www.absa.co.za/self-service/digital-banking-services/digital-ways-to-pay/chatwallet-faqs/) | not the provider's prompt |
+| Money Market Account (`za.money_market`) | Shoprite | none | `send_money` | `phone` "Cellphone number" | none documented | [Help](https://moneymarketaccount.co.za/help) (via search result) | the provider's own steps (via search result) |
+
+- **MTN MoMo:** "It’s available for everyone, on any South African cellphone number." It can "Transfer money to another MoMo wallet or in the form of a cash voucher to any South African cellphone number". It shows no reason, so that field is optional.
+- **VodaPay:** "type in the mobile number you wish to send money to", then "add a note if you’d like".
+- **eWallet:** on *120*321#, "Key in the recipient's cellphone number, name and surname". On WhatsApp it asks for the same three.
+- **Instant Money:** "Send money from your Wallet to another Wallet for free". Sending to someone without the wallet makes a voucher, whose PIN the sender chooses. A PIN is a secret, so it isn't a field.
+- **ChatWallet:** "You can send money to a cellphone or bank account number, even if the recipient doesn't have ChatWallet."
+- **Money Market Account (via search result):** the help page didn't answer twice, so its steps come from search results. This is the weakest source here.
+
+### Not included
+
+- `buy_goods`: MTN MoMo and VodaPay pay shops by QR code, and eWallet by a one-time PIN given at the till. No shop code was found for the other three.
+- MobiMoney (Nedbank): its terms page now leads to "Campaign closed", and the steps found are from 2018.
+- Absa CashSend, Capitec Send Cash, GoTyme SendMoney and Nedbank's Send money: cash sent from a bank account, not a wallet.
+- PayShap: bank to bank, so it belongs in laravel-bank.
+
+### Not checked
+
+- MobiCash, Telkom Pay and Spot Money.

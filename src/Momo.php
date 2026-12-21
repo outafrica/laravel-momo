@@ -251,7 +251,7 @@ class Momo
             }
         }
 
-        if (! $this->phone->hasMobileLength($cleaned, $country)) {
+        if (! $this->hasMobileLength($cleaned, $country)) {
             return $this->canGrow($cleaned, $country)
                 ? self::answer($answer, false, false, true, $cleaned)
                 : self::answer($answer, false, false, false, $cleaned, Reason::InvalidNumber);
@@ -278,13 +278,24 @@ class Momo
     }
 
     /**
+     * Whether the number has the length of the country's mobile numbers. Google's data allows short
+     * South African ones, but ICASA, the regulator, gives every number 10 digits, counting the
+     * trunk 0: see docs/data-sources.md.
+     */
+    private function hasMobileLength(string $cleaned, string $country): bool
+    {
+        return $this->phone->hasMobileLength($cleaned, $country)
+            && ($country !== 'ZA' || preg_match('/^(0|\+?270?)?[1-9][0-9]{8}\z/', $cleaned) === 1);
+    }
+
+    /**
      * Whether more digits could give the length of the country's mobile numbers. It tries 1s:
      * the Rust port reads a number of 0s differently from PHP's and Go's.
      */
     private function canGrow(string $cleaned, string $country): bool
     {
         for ($more = 1; strlen($cleaned) + $more <= self::MAX_PHONE_DIGITS + 4; $more++) {
-            if ($this->phone->hasMobileLength($cleaned.str_repeat('1', $more), $country)) {
+            if ($this->hasMobileLength($cleaned.str_repeat('1', $more), $country)) {
                 return true;
             }
         }
@@ -302,11 +313,11 @@ class Momo
         if ($cleaned[0] === '+') {
             return $cleaned;
         }
-        if ($cleaned[0] === '0' && $this->phone->hasMobileLength('+'.$code.substr($cleaned, 1), $country)) {
+        if ($cleaned[0] === '0' && $this->hasMobileLength('+'.$code.substr($cleaned, 1), $country)) {
             return '+'.$code.substr($cleaned, 1);
         }
         $rest = substr($cleaned, strlen($code));
-        if (str_starts_with($cleaned, $code) && $rest !== '' && $this->phone->hasMobileLength('+'.$code.$rest, $country)) {
+        if (str_starts_with($cleaned, $code) && $rest !== '' && $this->hasMobileLength('+'.$code.$rest, $country)) {
             return '+'.$cleaned;
         }
 
