@@ -58,6 +58,7 @@ Every release is listed here, newest first.
 - South Africa: MTN MoMo's, VodaPay's, eWallet's, Instant Money's, ChatWallet's and the Money Market Account's send money, in ZAR. A South African number needs all 10 digits, counting its first 0, though Google's data allows fewer.
 - Bangladesh, the first country outside Africa: bKash's and Nagad's send money and Buy Goods, and Rocket's, upay's and tap's send money, in BDT.
 - A new field kind, `phone_check_digit`, for Rocket: a mobile number that may end with one more digit, the account's check digit. Apps that handle each kind by name need to add it.
+- Pakistan: easypaisa's send money and Buy Goods, and JazzCash's, UPaisa's, Konnect's, NayaPay's and UBL Omni's send money, in PKR.
 
 ## 0.3.0 (2026-12-19)
 

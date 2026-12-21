@@ -2034,3 +2034,38 @@ The first country outside Africa. The currency is BDT. Google lists Grameenphone
 ### Not checked
 
 - GPAY and Spot Cash.
+
+## Pakistan
+
+**Status:** all six approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is PKR. Google lists Jazz, Zong, Ufone, Telenor, Special Communications Organization and Instaphone. Every account number here is a mobile number, and numbers move between networks, so no wallet is tied to one.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| easypaisa (`pk.easypaisa`) | easypaisa | none | `send_money` | `phone` "Receiver's mobile account number" | none documented | [FAQs](https://easypaisa.com.pk/faqs/) | the provider's own steps |
+| easypaisa | easypaisa | none | `buy_goods` | `till` "Till number", 6 digits | none documented | [FAQs](https://easypaisa.com.pk/faqs/), Till payments | the provider's own steps |
+| JazzCash (`pk.jazzcash`) | JazzCash | none | `send_money` | `phone` "Recipient's mobile number" | none documented | [Money Transfer](https://www.jazzcash.com.pk/move-money/money-transfer) | JazzCash's own page |
+| UPaisa (`pk.upaisa`) | Ufone and U Bank | none | `send_money` | `phone` "Receiver's UPaisa account number" | none documented | [Mobile Account FAQs](https://www.upaisa.com/mobile-account.php) | Ufone's guide (via search result) |
+| Konnect (`pk.konnect`) | HBL | none | `send_money` | `phone` "Konnect account number" | none documented | [Send Money](https://www.hbl.com/personal/konnect/konnect-account/send-money) (via search result) | not the provider's prompt |
+| NayaPay (`pk.nayapay`) | NayaPay (Pvt.) Limited | none | `send_money` | `phone` "NayaPay account number" | none documented | [App Store](https://apps.apple.com/pk/app/nayapay/id1621286305) | not the provider's prompt |
+| UBL Omni (`pk.ubl_omni`) | United Bank Limited | none | `send_money` | `phone` "Receiver's mobile account number" | none documented | [Funds Transfer from Omni Account](https://www.ubldigital.com/Banking/Omni-Home/UBL-Omni-Account/Funds-Transfer) (via search result) | the provider's own steps (via search result) |
+
+- **easypaisa:** "Enter Receiver’s mobile account number", which is "the same as your mobile number". An account can be opened on any network. "A till is a 6 digit number assigned to the easypaisa merchants", so the length is a rule.
+- **JazzCash:** "Instant transfers to any registered JazzCash mobile wallet using the recipient's mobile number". Its site later showed a bot check.
+- **UPaisa:** a wallet "opened on your mobile number" by "any network user". Ufone's guide to sending from wallet to wallet asks for the receiver's UPaisa account number (via search result).
+- **Konnect (via search result):** "Your mobile number is your Konnect Account number". HBL's site refused the browser.
+- **NayaPay:** "Your mobile number serves as your NayaPay account number".
+- **UBL Omni (via search result):** the account number is "simply the 11 digit Omni Account Mobile number". UBL's site refused the browser and its pages have no dates, so this is the weakest source here.
+
+### Not included
+
+- `buy_goods` for the other five: no till number or merchant code was found. JazzCash's shops are paid by QR code.
+- SadaPay: its [help page](https://help.sadapay.pk/en/articles/8523441-how-can-i-send-money-from-my-sadapay-wallet) doesn't say what is typed to pay another SadaPay user.
+- Zindigi (JS Bank): its App Store page doesn't say what identifies a wallet.
+- Sending to a CNIC (national ID number): JazzCash offers it for people without an account, so it isn't a payment to a wallet.
+- Raast: bank to bank, so it belongs in laravel-bank.
+
+### Not checked
+
+- OPay, Digitt+, OneZapp, Keenu, Finja and SimSim.
