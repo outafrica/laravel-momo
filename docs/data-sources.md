@@ -1472,3 +1472,32 @@ Provider MVola Comores. Telco `TELCO`. Currency KMF.
 ### Not checked
 
 The Banque Centrale des Comores' register of e-money issuers.
+
+## Djibouti
+
+**Status:** D-Money approved by the maintainer on 2026-12-21, and its sources read that day.
+
+The currency is DJF. Djiboutian numbers are eight digits, with no trunk 0. Google lists one mobile range, 77, under the carrier name Evatis. Djibouti Telecom is the only operator.
+
+### D-Money (`dj.d_money`)
+
+Provider Djibouti Telecom. Telco `Evatis`. Currency DJF.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's phone number" | `name_check`: "Before you confirm, a summary shows the recipient's name and the amount to transfer" | [Money transfer](https://www.d-money.dj/en/services/transfer) | D-Money's own steps |
+| `buy_goods` | Buy Goods | `till` "Merchant code" (kind `till_number`) | `name_check`: "You check the merchant's name before paying" | [Merchant payment](https://www.d-money.dj/en/services/merchant-payment) | D-Money's own page |
+
+- **Send money:** in the app, "Enter the amount and the recipient's phone number (e.g. 77…)". On `*111#`, "4. Transfert Domestic", "Transfert Local", the account to debit, the amount, then "Enter the recipient's number". No reference is asked for.
+- **Buy Goods:** "You pay with the merchant code displayed at the till". The page's numbered steps are for donations, which use the same "Scan & Pay" and a merchant code "(e.g. 2161)". That is only an example, so the code has no length rule.
+
+### Not included
+
+- International transfers (with IRMAAN): the page was not read.
+- WAAFI: its home page doesn't mention Djibouti. Its terms were not read.
+- Saba Wallet, DahabPlus Djibouti and MyCAC: bank wallets, not researched.
+- Named billers (Djibouti Telecom, ONEAD, EDD, Université de Djibouti, taxes): `pay_bill` is left out.
+
+### Not checked
+
+The Banque Centrale de Djibouti's register of e-money issuers.

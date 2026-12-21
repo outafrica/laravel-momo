@@ -265,5 +265,9 @@
     {"service": "gq.muni_dinero", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the phone number is required"},
     {"service": "km.mvola", "journey": "send_money", "field": "phone", "value": "432 45 67", "valid": true, "complete": true, "can_complete": true, "formatted": "+2694324567", "why": "TELCO's range; no trunk 0"},
     {"service": "km.mvola", "journey": "send_money", "field": "phone", "value": "332 45 67", "valid": true, "complete": true, "can_complete": true, "formatted": "+2693324567", "warnings": ["other_telco"], "why": "a Comores Telecom number only warns for MVola"},
-    {"service": "km.mvola", "journey": "buy_goods", "field": "till", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the merchant number is required"}
+    {"service": "km.mvola", "journey": "buy_goods", "field": "till", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the merchant number is required"},
+    {"service": "dj.d_money", "journey": "send_money", "field": "phone", "value": "77 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+25377123456", "why": "Djibouti's only mobile range; no trunk 0"},
+    {"service": "dj.d_money", "journey": "send_money", "field": "phone", "value": "21 35 12 34", "valid": false, "complete": true, "can_complete": false, "formatted": "21351234", "reason": "invalid_number", "why": "a landline"},
+    {"service": "dj.d_money", "journey": "buy_goods", "field": "till", "value": "2161", "valid": true, "complete": true, "can_complete": true, "formatted": "2161", "why": "D-Money's own example of a merchant code"},
+    {"service": "dj.d_money", "journey": "buy_goods", "field": "till", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the merchant code is required"}
 ]

@@ -1,0 +1,56 @@
+{
+    "country": "DJ",
+    "services": [
+        {
+            "service": "dj.d_money",
+            "name": "D-Money",
+            "provider": "Djibouti Telecom",
+            "telcos": [
+                "Evatis"
+            ],
+            "currencies": [
+                "DJF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's phone number"
+                        }
+                    ],
+                    "lookups": [
+                        "name_check"
+                    ],
+                    "source": {
+                        "name": "D-Money: Money transfer (\"Enter the amount and the recipient’s phone number\"; \"Before you confirm, a summary shows the recipient’s name\").",
+                        "url": "https://www.d-money.dj/en/services/transfer",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code"
+                        }
+                    ],
+                    "lookups": [
+                        "name_check"
+                    ],
+                    "source": {
+                        "name": "D-Money: Merchant payment (\"You pay with the merchant code displayed at the till\"; \"You check the merchant’s name before paying\").",
+                        "url": "https://www.d-money.dj/en/services/merchant-payment",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}

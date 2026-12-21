@@ -37,6 +37,7 @@ Every release is listed here, newest first.
 - Central African Republic: Telecel Money's send money with Telecel Ghana's fields, in XAF.
 - Equatorial Guinea: Muni Dinero's send money, in XAF.
 - Comoros: MVola's send money and Buy Goods with MVola Madagascar's fields, in KMF.
+- Djibouti: D-Money's send money and Buy Goods, each with a name check, in DJF.
 
 ## 0.3.0 (2026-12-19)
 
