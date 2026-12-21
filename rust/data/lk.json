@@ -1,0 +1,157 @@
+{
+    "country": "LK",
+    "services": [
+        {
+            "service": "lk.ez_cash",
+            "name": "eZ Cash",
+            "provider": "Dialog Axiata",
+            "telcos": [
+                "Dialog",
+                "Airtel"
+            ],
+            "currencies": [
+                "LKR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "eZ Cash: Services (\"Send money to any eZ Cash customer\"). The label is from a 2012 blog's steps for #111#, read through search results.",
+                        "url": "https://www.ezcash.lk/services.php",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Merchant's mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "eZ Cash: Instructions, Pay Merchant (\"Enter merchant's mobile number\").",
+                        "url": "https://www.ezcash.lk/instructions.php",
+                        "date": "2026-12-21"
+                    }
+                },
+                "pay_bill": {
+                    "label": "Institute Payment",
+                    "fields": [
+                        {
+                            "name": "business",
+                            "kind": "business_number",
+                            "required": true,
+                            "label": "Institute code"
+                        },
+                        {
+                            "name": "account",
+                            "kind": "account_reference",
+                            "required": true,
+                            "label": "Account number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "eZ Cash: Instructions, Institutional Payments (\"Enter institute code\", \"Enter account number\"). It gives no lengths.",
+                        "url": "https://www.ezcash.lk/instructions.php",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "lk.mcash",
+            "name": "mCash",
+            "provider": "SLT-Mobitel",
+            "telcos": [
+                "Mobitel"
+            ],
+            "currencies": [
+                "LKR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Mobitel: mCash user manual, Send Money on #111#, read through search results.",
+                        "url": "https://www.mobitel.lk/sites/default/files/files/mCash_Usermanual.pdf",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant Code"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Product Code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Mobitel: mCash user manual, Merchant Direct Pay on #111# (Merchant Code, Product Code and amount), read through search results. It gives no lengths.",
+                        "url": "https://www.mobitel.lk/sites/default/files/files/mCash_Usermanual.pdf",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "lk.frimi",
+            "name": "FriMi",
+            "provider": "Nations Trust Bank",
+            "telcos": [],
+            "currencies": [
+                "LKR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "FriMi: General FAQs (\"send money to any other FriMian by using just their mobile number\"). The label is ours.",
+                        "url": "https://intercom.help/frimi/en/articles/3026279-general-faqs",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
