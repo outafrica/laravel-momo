@@ -133,7 +133,7 @@ A service lists only the journeys it has.
 | `phone` | A mobile number, checked with laravel-country-utils. |
 | `business_number` | A business's number, such as an M-PESA paybill number. |
 | `till_number` | A till's number. |
-| `account_reference` | The account at the business, such as an invoice or meter number. |
+| `account_reference` | The account at the business, such as an invoice or meter number, or a person's wallet reference (Dobra Digital). |
 | `name` | A person's or business's name. |
 | `reason` | What the payment is for, in the payer's words, such as MTN MoMo's "Reason for sending". |
 

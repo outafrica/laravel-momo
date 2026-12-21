@@ -352,5 +352,11 @@
     {"service": "gw.orange_money", "journey": "buy_goods", "field": "till", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the merchant code is required"},
     {"service": "gw.teletaku", "journey": "send_money", "field": "phone", "value": "966 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+245966123456", "why": "a Spacetel number: Telecel bought the company from MTN"},
     {"service": "gw.teletaku", "journey": "send_money", "field": "phone", "value": "977 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+245977123456", "warnings": ["other_telco"], "why": "TeleTaku is Telecel's, so a Guinetel number warns"},
-    {"service": "gw.teletaku", "journey": "send_money", "field": "reference", "value": "", "valid": true, "complete": true, "can_complete": true, "formatted": "", "why": "the borrowed reference is optional"}
+    {"service": "gw.teletaku", "journey": "send_money", "field": "reference", "value": "", "valid": true, "complete": true, "can_complete": true, "formatted": "", "why": "the borrowed reference is optional"},
+    {"service": "st.dobra_digital", "journey": "send_money", "field": "account", "value": "1357", "valid": true, "complete": true, "can_complete": true, "formatted": "1357", "why": "a person's reference, as in the app's screenshots"},
+    {"service": "st.dobra_digital", "journey": "send_money", "field": "account", "value": "9812346", "valid": true, "complete": true, "can_complete": true, "formatted": "9812346", "why": "no format is published for references, so none is refused"},
+    {"service": "st.dobra_digital", "journey": "send_money", "field": "account", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the reference is required"},
+    {"service": "st.dobra_digital", "journey": "send_money", "field": "reason", "value": "", "valid": true, "complete": true, "can_complete": true, "formatted": "", "why": "the app calls the message optional"},
+    {"service": "st.dobra_digital", "journey": "buy_goods", "field": "till", "value": "2468", "valid": true, "complete": true, "can_complete": true, "formatted": "2468", "why": "a shop's reference"},
+    {"service": "st.dobra_digital", "journey": "buy_goods", "field": "till", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the shop's reference is required"}
 ]
