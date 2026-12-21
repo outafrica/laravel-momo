@@ -55,6 +55,7 @@ Every release is listed here, newest first.
 - Seychelles: Airtel Money's and eboo's send money, in SCR.
 - Eritrea: M-Nakfa's send money, in ERN.
 - Nigeria: G-Kala's send money and Buy Goods, and MoMo PSB's, SmartCash's, 9PSB's, Hope PSBank's, OPay's, PalmPay's and Paga's send money, in NGN.
+- South Africa: MTN MoMo's, VodaPay's, eWallet's, Instant Money's, ChatWallet's and the Money Market Account's send money, in ZAR. A South African number needs all 10 digits, counting its first 0, though Google's data allows fewer.
 
 ## 0.3.0 (2026-12-19)
 

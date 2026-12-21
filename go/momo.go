@@ -5,6 +5,7 @@ import (
 	"embed"
 	"encoding/json"
 	"fmt"
+	"regexp"
 	"slices"
 	"sort"
 	"strings"
@@ -302,10 +303,14 @@ func isDigits(s string) bool {
 	return true
 }
 
+var southAfrican = regexp.MustCompile(`^(0|\+?270?)?[1-9][0-9]{8}$`)
+
 // hasMobileLength asks country-utils; the country comes from the data, so it is always known.
+// Google's data allows short South African numbers, but ICASA, the regulator, gives every number
+// 10 digits, counting the trunk 0: see docs/data-sources.md.
 func hasMobileLength(number, country string) bool {
 	ok, err := countryutils.HasMobilePhoneLength(number, country)
-	return err == nil && ok
+	return err == nil && ok && (country != "ZA" || southAfrican.MatchString(number))
 }
 
 func checkPhone(base Answer, country string, telcos []string, cleaned string) Answer {

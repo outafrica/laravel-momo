@@ -82,7 +82,7 @@ A form should stop the user only when `valid` is false. Laravel validation rules
 
 ### Phone fields
 
-The service's country and telcos decide, through laravel-country-utils (Google's libphonenumber):
+The service's country and telcos decide, through laravel-country-utils (Google's libphonenumber). South Africa has one rule of its own: a number needs all 10 digits, counting the trunk 0, though Google's data allows fewer.
 
 1. Hyphens, dots, brackets and slashes are removed too. A `+` is allowed only first. Any other character but a digit: `bad_characters`, and it can't complete.
 2. A number written with `+` must go on with the country's calling code. While what is typed is still the start of the code, such as `+25` for Kenya, it can complete. Once it isn't: `invalid_number`, and it can't complete.

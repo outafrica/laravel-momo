@@ -60,6 +60,7 @@ pub(crate) const FILES: &[&str] = &[
     include_str!("../data/sc.json"),
     include_str!("../data/er.json"),
     include_str!("../data/ng.json"),
+    include_str!("../data/za.json"),
 ];
 
 /// The longest national number in Google's phone data.
@@ -360,9 +361,23 @@ fn answer(
     Answer { valid, complete, can_complete, formatted, reason, warnings: warning.into_iter().collect(), ..base }
 }
 
-/// country-utils' answers; the country comes from the data, so it is always known.
+/// country-utils' answers; the country comes from the data, so it is always known. Google's data
+/// allows short South African numbers, but ICASA, the regulator, gives every number 10 digits,
+/// counting the trunk 0: see docs/data-sources.md.
 fn has_mobile_length(number: &str, country: &str) -> bool {
     phone::has_mobile_length(number, Some(country)).unwrap_or(false)
+        && (country != "ZA" || has_south_african_length(number))
+}
+
+/// Whether nine digits follow the trunk 0 or the calling code, if there is one.
+fn has_south_african_length(number: &str) -> bool {
+    let nine = |digits: &str| digits.len() == 9 && !digits.starts_with('0');
+    let after_code =
+        |digits: &str| digits.strip_prefix("27").is_some_and(|rest| nine(rest.strip_prefix('0').unwrap_or(rest)));
+    match number.strip_prefix('+') {
+        Some(digits) => after_code(digits),
+        None => nine(number.strip_prefix('0').unwrap_or(number)) || after_code(number),
+    }
 }
 
 fn check_phone(base: Answer, country: &str, telcos: &[String], cleaned: String) -> Answer {

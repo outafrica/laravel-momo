@@ -1,0 +1,197 @@
+{
+    "country": "ZA",
+    "services": [
+        {
+            "service": "za.mtn_momo",
+            "name": "MTN MoMo",
+            "provider": "MTN South Africa",
+            "telcos": [],
+            "currencies": [
+                "ZAR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's Phone Number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reason for sending"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MTN MoMo SA on Google Play (\"Transfer money to another MoMo wallet or in the form of a cash voucher to any South African cellphone number\"). No prompts are published, so the fields are MTN Uganda's send money; its reason is optional here, as nothing in South Africa shows it.",
+                        "url": "https://play.google.com/store/apps/details?id=com.momosa",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "za.vodapay",
+            "name": "VodaPay",
+            "provider": "Vodacom",
+            "telcos": [],
+            "currencies": [
+                "ZAR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        },
+                        {
+                            "name": "note",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Note"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "VodaPay: FAQ, sending to another VodaPay wallet (\"type in the mobile number you wish to send money to\", \"add a note if you'd like\").",
+                        "url": "https://vodapay.vodacom.co.za/vodapay/personal/faq",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "za.ewallet",
+            "name": "eWallet",
+            "provider": "FNB",
+            "telcos": [],
+            "currencies": [
+                "ZAR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's cellphone number"
+                        },
+                        {
+                            "name": "first_name",
+                            "kind": "name",
+                            "required": true,
+                            "label": "Name"
+                        },
+                        {
+                            "name": "surname",
+                            "kind": "name",
+                            "required": true,
+                            "label": "Surname"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "FNB: eWallet, *120*321# (\"Key in the recipient's cellphone number, name and surname\").",
+                        "url": "https://www.fnb.co.za/send-money/eWallet/index.html",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "za.instant_money",
+            "name": "Instant Money",
+            "provider": "Standard Bank",
+            "telcos": [],
+            "currencies": [
+                "ZAR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's cellphone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Standard Bank: Instant Money (\"Send money from your Wallet to another Wallet for free\"). The wallet's own step, \"enter the recipient's cellphone number\", was read through search results.",
+                        "url": "https://www.standardbank.co.za/southafrica/personal/products-and-services/ways-to-bank/innovative-payment-solutions/instant-money",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "za.chatwallet",
+            "name": "ChatWallet",
+            "provider": "Absa",
+            "telcos": [],
+            "currencies": [
+                "ZAR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Cellphone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Absa: ChatWallet FAQs (\"You can send money to a cellphone or bank account number, even if the recipient doesn't have ChatWallet\"). No prompts are published.",
+                        "url": "https://www.absa.co.za/self-service/digital-banking-services/digital-ways-to-pay/chatwallet-faqs/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "za.money_market",
+            "name": "Money Market Account",
+            "provider": "Shoprite",
+            "telcos": [],
+            "currencies": [
+                "ZAR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Cellphone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Shoprite Money Market Account: help, read through search results (\"Enter the cellphone number you want to send to\").",
+                        "url": "https://moneymarketaccount.co.za/help",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
