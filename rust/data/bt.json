@@ -1,0 +1,121 @@
+{
+    "country": "BT",
+    "services": [
+        {
+            "service": "bt.eteeru",
+            "name": "eTeeru",
+            "provider": "TashiCell",
+            "telcos": [
+                "TashiCell of Tashi InfoComm"
+            ],
+            "currencies": [
+                "BTN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "TashiCell: eTeeru, Send Money (\"send to a registered eTeeru user or simply send to a mobile number\").",
+                        "url": "https://www.tashicell.com/eteeru/eteeru-keep-it-simple",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "bt.mypay",
+            "name": "MyPay",
+            "provider": "Bhutan National Bank",
+            "telcos": [],
+            "currencies": [
+                "BTN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Bhutan National Bank: BNB MyPay Registration Form (\"keying in the correct mobile number or account number for the fund transfer\"). It doesn't give the prompt.",
+                        "url": "https://bnb.bt/wp-content/uploads/2023/05/MyPay-Application-Form.pdf",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "bt.gobob",
+            "name": "goBoB",
+            "provider": "Bank of Bhutan",
+            "telcos": [],
+            "currencies": [
+                "BTN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Bank of Bhutan: goBoB (\"Pay Money through your Contacts\", and a mobile number is mandatory to register). It doesn't say what is typed. The label is ours.",
+                        "url": "https://www.bob.bt/personal-banking/digital-banking/gobob/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "bt.b_ngul",
+            "name": "B-Ngul",
+            "provider": "Bhutan Telecom",
+            "telcos": [
+                "B-Mobile of Bhutan Telecom"
+            ],
+            "currencies": [
+                "BTN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Fund Transfer",
+                    "fields": [
+                        {
+                            "name": "account",
+                            "kind": "account_reference",
+                            "required": true,
+                            "label": "Account number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Bhutan Telecom: registration form for B-Wallet/B-Ngul, terms of B-Ngul (\"keying in the correct account number for the fund transfer request\"). It doesn't say what an account number looks like, so anything is accepted.",
+                        "url": "https://bt.bt/wp-content/uploads/2024/11/B-Wallet-B-Ngul-Registration-Form-1.pdf",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
