@@ -256,13 +256,14 @@ func Check(service string, journey Journey, field, value string) (Answer, error)
 	if !utf8.ValidString(value) {
 		return answer(base, false, false, false, "", ReasonBadCharacters), nil
 	}
+	isPhone := found.Kind == KindPhone || found.Kind == KindPhoneCheckDigit
 	var cleaned string
 	if found.Kind == KindName || found.Kind == KindReason {
 		// Words keep one space between them; codes and numbers lose every space.
 		cleaned = strings.Join(strings.FieldsFunc(value, unicode.IsSpace), " ")
 	} else {
 		cleaned = strings.Map(func(r rune) rune {
-			if unicode.IsSpace(r) || (found.Kind == KindPhone && strings.ContainsRune("-.()/", r)) {
+			if unicode.IsSpace(r) || (isPhone && strings.ContainsRune("-.()/", r)) {
 				return -1
 			}
 			return r
@@ -274,8 +275,11 @@ func Check(service string, journey Journey, field, value string) (Answer, error)
 		}
 		return answer(base, true, true, true, ""), nil
 	}
-	if found.Kind == KindPhone {
+	switch found.Kind {
+	case KindPhone:
 		return checkPhone(base, country, entry.Telcos, cleaned), nil
+	case KindPhoneCheckDigit:
+		return checkPhoneCheckDigit(base, country, entry.Telcos, cleaned), nil
 	}
 	return checkOther(base, *found, cleaned), nil
 }
@@ -356,6 +360,22 @@ func checkPhone(base Answer, country string, telcos []string, cleaned string) An
 		return answer(base, false, false, true, cleaned)
 	}
 	return answer(base, true, true, true, formatted, WarningUnknownPrefix)
+}
+
+// checkPhoneCheckDigit checks a phone number, or one with a check digit after it. Nothing says how
+// the digit is worked out, so any digit is right.
+func checkPhoneCheckDigit(base Answer, country string, telcos []string, cleaned string) Answer {
+	whole := checkPhone(base, country, telcos, cleaned)
+	rest, digit := cleaned[:len(cleaned)-1], cleaned[len(cleaned)-1:]
+	if whole.Valid || rest == "" || !isDigits(digit) {
+		return whole
+	}
+	phone := checkPhone(base, country, telcos, rest)
+	if !phone.Valid {
+		return whole
+	}
+	phone.Formatted += digit
+	return phone
 }
 
 // canGrow reports whether more digits could give the length of the country's mobile numbers. It

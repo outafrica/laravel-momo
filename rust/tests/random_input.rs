@@ -151,10 +151,11 @@ fn assert_promises(kind: Kind, answer: &Answer) {
         assert!(f.is_empty(), "empty formats as nothing: {answer:?}");
     }
     assert!(answer.warnings.len() <= 1, "one warning at most: {answer:?}");
+    let is_phone = matches!(kind, Kind::Phone | Kind::PhoneCheckDigit);
     if !answer.warnings.is_empty() {
-        assert!(answer.valid && kind == Kind::Phone, "warnings only on valid phone numbers: {answer:?}");
+        assert!(answer.valid && is_phone, "warnings only on valid phone numbers: {answer:?}");
     }
-    if answer.valid && kind == Kind::Phone {
+    if answer.valid && is_phone {
         let digits = f.strip_prefix('+').unwrap_or_default();
         assert!(
             (7..=20).contains(&digits.len()) && !digits.starts_with('0') && digits.bytes().all(|b| b.is_ascii_digit()),

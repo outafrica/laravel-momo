@@ -94,10 +94,11 @@ func FuzzCheck(f *testing.F) {
 		if answer.Reason != nil && *answer.Reason == ReasonEmpty && answer.Formatted != "" {
 			fail("empty formats as nothing")
 		}
-		if len(answer.Warnings) > 1 || (len(answer.Warnings) == 1 && (!answer.Valid || kind != KindPhone)) {
+		isPhone := kind == KindPhone || kind == KindPhoneCheckDigit
+		if len(answer.Warnings) > 1 || (len(answer.Warnings) == 1 && (!answer.Valid || !isPhone)) {
 			fail("one warning at most, only on valid phone numbers")
 		}
-		if answer.Valid && kind == KindPhone && !validE164.MatchString(answer.Formatted) {
+		if answer.Valid && isPhone && !validE164.MatchString(answer.Formatted) {
 			fail("a valid number is in E.164")
 		}
 	})

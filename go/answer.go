@@ -38,7 +38,10 @@ var Scopes = []Scope{ScopeDomestic, ScopeInternational}
 type Kind string
 
 const (
-	KindPhone            Kind = "phone"
+	KindPhone Kind = "phone"
+	// KindPhoneCheckDigit is a mobile number that may end with one more digit, the account's check
+	// digit.
+	KindPhoneCheckDigit  Kind = "phone_check_digit"
 	KindBusinessNumber   Kind = "business_number"
 	KindTillNumber       Kind = "till_number"
 	KindAccountReference Kind = "account_reference"
@@ -47,7 +50,7 @@ const (
 )
 
 // Kinds lists every Kind, in the order of e2e/codes.json.
-var Kinds = []Kind{KindPhone, KindBusinessNumber, KindTillNumber, KindAccountReference, KindName, KindReason}
+var Kinds = []Kind{KindPhone, KindPhoneCheckDigit, KindBusinessNumber, KindTillNumber, KindAccountReference, KindName, KindReason}
 
 // Characters says which characters a field allows.
 type Characters string

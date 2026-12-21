@@ -61,6 +61,7 @@ pub(crate) const FILES: &[&str] = &[
     include_str!("../data/er.json"),
     include_str!("../data/ng.json"),
     include_str!("../data/za.json"),
+    include_str!("../data/bd.json"),
 ];
 
 /// The longest national number in Google's phone data.
@@ -325,11 +326,12 @@ pub fn check(service: &str, journey: &str, field: &str, value: &str) -> Result<A
         warnings: Vec::new(),
     };
 
+    let is_phone = matches!(found.kind, Kind::Phone | Kind::PhoneCheckDigit);
     // Words keep one space between them; codes and numbers lose every space.
     let cleaned: String = if matches!(found.kind, Kind::Name | Kind::Reason) {
         value.split_whitespace().collect::<Vec<_>>().join(" ")
     } else {
-        value.chars().filter(|c| !c.is_whitespace() && !(found.kind == Kind::Phone && "-.()/".contains(*c))).collect()
+        value.chars().filter(|c| !c.is_whitespace() && !(is_phone && "-.()/".contains(*c))).collect()
     };
     if cleaned.is_empty() {
         return Ok(if found.required {
@@ -338,10 +340,10 @@ pub fn check(service: &str, journey: &str, field: &str, value: &str) -> Result<A
             answer(base, true, true, true, String::new(), None, None)
         });
     }
-    Ok(if found.kind == Kind::Phone {
-        check_phone(base, country, &entry.data.telcos, cleaned)
-    } else {
-        check_other(base, &found, cleaned)
+    Ok(match found.kind {
+        Kind::Phone => check_phone(base, country, &entry.data.telcos, cleaned),
+        Kind::PhoneCheckDigit => check_phone_check_digit(base, country, &entry.data.telcos, cleaned),
+        _ => check_other(base, &found, cleaned),
     })
 }
 
@@ -423,6 +425,24 @@ fn check_phone(base: Answer, country: &str, telcos: &[String], cleaned: String) 
         return answer(base, false, false, true, cleaned, None, None);
     }
     answer(base, true, true, true, formatted, None, Some(Warning::UnknownPrefix))
+}
+
+/// A phone number, or one with a check digit after it. Nothing says how the digit is worked out, so
+/// any digit is right.
+fn check_phone_check_digit(base: Answer, country: &str, telcos: &[String], cleaned: String) -> Answer {
+    let mut rest = cleaned.clone();
+    let last = rest.pop();
+    let whole = check_phone(base.clone(), country, telcos, cleaned);
+    let Some(digit) = last.filter(char::is_ascii_digit) else { return whole };
+    if whole.valid || rest.is_empty() {
+        return whole;
+    }
+    let mut phone = check_phone(base, country, telcos, rest);
+    if !phone.valid {
+        return whole;
+    }
+    phone.formatted.push(digit);
+    phone
 }
 
 /// Whether more digits could give the length of the country's mobile numbers. It tries 1s: the
