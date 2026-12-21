@@ -1830,3 +1830,27 @@ The currency is XOF. Bissau-Guinean mobile numbers are nine digits with no trunk
 - MTN MoMo: MTN sold its company to Telecel, whose site offers TeleTaku.
 - Orange Money's transfer with a code: a cash voucher for people without an account.
 - Wave: no sign was found that it operates there.
+
+## São Tomé and Príncipe
+
+**Status:** Dobra Digital approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is STN. Sao Tomean mobile numbers are seven digits with no trunk 0. Google lists two carriers: CSTmovel and Unitel. Dobra Digital is Golfintech's, a payment institution licensed by the central bank, and isn't tied to a network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Dobra Digital (`st.dobra_digital`) | Golfintech | none | `send_money` | `account` "Reference", optional `reason` "Message" | `name_check` | [Google Play](https://play.google.com/store/apps/details?id=io.ionic.dobra.digital) | the app's Transfer screenshot |
+| Dobra Digital | Golfintech | none | `buy_goods` | `till` "Reference" | none documented | [Dobra Digital](https://golfintech.st/dobra-digital) | Golfintech's own wording |
+
+- **Sending:** the Transfer screenshot shows the recipient as "Ana Costa", "Reference: 1357", then "Amount" and "Message (optional)". The name is on the screen before paying. This is the only send money here without a phone number.
+- **Paying a shop:** "Pay merchants, services and individuals by QR Code or reference".
+- **Format:** the references in the screenshots have four digits, but no rule is published, so there is none here.
+
+### Not checked
+
+- The step where the recipient is entered: no screenshot shows it. Accounts are registered with a phone number, so the app may accept one there too.
+
+### Not included
+
+- CST and Unitel: web searches, their own sites included, found no wallet from either.
+- BISTP Mobile: a bank's app; how its transfers work isn't described.
