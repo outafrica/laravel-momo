@@ -1,0 +1,63 @@
+{
+    "country": "SC",
+    "services": [
+        {
+            "service": "sc.airtel_money",
+            "name": "Airtel Money",
+            "provider": "Airtel Seychelles",
+            "telcos": [
+                "Airtel"
+            ],
+            "currencies": [
+                "SCR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel Money Seychelles: Customer Terms and Conditions, read through search results (send to Airtel Money users and \"any mobile telephone user on any network\"). No prompts are published, so the field is Airtel Uganda's send money.",
+                        "url": "https://cdn-webportal.airtelstream.net/website/airtel-money/seychelles/assets/pdf/Customer-Subscriber-Terms-and-Conditions.pdf",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "sc.eboo",
+            "name": "eboo",
+            "provider": "Nebula Fintech",
+            "telcos": [],
+            "currencies": [
+                "SCR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Nebula Fintech: eboo on Google Play (\"Send money to other eboo users with their mobile number\"). No prompts are published.",
+                        "url": "https://play.google.com/store/apps/details?id=com.bpc.eboo",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
