@@ -1,0 +1,89 @@
+{
+    "country": "LA",
+    "services": [
+        {
+            "service": "la.umoney",
+            "name": "Umoney",
+            "provider": "Star Fintech",
+            "telcos": [],
+            "currencies": [
+                "LAK"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Umoney: the transfer screen in its Google Play listing (\"Transfer to phone number\", in Lao).",
+                        "url": "https://play.google.com/store/apps/details?id=com.umoney.enduser",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "la.mmoney",
+            "name": "M-Money",
+            "provider": "Lao Mobile Money",
+            "telcos": [],
+            "currencies": [
+                "LAK"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MoneyGram: sending to Laos (M-Money's wallet number is 20 and 8 digits, or 30 and 7 digits). Lao Telecom says the wallet is opened with a phone number.",
+                        "url": "https://developer.moneygram.com/moneygram-developer/docs/direct-send-options-for-la",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "la.msp",
+            "name": "MSP",
+            "provider": "Messenger Payment Solution",
+            "telcos": [],
+            "currencies": [
+                "LAK"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MSP: user guide, page 10, step 4 (the recipient's account number or phone number, in Lao).",
+                        "url": "https://msp.com.la/pdf/booking.pdf",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
