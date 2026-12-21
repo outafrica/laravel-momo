@@ -2213,3 +2213,34 @@ The currency is AFN. Google lists AWCC (Afghan Wireless), Roshan, Etisalat, ATOM
 
 - Da Afghanistan Bank's list of licensed institutions.
 - AurumPay, LasPay and AziPay, seen in the App Store.
+
+## India
+
+**Status:** all three approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is INR. Most payments by phone in India go over UPI, usually straight from a bank account, so they are outside this package, which covers wallets. People keep their number when they change network, and none of the three wallets is tied to one, so none has a telco.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| FinoPay (`in.finopay`) | Fino Payments Bank | none | `send_money` | `phone` "Mobile number" | none documented | [FinoPay](https://www.fino.bank.in/ways-to-bank/finopay) | the provider's own page, not the prompt |
+| MobiKwik (`in.mobikwik`) | MobiKwik | none | `send_money` | `phone` "Mobile number" | none documented | [User terms](https://promotions.mobikwik.com/inapp/terms-and-conditions/mobikwik-tnc/users-tnc.html) | other sites' older guides (via search result) |
+| Airtel wallet (`in.airtel_wallet`) | Airtel Payments Bank | none | `send_money` | `phone` "Phone number" | none documented | [FAQ](https://www.airtel.in/bank/bankoffers/apb_faq/questions.html) | the provider's own FAQ (via search result) |
+
+- **FinoPay:** a mobile wallet and mobile banking in one app. "Send money to Fino customer using mobile number to any of her/his Fino accounts/wallet (Full KYC)", and full KYC wallet customers can send to the wallets of friends and family.
+- **MobiKwik:** its terms, which aren't dated, have a "Wallet-to-Wallet Transfer" at no charge. Its [App Store page](https://apps.apple.com/in/app/mobikwik-loans-upi-wallet/id600002523) says "Send money to any UPI ID, mobile number, or bank account", under UPI. That a wallet transfer takes a mobile number is from older guides (via search result).
+- **Airtel wallet:** Send Money, a contact, their "phone number or name", the amount and the mPIN; the receiver needs a verified account (via search result). Airtel's FAQ answered with an error twice, and airtelpayments.bank.in blocks automated visits.
+
+### Not included
+
+- Paytm: its [support page](https://paytm.com/support/money-transfers/paytm-wallet-transfer-failed-what-to-do-next) says the wallet "is no longer available for new top-ups or direct transfers". The Reserve Bank gave in-principle approval for a new one in November 2026, but it can't start yet (via search result).
+- PhonePe's wallet: its [terms](https://www.phonepe.com/terms-conditions/wallet/) describe transfers over UPI or to saved beneficiaries, not what is typed.
+- Freecharge: transfers between full KYC wallets (via search result), with nothing found on what is typed. Its support site blocks automated visits.
+- NSDL Jiffy and India Post Payments Bank: bank accounts, as far as search results show.
+- Eko: only information from 2015 and 2016 was found.
+- Ola Money: no current source for sending to a person was found.
+- Paying shops: the pages read describe QR codes, with no shop code to type.
+
+### Not checked
+
+- Amazon Pay, whose site couldn't be opened.
+- The Reserve Bank of India's list of prepaid payment instrument issuers.

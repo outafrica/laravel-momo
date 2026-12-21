@@ -1,0 +1,89 @@
+{
+    "country": "IN",
+    "services": [
+        {
+            "service": "in.finopay",
+            "name": "FinoPay",
+            "provider": "Fino Payments Bank",
+            "telcos": [],
+            "currencies": [
+                "INR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Fino Payments Bank: FinoPay (\"Send money to Fino customer using mobile number to any of her/his Fino accounts/wallet\").",
+                        "url": "https://www.fino.bank.in/ways-to-bank/finopay",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "in.mobikwik",
+            "name": "MobiKwik",
+            "provider": "MobiKwik",
+            "telcos": [],
+            "currencies": [
+                "INR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MobiKwik: User terms (\"Wallet-to-Wallet Transfer\"). That the receiver is named by a mobile number is from other sites' older guides, read through search results.",
+                        "url": "https://promotions.mobikwik.com/inapp/terms-and-conditions/mobikwik-tnc/users-tnc.html",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "in.airtel_wallet",
+            "name": "Airtel wallet",
+            "provider": "Airtel Payments Bank",
+            "telcos": [],
+            "currencies": [
+                "INR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Airtel: FAQ, sending money from wallet to wallet (Send Money, then the receiver's phone number or name), read through search results.",
+                        "url": "https://www.airtel.in/bank/bankoffers/apb_faq/questions.html",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
