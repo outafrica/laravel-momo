@@ -1710,3 +1710,33 @@ The currency is LYD. Libyan mobile numbers are ten digits with the trunk 0. Goog
 - EVO, BCD Wallet, Digital Dinar and PayNow: their listings don't say what is typed.
 - MobiCash, Yussor Pay and Masrafi Pay: they pay shops from a bank account, and no payment steps were found.
 - OnePay, MIZA, RunPay, Edfali and Barid Pay: no official page with steps was found.
+
+## Sudan
+
+**Status:** Sah, Bede and MyCashi approved by the maintainer on 2026-12-21. The sources were read that day.
+
+**No steps published:** all three confirm sending by phone number, but none has a live page with its steps. The labels are not prompts from a screen.
+
+The currency is SDG. Sudanese mobile numbers are ten digits with the trunk 0. Google lists four carriers: Zain, MTN, Sudatel and Network of The World Ltd.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Sah (`sd.sah`) | Sudani Fintech | none | `send_money` | `phone` "Registered mobile number" | none documented | [Receiving funds](https://www.sah.sd/en/receiving-funds) | Sah's own wording |
+| Bede (`sd.bede`) | Zain Fintech | Zain | `send_money` | `phone` "Phone number" | none documented | [FAQs](https://bede.sd/faqs/) | a plain label |
+| MyCashi (`sd.mycashi`) | Cashi | none | `send_money` | `phone` "Recipient's phone number" | none documented | [Cashi for individuals](https://getcashi.com/ar/individuals) | Cashi's older blog, via search result |
+
+- **Sah:** "Another Sah account holder can send money to you directly using your registered mobile number or your Sah QR ID." [Its FAQs](https://www.sah.sd/en/support) say *500# is for Sudani subscribers and the app is "for all networks", so it isn't tied to a telco.
+- **Bede:** the FAQs list "Wallet to wallet" and answer "What happens if I send money to a non-registered phone no. ?". No page says only Zain numbers can register, but it is Zain's own wallet, so another network's number only warns.
+- **MyCashi (weaker source):** the page confirms sending money between MyCashi users. "ادخل رقم هاتف المستلم او رقم حسابه في ماي كاشي" (enter the recipient's phone number or their MyCashi account number) was read via a search result of Cashi's older blog; the old blog pages opened now give a 404, and the live pages read don't repeat it. The account number is left out because its format isn't published.
+
+### Not included
+
+- `buy_goods`: all three confirm paying merchants, but none says what is typed.
+- MTN MoMo: [reported as restored](https://techafricanews.com/2026/12/16/mtn-sudan-fintech-restores-momo-mobile-money-service/) on 2026-12-16, but no page about it was found on MTN Sudan's site.
+- Gorooshi: [Sudani's page](https://sudani.sd/en/grooshi/) confirms transfers between subscribers but not what is typed. Sudani Fintech now runs Sah; whether Gorooshi is still open wasn't confirmed.
+- Bankak: a bank app that uses a CIF or account number.
+- Bravo Sudan Pay: its listing shows no transfers by phone number.
+
+### Not checked
+
+Fawry, O-Cash, Rita Pay, MASHREG, AMIN Plus, AlNile Sahil, Soona-Pay, albarakaPay and Hala Plus.
