@@ -2326,3 +2326,27 @@ The currency is IDR. Mobile numbers have 9 to 12 digits after the first 0. Googl
 - PayTren: only old reports were found, such as a freeze on its top-ups in 2017.
 - Nusapay, Saldomu, Virgo and EiduPay: no steps for sending to a person were found.
 - Paying shops: done with QR codes; no shop code to type was found.
+
+## Laos
+
+**Status:** all three approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is LAK. After the first 0, mobile numbers are 20 and 8 digits, or 30 and 7 digits. So a number starting 030 with a digit too many is as long as one starting 020: it gets the `unknown_prefix` warning, not an error. One starting 020 with a digit missing isn't finished. Google lists no number portability for Laos. No page found ties a wallet to one network, so no number gets a warning for its network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Umoney (`la.umoney`) | Star Fintech | none | `send_money` | `phone` "Phone number" | none documented | [Google Play](https://play.google.com/store/apps/details?id=com.umoney.enduser) | the provider's own app screenshot |
+| M-Money (`la.mmoney`) | Lao Mobile Money | none | `send_money` | `phone` "Phone number" | none documented | [MoneyGram](https://developer.moneygram.com/moneygram-developer/docs/direct-send-options-for-la) | a partner's page (MoneyGram) |
+| MSP (`la.msp`) | Messenger Payment Solution | none | `send_money` | `phone` "Phone number" | none documented | [Guide](https://msp.com.la/pdf/booking.pdf) | the provider's own steps |
+
+- **Umoney:** the transfer screen in its Google Play listing offers a phone number, a bank or cash. Its [site](https://umoney.com.la/en/services/?q=chuyen-tien) lists transfers to Umoney users and to people without Umoney.
+- **M-Money:** the app is called M moneyX. [Lao Telecom](https://www.laotel.com/la/content-page.php?id=128&parent_id=95&menu_header=1&main=4&menu=2&submenu=3) says the wallet is opened with a phone number, and MoneyGram gives its wallet numbers in the same format as Lao mobile numbers. **Not checked:** the app's own steps, since mmoney.la didn't resolve.
+- **MSP:** the recipient's account number or phone number, the amount, a remark, then the PIN. This field takes the phone number only. The guide doesn't say whether the remark is required, so it is left out.
+
+### Not included
+
+- EPS Wallet: its [listing](https://play.google.com/store/apps/details?id=com.elementpay.epswallet) says it sends by phone number, but no licence was found and its site was down.
+- EMI Smart Wallet: [live since July 2026](https://emimfi.com/impact-sustainability/innovation-digital/); no steps for sending to a person were found.
+- BCEL One: a bank's app.
+- LOCA Pay, ETL and T-Plus: nothing was found about a wallet that sends to a person.
+- Paying shops: done with the national QR code; no shop code to type was found.

@@ -69,6 +69,7 @@ Every release is listed here, newest first.
 - Iran: Iran Wallet's and JibJet's send money, in IRR.
 - Cambodia: TrueMoney's, Asia Weiluy's and eMoney's send money, in KHR and USD.
 - Indonesia: GoPay's, OVO's, DANA's, LinkAja's, ShopeePay's, i.saku's and AstraPay's send money.
+- Laos: Umoney's, M-Money's and MSP's send money.
 
 ## 0.3.0 (2026-12-19)
 
