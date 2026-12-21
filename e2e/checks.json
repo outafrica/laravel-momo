@@ -269,5 +269,12 @@
     {"service": "dj.d_money", "journey": "send_money", "field": "phone", "value": "77 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+25377123456", "why": "Djibouti's only mobile range; no trunk 0"},
     {"service": "dj.d_money", "journey": "send_money", "field": "phone", "value": "21 35 12 34", "valid": false, "complete": true, "can_complete": false, "formatted": "21351234", "reason": "invalid_number", "why": "a landline"},
     {"service": "dj.d_money", "journey": "buy_goods", "field": "till", "value": "2161", "valid": true, "complete": true, "can_complete": true, "formatted": "2161", "why": "D-Money's own example of a merchant code"},
-    {"service": "dj.d_money", "journey": "buy_goods", "field": "till", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the merchant code is required"}
+    {"service": "dj.d_money", "journey": "buy_goods", "field": "till", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the merchant code is required"},
+    {"service": "mr.moov_money", "journey": "send_money", "field": "phone", "value": "46 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+22246123456", "why": "a Mauritel number"},
+    {"service": "mr.moov_money", "journey": "send_money", "field": "phone", "value": "33 45 67 89", "valid": true, "complete": true, "can_complete": true, "formatted": "+22233456789", "why": "a Mattel number gets no warning: accounts open on any network"},
+    {"service": "mr.bankily", "journey": "send_money", "field": "phone", "value": "22 34 56 78", "valid": true, "complete": true, "can_complete": true, "formatted": "+22222345678", "why": "a Chinguitel number: Bankily is a bank's wallet, not a network's"},
+    {"service": "mr.masrvi", "journey": "send_money", "field": "phone", "value": "77 12 34 56", "valid": true, "complete": true, "can_complete": true, "formatted": "+22277123456", "why": "a Rimatel number"},
+    {"service": "mr.moov_money", "journey": "send_money", "field": "phone", "value": "45 25 12 34", "valid": false, "complete": true, "can_complete": false, "formatted": "45251234", "reason": "invalid_number", "why": "a landline"},
+    {"service": "mr.bankily", "journey": "buy_goods", "field": "till", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the merchant code is required"},
+    {"service": "mr.masrvi", "journey": "buy_goods", "field": "till", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the merchant identifier is required"}
 ]

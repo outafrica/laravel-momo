@@ -38,6 +38,7 @@ Every release is listed here, newest first.
 - Equatorial Guinea: Muni Dinero's send money, in XAF.
 - Comoros: MVola's send money and Buy Goods with MVola Madagascar's fields, in KMF.
 - Djibouti: D-Money's send money and Buy Goods, each with a name check, in DJF.
+- Mauritania: Moov Money, Bankily and Masrvi, each with send money and Buy Goods, in MRU.
 
 ## 0.3.0 (2026-12-19)
 

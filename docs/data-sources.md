@@ -1501,3 +1501,55 @@ Provider Djibouti Telecom. Telco `Evatis`. Currency DJF.
 ### Not checked
 
 The Banque Centrale de Djibouti's register of e-money issuers.
+
+## Mauritania
+
+**Status:** Moov Money, Bankily and Masrvi approved by the maintainer on 2026-12-21, and their sources read that day.
+
+The currency is MRU. Mauritanian numbers are eight digits, with no trunk 0. Google lists four carriers: Chinguitel (2x), Mattel (3x), Mauritel (4x) and Rimatel (77). None of the three wallets is tied to one network, so none has a telco and any Mauritanian mobile is accepted without a warning.
+
+### Moov Money (`mr.moov_money`)
+
+Provider Moov Money Mauritel. No telco: the [FAQ](https://www.moov-money.mr/en/faqs/) says accounts can be opened "by anyone with a valid national identification number, regardless of their mobile operator". Currency MRU.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Recipient's phone number" | `name_check`: "The transfer details will appear on your screen: recipient's identity, transfer amount, beneficiary's number" | [Money Transfer](https://www.moov-money.mr/en/customers/core-services/money-transfer/) | Moov Money's own steps |
+| `buy_goods` | Buy Goods | `till` "Merchant code" (kind `till_number`) | `name_check`: "A screen will appear showing the merchant's name and MOOV Money code" | [Payment](https://www.moov-money.mr/en/customers/core-services/payment/) | Moov Money's own steps |
+
+- **Send money:** "Enter the recipient's phone number, or select it from your phone's contact list". No reference is asked for.
+- **Buy Goods:** "Enter the MOOV Money code displayed at the merchant's location". The FAQ calls it "the merchant code". No length is given.
+
+### Bankily (`mr.bankily`)
+
+Provider Banque Populaire de Mauritanie. No telco: it is a bank's wallet, and its [FAQ](https://www.bankily.mr/faq/) says it sends « à n’importe quel numéro de téléphone en Mauritanie ». Currency MRU.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Bankily l'application](https://www.bankily.mr/bankily-l-application/) | Bankily's own page |
+| `buy_goods` | Buy Goods | `till` "Merchant code" (kind `till_number`) | none documented | [Bankily l'application](https://www.bankily.mr/bankily-l-application/) | Bankily's own page |
+
+- **Send money:** « Transférer de l’argent : à un numéro de téléphone ». The English label is a translation.
+- **Buy Goods:** « introduire le code du commerçant affiché à la caisse et le montant de la transaction ». The English label is a translation. No length is given.
+
+### Masrvi (`mr.masrvi`)
+
+Provider BMCI. No telco: it is a bank's wallet. Currency MRU.
+
+| Journey | Label | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|
+| `send_money` | Send Money | `phone` "Phone number" | none documented | [Send money](https://masrvi.mr/masrvi/envoyer-argent?lang=en) | Masrvi's own page |
+| `buy_goods` | Buy Goods | `till` "Merchant identifier" (kind `till_number`) | `name_check`: "Scan the merchant QR, verify its name" | [Merchant payments](https://masrvi.mr/masrvi/paiement-commercants?lang=en) | Masrvi's own page |
+
+- **Send money:** "Transfer instantly to a phone number or beneficiary." The page says to "Check the recipient name and amount before approval", but not that the name is shown, so there is no name check.
+- **Buy Goods:** "Pay a partner merchant by scanning a QR code or using its identifier." No length is given.
+
+### Not included
+
+- Sedad (BMI): its page on the bank's site has empty sections, and its Google Play listing only describes the bank.
+- MyBIM and other bank apps: not researched. No wallet from Mattel, Chinguitel or Rimatel was looked for.
+- Bills (SNDE, SOMELEC, taxes) and bank transfers.
+
+### Not checked
+
+The Banque Centrale de Mauritanie's register of payment institutions.
