@@ -2269,3 +2269,27 @@ The currency is IRR. People keep their number when they change network, and neit
 ### Not checked
 
 - Most of the other apps that connect to Iran Wallet, such as SnappPay, Tara and Rubika.
+
+## Cambodia
+
+**Status:** all three approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currencies are KHR and USD, which all three wallets hold. Phone numbers have 8 or 9 digits after the first 0. Google lists no number portability for Cambodia.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| TrueMoney (`kh.truemoney`) | TrueMoney Cambodia | none | `send_money` | `phone` "Phone number" | none documented | [Terms](https://www.truemoney.com.kh/term_condition/customer-terms-and-conditions/) | the provider's own terms, not the prompt |
+| Asia Weiluy (`kh.asia_weiluy`) | Asia Cash Express | none | `send_money` | `phone` "Phone number" | none documented | [Money Transfer](https://asiaweiluy.com/en/wallet/money-transfer) | the provider's own steps |
+| eMoney (`kh.emoney`) | Metfone | Metfone | `send_money` | `phone` "Phone number" | none documented | [eMoney](https://metfone.com.kh/en/emoney) | the provider's own page, and its steps (via search result) |
+
+- **TrueMoney:** "as simple as entering the recipient phone number" and the amount. The receiver must be registered; anyone else gets an 8-digit code to withdraw at an agent. Its [accounts page](https://www.truemoney.com.kh/wallet/wallet-digital-account/) gives limits in KHR and USD.
+- **Asia Weiluy:** Transfer, To Member, then the phone number, currency, amount and transfer purpose. The guide doesn't say whether the purpose is typed or must be given, so it is not a field.
+- **eMoney:** "your registered phone number serves as your account ID", and you can send to other eMoney wallets. An older guide, since removed, gave `*868#`, the USD or riel account, the receiver's phone number, the amount, the content and the PIN (via search result). An older FAQ says an active Metfone SIM is needed (via search result), so a number from another network gets a warning, not an error. The newer page doesn't say.
+
+### Not included
+
+- Wing: now a bank, and its [mobile account](https://www.wingbank.com.kh/en/wing-bank-app/financial-services/open-your-wing-account) is a bank account.
+- AMK: its app is mobile banking for a bank's customers (via search result).
+- Pi Pay: its [site](https://www.pipay.com/the-app), dated 2021, mentions transfers but not what is typed.
+- DaraPay: its web address no longer resolves, and no steps naming the field were found.
+- Paying shops: the pages read describe QR codes, with no shop code to type.

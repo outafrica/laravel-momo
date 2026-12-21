@@ -1,0 +1,94 @@
+{
+    "country": "KH",
+    "services": [
+        {
+            "service": "kh.truemoney",
+            "name": "TrueMoney",
+            "provider": "TrueMoney Cambodia",
+            "telcos": [],
+            "currencies": [
+                "KHR",
+                "USD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "TrueMoney Cambodia: customer terms, 6.3 (\"as simple as entering the recipient phone number\" and the amount).",
+                        "url": "https://www.truemoney.com.kh/term_condition/customer-terms-and-conditions/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "kh.asia_weiluy",
+            "name": "Asia Weiluy",
+            "provider": "Asia Cash Express",
+            "telcos": [],
+            "currencies": [
+                "KHR",
+                "USD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Asia Weiluy: Money Transfer, member to member (Transfer, To Member, the phone number, currency, amount and purpose).",
+                        "url": "https://asiaweiluy.com/en/wallet/money-transfer",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "kh.emoney",
+            "name": "eMoney",
+            "provider": "Metfone",
+            "telcos": [
+                "Metfone"
+            ],
+            "currencies": [
+                "KHR",
+                "USD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Metfone: eMoney (\"your registered phone number serves as your account ID\"). The transfer steps were read through search results.",
+                        "url": "https://metfone.com.kh/en/emoney",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
