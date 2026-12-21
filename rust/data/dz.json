@@ -1,0 +1,33 @@
+{
+    "country": "DZ",
+    "services": [
+        {
+            "service": "dz.wimpay_bna",
+            "name": "WIMPAY BNA",
+            "provider": "Banque Nationale d'Algérie",
+            "telcos": [],
+            "currencies": [
+                "DZD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "WIMPAY BNA: Google Play listing (« Transférer de l'argent via un numéro de téléphone mobile »). It publishes no steps.",
+                        "url": "https://play.google.com/store/apps/details?id=com.beyn.bna.wimpay.customer",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
