@@ -41,6 +41,7 @@ Every release is listed here, newest first.
 - Mauritania: Moov Money, Bankily and Masrvi, each with send money and Buy Goods, in MRU.
 - Egypt: Vodafone Cash, etisalat money, Orange Cash and WE Pay's send money, in EGP.
 - Morocco: inwi money, MT Cash and JIBI's send money and Buy Goods, and Orange Money and Cash Plus's send money, in MAD.
+- Tunisia: Enda Tao's send money and Buy Goods, and Flouci, walletii, Kashy and IZI's send money, in TND.
 
 ## 0.3.0 (2026-12-19)
 

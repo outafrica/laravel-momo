@@ -1,0 +1,168 @@
+{
+    "country": "TN",
+    "services": [
+        {
+            "service": "tn.flouci",
+            "name": "Flouci",
+            "provider": "Flouci",
+            "telcos": [],
+            "currencies": [
+                "TND"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Message"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Flouci: Send money (\"enter the phone number linked to their Flouci account or their full name\"; \"Enter the transaction amount and don't forget to add a short message\").",
+                        "url": "https://flouci.com/en/feature/envoi-argent",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "tn.walletii",
+            "name": "walletii",
+            "provider": "Ooredoo Fintech Tunisie",
+            "telcos": [],
+            "currencies": [
+                "TND"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "walletii: Conditions d'utilisation (« vous êtes responsable de l'exactitude du numéro de téléphone, de l'alias ou du code QR utilisé »). It publishes no steps.",
+                        "url": "https://www.walletii.tn/customer-terms",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "tn.kashy",
+            "name": "Kashy",
+            "provider": "Tunisie Telecom",
+            "telcos": [],
+            "currencies": [
+                "TND"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Kashy: App Store listing (« Envoi instantané vers un autre utilisateur Kashy, par numéro de téléphone ou QR code »). It publishes no steps.",
+                        "url": "https://apps.apple.com/fr/app/kashy/id6756111686",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "tn.izi",
+            "name": "IZI",
+            "provider": "Zitouna Paiement",
+            "telcos": [],
+            "currencies": [
+                "TND"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Zitouna Paiement: Transfert d'argent national (« Transfert par numéro de téléphone », « Transfert par QR code »). It publishes no steps.",
+                        "url": "https://www.zitounapayment.com/nos-services/transfert-dargent/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "tn.enda_tao",
+            "name": "Enda Tao",
+            "provider": "Enda Tao",
+            "telcos": [],
+            "currencies": [
+                "TND"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Enda Tao: Transfert d'argent national (« Envoyez de l'argent », « Ecrivez le numéro de téléphone ou scannez le Qr code »).",
+                        "url": "https://www.endatao.tn/nos-services/transfert-dargent-national/",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Merchant's phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Enda Tao: Paiement marchand (« Payer », « Entrez le numéro de téléphone du marchand ou scannez le Qr Code »).",
+                        "url": "https://www.endatao.tn/nos-services/paiement-marchand/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
