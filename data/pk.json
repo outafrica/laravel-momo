@@ -1,0 +1,193 @@
+{
+    "country": "PK",
+    "services": [
+        {
+            "service": "pk.easypaisa",
+            "name": "easypaisa",
+            "provider": "easypaisa",
+            "telcos": [],
+            "currencies": [
+                "PKR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Receiver's mobile account number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "easypaisa: FAQs, sending to another easypaisa mobile account (\"Enter Receiver’s mobile account number\").",
+                        "url": "https://easypaisa.com.pk/faqs/",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Till number",
+                            "min_length": 6,
+                            "max_length": 6,
+                            "characters": "digits"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "easypaisa: FAQs, Till payments (\"A till is a 6 digit number assigned to the easypaisa merchants\", \"Enter the amount and till number\").",
+                        "url": "https://easypaisa.com.pk/faqs/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "pk.jazzcash",
+            "name": "JazzCash",
+            "provider": "JazzCash",
+            "telcos": [],
+            "currencies": [
+                "PKR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "JazzCash: Money Transfer (\"Instant transfers to any registered JazzCash mobile wallet using the recipient's mobile number\").",
+                        "url": "https://www.jazzcash.com.pk/move-money/money-transfer",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "pk.upaisa",
+            "name": "UPaisa",
+            "provider": "Ufone and U Bank",
+            "telcos": [],
+            "currencies": [
+                "PKR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Receiver's UPaisa account number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "UPaisa: Mobile Account FAQs (\"a branchless banking Wallet opened on your mobile number\"). The label is from Ufone's guide to sending from wallet to wallet, read through search results.",
+                        "url": "https://www.upaisa.com/mobile-account.php",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "pk.konnect",
+            "name": "Konnect",
+            "provider": "HBL",
+            "telcos": [],
+            "currencies": [
+                "PKR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Konnect account number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "HBL: Konnect, Send Money (\"To Konnect Account\"; \"Your mobile number is your Konnect Account number\"), read through search results. The label is ours.",
+                        "url": "https://www.hbl.com/personal/konnect/konnect-account/send-money",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "pk.nayapay",
+            "name": "NayaPay",
+            "provider": "NayaPay (Pvt.) Limited",
+            "telcos": [],
+            "currencies": [
+                "PKR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "NayaPay account number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "NayaPay on the App Store (\"Your mobile number serves as your NayaPay account number\"). The label is ours.",
+                        "url": "https://apps.apple.com/pk/app/nayapay/id1621286305",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "pk.ubl_omni",
+            "name": "UBL Omni",
+            "provider": "United Bank Limited",
+            "telcos": [],
+            "currencies": [
+                "PKR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Receiver's mobile account number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "UBL: Funds Transfer from Omni Account (Send Money, Other Omni Account, the receiver's mobile account number), an undated page read through search results.",
+                        "url": "https://www.ubldigital.com/Banking/Omni-Home/UBL-Omni-Account/Funds-Transfer",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
