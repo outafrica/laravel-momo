@@ -1,0 +1,163 @@
+{
+    "country": "AF",
+    "services": [
+        {
+            "service": "af.atoma_pay",
+            "name": "ATOMA Pay",
+            "provider": "ATOMA",
+            "telcos": [
+                "ATOMA"
+            ],
+            "currencies": [
+                "AFN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "ATOMA: ATOMA Pay Help (*222#, \"Enter the recipient Mobile number\").",
+                        "url": "https://atoma.com.af/atomapay/atomapay-help/",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Merchant's mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "ATOMA: ATOMA Pay Help, How to do merchant payment (*222#, \"Enter Merchant MSISDN\").",
+                        "url": "https://atoma.com.af/atomapay/atomapay-help/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "af.eand_money",
+            "name": "e& money",
+            "provider": "Etisalat",
+            "telcos": [
+                "Etisalat"
+            ],
+            "currencies": [
+                "AFN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "e& money: Send (Transfer) money (*711#, \"Enter the Mobile number\"), read through search results.",
+                        "url": "https://eandmoney.af/index.php/services/send-transfer-money",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Merchant's mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "e& money: Purchase goods / service (*711#, Merchant Payment, then the merchant's mobile number), read through search results.",
+                        "url": "https://eandmoney.af/index.php/services/purchase-goods-service",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "af.my_money",
+            "name": "My Money",
+            "provider": "Afghan Wireless",
+            "telcos": [
+                "AWCC"
+            ],
+            "currencies": [
+                "AFN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "App Store: Poolam, My Money's app (\"using just a phone number, wallet number, or by scanning a QR code\").",
+                        "url": "https://apps.apple.com/ca/app/poolam/id6736728220",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "af.hesabpay",
+            "name": "HesabPay",
+            "provider": "HesabPay",
+            "telcos": [],
+            "currencies": [
+                "AFN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "HesabPay number"
+                        },
+                        {
+                            "name": "memo",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Memo"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "HesabPay: Terms and Conditions (transfers \"to other HesabPay users\"). The fields are from its older guide, read through search results (\"the receiver's HesabPay number\", an optional \"Memo\"). That the number is a phone number is inferred: accounts are opened with one.",
+                        "url": "https://hesab.com/terms",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -64,6 +64,7 @@ Every release is listed here, newest first.
 - A new field kind, `phone_or_email`, for eSewa, whose accounts are under a mobile number or an email address. Apps that handle each kind by name need to add it.
 - Bhutan: eTeeru's, MyPay's, goBoB's and B-Ngul's send money, in BTN.
 - Maldives: m-Faisaa's and DhiraaguPay's send money, in MVR, and Swipe's send money and Buy Goods, in MVR and USD.
+- Afghanistan: ATOMA Pay's and e& money's send money and Buy Goods, and My Money's and HesabPay's send money, in AFN.
 
 ## 0.3.0 (2026-12-19)
 

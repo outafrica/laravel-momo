@@ -2182,3 +2182,34 @@ The currency is MVR, and Swipe's wallets hold USD too. Google lists Dhiraagu and
 ### Not checked
 
 - The Maldives Monetary Authority's list of licensed providers.
+
+## Afghanistan
+
+**Status:** all four approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is AFN. Google lists AWCC (Afghan Wireless), Roshan, Etisalat, ATOMA (formerly MTN) and Afghan Telecom. The regulator has planned number portability, but no launch was found, so the three wallets that belong to a network warn about another network's number.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| ATOMA Pay (`af.atoma_pay`) | ATOMA | ATOMA | `send_money` | `phone` "Recipient's mobile number" | none documented | [ATOMA Pay Help](https://atoma.com.af/atomapay/atomapay-help/) | the provider's own steps |
+| ATOMA Pay | ATOMA | ATOMA | `buy_goods` | `merchant` "Merchant's mobile number" | none documented | [ATOMA Pay Help](https://atoma.com.af/atomapay/atomapay-help/) | the provider's own steps |
+| e& money (`af.eand_money`) | Etisalat | Etisalat | `send_money` | `phone` "Mobile number" | none documented | [Send (Transfer) money](https://eandmoney.af/index.php/services/send-transfer-money) | the provider's own steps (via search result) |
+| e& money | Etisalat | Etisalat | `buy_goods` | `merchant` "Merchant's mobile number" | none documented | [Purchase goods / service](https://eandmoney.af/index.php/services/purchase-goods-service) | the provider's own steps (via search result) |
+| My Money (`af.my_money`) | Afghan Wireless | AWCC | `send_money` | `phone` "Phone number" | none documented | [Poolam's App Store page](https://apps.apple.com/ca/app/poolam/id6736728220) | the app's description, not the prompt |
+| HesabPay (`af.hesabpay`) | HesabPay | none | `send_money` | `phone` "HesabPay number", optional `memo` "Memo" | none documented | [Terms and Conditions](https://hesab.com/terms) | its older guide (via search result) |
+
+- **ATOMA Pay:** *222#. "Enter the recipient Mobile number", for registered users and others; for a shop, "Enter Merchant MSISDN".
+- **e& money:** mHawala's new name. *711#, then "Enter the Mobile number"; for a shop, Merchant Payment and its mobile number. Its pages were read through search results: eand.af and etisalat.af answer with a certificate for another address, and eandmoney.af didn't load.
+- **My Money:** run by Afghan Besim Mobile Money Company, an Afghan Wireless subsidiary, and called پولم (Poolam) in Dari. Poolam sends money "using just a phone number, wallet number, or by scanning a QR code". [Its site](https://mymoney.af/) says it is "powered by AWCC's mobile network", which is why it is tied to AWCC. What a wallet number is isn't explained, so only the phone number is taken.
+- **HesabPay:** licensed by Da Afghanistan Bank as an electronic money institution. Its older guide, now offline, says "Enter the amount and the receiver's HesabPay number" and has an optional memo (via search result). That this number is a phone number is inferred from accounts being opened with a mobile number. A J-PAL report says it works across all networks (via search result).
+
+### Not included
+
+- M-Paisa (Roshan): Roshan's home page and FAQ don't mention it, its old page is gone, and no steps were found. Whether it has closed isn't confirmed.
+- Paying shops with My Money: offered, but its site doesn't say what is typed.
+- Paying shops with HesabPay: QR codes, NFC, payment links and in-app checkout.
+
+### Not checked
+
+- Da Afghanistan Bank's list of licensed institutions.
+- AurumPay, LasPay and AziPay, seen in the App Store.
