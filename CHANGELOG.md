@@ -59,6 +59,7 @@ Every release is listed here, newest first.
 - Bangladesh, the first country outside Africa: bKash's and Nagad's send money and Buy Goods, and Rocket's, upay's and tap's send money, in BDT.
 - A new field kind, `phone_check_digit`, for Rocket: a mobile number that may end with one more digit, the account's check digit. Apps that handle each kind by name need to add it.
 - Pakistan: easypaisa's send money and Buy Goods, and JazzCash's, UPaisa's, Konnect's, NayaPay's and UBL Omni's send money, in PKR.
+- Sri Lanka: eZ Cash's send money, Buy Goods and pay bill, mCash's send money and Buy Goods, and FriMi's send money, in LKR.
 
 ## 0.3.0 (2026-12-19)
 

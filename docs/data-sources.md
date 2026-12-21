@@ -2069,3 +2069,32 @@ The currency is PKR. Google lists Jazz, Zong, Ufone, Telenor, Special Communicat
 ### Not checked
 
 - OPay, Digitt+, OneZapp, Keenu, Finja and SimSim.
+
+## Sri Lanka
+
+**Status:** all three approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is LKR. Google lists Mobitel, Dialog, Airtel, Hutch and Etisalat. Numbers can't move between networks yet (news reports, via search result, expect it before the end of 2027), so eZ Cash and mCash are tied to their networks. Check this again once they can.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| eZ Cash (`lk.ez_cash`) | Dialog Axiata | Dialog, Airtel | `send_money` | `phone` "Recipient's mobile number" | none documented | [Services](https://www.ezcash.lk/services.php) | a 2012 blog's steps (via search result) |
+| eZ Cash | Dialog Axiata | Dialog, Airtel | `buy_goods` | `merchant` "Merchant's mobile number" | none documented | [Instructions](https://www.ezcash.lk/instructions.php), Pay Merchant | the provider's own steps |
+| eZ Cash | Dialog Axiata | Dialog, Airtel | `pay_bill` | `business` "Institute code", `account` "Account number" | none documented | [Instructions](https://www.ezcash.lk/instructions.php), Institutional Payments | the provider's own steps |
+| mCash (`lk.mcash`) | SLT-Mobitel | Mobitel | `send_money` | `phone` "Recipient's mobile number" | none documented | [User manual](https://www.mobitel.lk/sites/default/files/files/mCash_Usermanual.pdf) (via search result) | the provider's own steps (via search result) |
+| mCash | SLT-Mobitel | Mobitel | `buy_goods` | `till` "Merchant Code", `reference` "Product Code" | none documented | [User manual](https://www.mobitel.lk/sites/default/files/files/mCash_Usermanual.pdf) (via search result) | the provider's own steps (via search result) |
+| FriMi (`lk.frimi`) | Nations Trust Bank | none | `send_money` | `phone` "Mobile number" | none documented | [General FAQs](https://intercom.help/frimi/en/articles/3026279-general-faqs) | not the provider's prompt |
+
+- **eZ Cash:** "Send money to any eZ Cash customer", and it is "Available to all postpaid and prepaid customers of Dialog & Airtel". An undated Dialog announcement says Hutch joined (via search result), but eZ Cash's home page doesn't list it. Another network's number only gets a warning.
+- **mCash (via search result):** the recipient must be registered with mCash. The manual is about four years old, and Mobitel's mCash pages now lead to SLTMobitel's home page, so this is the weakest source here. The app's [App Store page](https://apps.apple.com/lk/app/mobitel-mcash/id979143823) still lists sending money, and tells "a Mobitel Customer" how to register.
+- **FriMi:** "send money to any other FriMian by using just their mobile number". It needs no account at the bank first, though registering opens a savings account.
+
+### Not included
+
+- iPay: its FAQ refused the browser, and nothing found says what is typed to send money.
+- eZ Cash's Purchase Product: a product code alone, with no merchant.
+- LANKAQR payments: a QR code, so there is nothing to type.
+
+### Not checked
+
+- Genie and WOW, and the central bank's list of licensed wallets, which is a PDF.
