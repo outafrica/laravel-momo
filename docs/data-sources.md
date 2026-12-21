@@ -1907,3 +1907,25 @@ The currency is SCR. Seychellois mobile numbers are seven digits, as long as lan
 - `buy_goods` for eboo: shops are paid by QR code.
 - Cable & Wireless: third parties mention a wallet, under different names, but nothing from the company was found except airtime transfers.
 - Intelvision: no wallet was found.
+
+## Eritrea
+
+**Status:** M-Nakfa approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is ERN. Eritrean mobile numbers are seven digits after a trunk 0, as long as landlines. Google lists one carrier, EriTel.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| M-Nakfa (`er.m_nakfa`) | Himbol Community Financial Services | none | `send_money` | `phone` "Mobile phone number" | none documented | [Customers and Partners Guide](https://erihimbol.com/assets/Himbol%20-%20Customers%20and%20Partners%20Guide-CrBqoCzf.pdf) | not the provider's prompt |
+
+- **M-Nakfa:** the guide lists, under "Core Features Currently Active", "Send money instantly to friends or family using their registered mobile phone number." No prompts are published; "Mobile phone number" is Himbol's wording, not its prompt.
+- [Himbol's site](https://erihimbol.com/) adds "to any M-Nakfa user across Eritrea", and names no network.
+
+### Not included
+
+- `buy_goods` for M-Nakfa: the guide confirms paying registered cafes, restaurants and shops, but not what the customer types.
+- An EriTel wallet: only a third-party guide describes one. EriTel's home page and menu show none.
+
+### Not checked
+
+- M-Nakfa's own site, mnakfa.erihimbol.com, no longer resolves.
