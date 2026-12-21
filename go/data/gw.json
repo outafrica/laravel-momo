@@ -1,0 +1,88 @@
+{
+    "country": "GW",
+    "services": [
+        {
+            "service": "gw.orange_money",
+            "name": "Orange Money",
+            "provider": "Orange Bissau",
+            "telcos": [
+                "Orange"
+            ],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Bissau: Transferência via Orange Money (« #144#1*1* Numero de telefone do beneficiário *Montante à transferir *Codigo Secreto # »).",
+                        "url": "https://www.orange-bissau.com/pt/transferencia-e-levantamento-via-orange-money.html",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Bissau: Transferência via Orange Money (« Fazer compras e pagar por serviços: EAGB, Canal+, Comerciantes »). No payer steps are published, so the field is Orange Mali's, with no format.",
+                        "url": "https://www.orange-bissau.com/pt/transferencia-e-levantamento-via-orange-money.html",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "gw.teletaku",
+            "name": "TeleTaku",
+            "provider": "Telecel",
+            "telcos": [
+                "Spacetel"
+            ],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient phone number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Telecel Guiné-Bissau: TeleTaku (« Envie dinheiro para qualquer número Telecel »). No prompts are published, so the fields are Telecel Cash Ghana's, with the reference optional.",
+                        "url": "https://telecel.gw/mobile-money",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}

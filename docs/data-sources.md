@@ -1807,3 +1807,26 @@ The currency is NAD. Namibian mobile numbers are nine digits after a trunk 0. Go
 ### Not checked
 
 MTC's older MTC Money page, Letshego, NamPost, and whether TN Mobile has a wallet.
+
+## Guinea-Bissau
+
+**Status:** Orange Money and TeleTaku approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is XOF. Bissau-Guinean mobile numbers are nine digits with no trunk 0. Google lists three carriers: Orange, Spacetel and Guinetel. Spacetel was MTN's company until Telecel bought it in 2024, so Telecel's numbers are Spacetel's here. The labels are translated from Portuguese.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Orange Money (`gw.orange_money`) | Orange Bissau | Orange | `send_money` | `phone` "Recipient's phone number" | none documented | [Transfers](https://www.orange-bissau.com/pt/transferencia-e-levantamento-via-orange-money.html) | Orange Bissau's own steps |
+| Orange Money | Orange Bissau | Orange | `buy_goods` | `till` "Merchant code" | none documented | [Transfers](https://www.orange-bissau.com/pt/transferencia-e-levantamento-via-orange-money.html) | Orange Mali |
+| TeleTaku (`gw.teletaku`) | Telecel | Spacetel | `send_money` | `phone` "Recipient phone number", optional `reference` "Reference" | none documented | [TeleTaku](https://telecel.gw/mobile-money) | Telecel Cash Ghana |
+
+- **Orange Money, sending:** the shortcut is `#144#1*1*`, then "Numero de telefone do beneficiário" (the recipient's phone number), "Montante à transferir" (the amount) and the PIN.
+- **Orange Money, paying a shop:** the page lists "Fazer compras e pagar por serviços: EAGB, Canal+, Comerciantes" (buy and pay for services, merchants included) but gives no steps. The field is Orange Mali's, which also uses #144#. No format is published, so there is no rule.
+- **TeleTaku:** "Envie dinheiro para qualquer número Telecel" (send money to any Telecel number). No prompts are published. The reference is Telecel Cash Ghana's and is optional here, as nothing in Guinea-Bissau asks for it.
+
+### Not included
+
+- `buy_goods` for TeleTaku: the page confirms "Pagamento a Comerciantes" (paying merchants) but gives no steps, and no other Telecel service has them.
+- MTN MoMo: MTN sold its company to Telecel, whose site offers TeleTaku.
+- Orange Money's transfer with a code: a cash voucher for people without an account.
+- Wave: no sign was found that it operates there.
