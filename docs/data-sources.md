@@ -1775,3 +1775,35 @@ The currency is AOA. Angolan mobile numbers are nine digits with no trunk 0. Goo
 ### Not checked
 
 BAI Paga, Guita, Xikila Money, SB24, Sol Kumbu, Net Yetu, and whether Movicel has a wallet.
+
+## Namibia
+
+**Status:** MTC Maris, PayPulse, eWallet, EasyWallet and MobiMoney approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is NAD. Namibian mobile numbers are nine digits after a trunk 0. Google lists four carriers: MTC, Telecom Namibia, MTN and TN Mobile.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MTC Maris (`na.maris`) | MTC | MTC | `send_money` | `phone` "Mobile number" | none documented | [How it works](https://www.maris.com.na/how-it-works) | Maris's own merchant steps |
+| MTC Maris | MTC | MTC | `buy_goods` | `merchant` "Mobile number" | none documented | [How it works](https://www.maris.com.na/how-it-works) | Maris's own steps |
+| PayPulse (`na.paypulse`) | Standard Bank Namibia | none | `send_money` | `phone` "Beneficiary mobile number" | none documented | [Send money via USSD](https://help.paypulse.na/how-to-send-money-via-ussd/) | PayPulse's own steps |
+| PayPulse | Standard Bank Namibia | none | `buy_goods` | `till` "Merchant ID" | none documented | [Pay a merchant via USSD](https://help.paypulse.na/how-to-pay-a-merchant-ussd/) | PayPulse's own steps |
+| eWallet (`na.ewallet`) | FNB Namibia | none | `send_money` | `phone` "Cellphone number" | none documented | [eWallet](https://www.fnbnamibia.com.na/eWallet/index.html) | FNB's own steps |
+| EasyWallet (`na.easywallet`) | Bank Windhoek | none | `send_money` | `phone` "Phone number" | none documented | [Mobile App FAQs](https://www.bankwindhoek.com.na/Pages/FAQ/MobileAppFAQ.aspx) | Bank Windhoek's own wording |
+| MobiMoney (`na.mobimoney`) | Nedbank Namibia | none | `send_money` | `phone` "Cellphone number" | none documented | [MobiMoney](https://www.nedbank.com.na/personal/bank/digital-banking/mobimoney.html) | Nedbank's Send Money |
+
+- **MTC Maris:** *140*682#, "Select Pay merchant and enter their identifier (mobile number)". The page lists sending money but gives no steps for it, so its label is the merchant steps' wording.
+- **PayPulse:** *140*6626# asks to "Enter Beneficiary mobile number", or to "Enter Merchant ID" under "Pay Merchant". Money can go to "any mobile number in Namibia". No format is published for merchant IDs, so there is no rule.
+- **eWallet:** *140*321# asks to "Key in the Cellphone number you want to send to". The sender uses an FNB account; the recipient needs no bank account.
+- **EasyWallet:** the app has a "phone number input field". On 2025-11-12 Bank Windhoek said wallet-to-wallet sending was "Currently available to MTC mobile users", with TN Mobile to follow. Whether that has changed wasn't found, so other networks get no warning.
+- **MobiMoney:** its page lists "Send or receive money to or from a cellphone number" but no steps. The label is from Nedbank's [Send Money](https://www.nedbank.com.na/personal/bank/digital-banking/send-money.html), which sends from a Nedbank account: "Enter the cellphone number and amount".
+
+### Not included
+
+- PayToday: its site's certificate is for another address, so it wasn't opened. Search results show payers choosing a contact or a listed business, with nothing documented to type.
+- BlueVoucher: a cash voucher, not a wallet.
+- WiCodes and QR codes: a one-time code or a scan, with no merchant number to type.
+
+### Not checked
+
+MTC's older MTC Money page, Letshego, NamPost, and whether TN Mobile has a wallet.

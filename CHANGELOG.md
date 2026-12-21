@@ -46,6 +46,7 @@ Every release is listed here, newest first.
 - Libya: SADAD's send money and Buy Goods, and Hawelli's send money, in LYD.
 - Sudan: Sah's, Bede's and MyCashi's send money, in SDG.
 - Angola: UNITEL Money's, Afrimoney's and é-Kwanza's send money and Buy Goods, and PayPay's send money, in AOA.
+- Namibia: MTC Maris's and PayPulse's send money and Buy Goods, and eWallet's, EasyWallet's and MobiMoney's send money, in NAD.
 
 ## 0.3.0 (2026-12-19)
 
