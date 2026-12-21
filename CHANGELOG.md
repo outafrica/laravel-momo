@@ -66,6 +66,7 @@ Every release is listed here, newest first.
 - Maldives: m-Faisaa's and DhiraaguPay's send money, in MVR, and Swipe's send money and Buy Goods, in MVR and USD.
 - Afghanistan: ATOMA Pay's and e& money's send money and Buy Goods, and My Money's and HesabPay's send money, in AFN.
 - India: FinoPay's, MobiKwik's and the Airtel wallet's send money, in INR.
+- Iran: Iran Wallet's and JibJet's send money, in IRR.
 
 ## 0.3.0 (2026-12-19)
 

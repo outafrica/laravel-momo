@@ -2244,3 +2244,28 @@ The currency is INR. Most payments by phone in India go over UPI, usually straig
 
 - Amazon Pay, whose site couldn't be opened.
 - The Reserve Bank of India's list of prepaid payment instrument issuers.
+
+## Iran
+
+**Status:** both approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is IRR. People keep their number when they change network, and neither wallet is tied to one, so neither has a telco.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Iran Wallet (`ir.iran_wallet`) | Shaparak | none | `send_money` | `phone` "Mobile number" | none documented | [Guide](https://iranwallet.ir/guide.html) | the provider's own steps |
+| JibJet (`ir.jibjet`) | Irancell | none | `send_money` | `phone` "Mobile number" | none documented | [JibJet](https://irancell.ir/en/p/293286/jibjet-en) | the provider's own steps |
+
+- **Iran Wallet:** run by Shaparak under the Central Bank. Dial `*98#`, choose wallet to wallet, then enter the receiver's mobile number and the amount. Its [FAQ](https://iranwallet.ir/faq.html) gives the same steps. One low-quality site said in August 2026 that `*98#` had been replaced by an app (via search result); the official site still shows `*98#`.
+- **JibJet:** Transfer, "Enter the mobile number of the recipient's Jibjet account", the amount and a one-time password. It is open to people on other networks.
+
+### Not included
+
+- Jiring (MCI): its site didn't load twice. Its app page says credit can go to friends' wallets (via search result), but that a mobile number is entered is only in news reports from 2015, and whether it still runs isn't clear.
+- AP (Asan Pardakht): its site didn't load. Its own articles about transfers between wallets are years old, and the mobile number is from another site's review (via search result).
+- TOP: its [wallet page](https://top.ir/top-wallet) covers shops, bills and withdrawals, not sending to a person.
+- Paying shops: Iran Wallet's card terminal payments are marked "soon", and JibJet uses a QR code or a code sent by SMS.
+
+### Not checked
+
+- Most of the other apps that connect to Iran Wallet, such as SnappPay, Tara and Rubika.
