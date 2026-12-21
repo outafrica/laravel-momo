@@ -2155,3 +2155,30 @@ The currency is BTN. Google lists two networks: B-Mobile of Bhutan Telecom and T
 
 - GerabPay and TBank Wallet: searches found nothing about them.
 - The Royal Monetary Authority's list of e-money issuers.
+
+## Maldives
+
+**Status:** all three approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is MVR, and Swipe's wallets hold USD too. Google lists Dhiraagu and Ooredoo. Numbers have moved between them since 2016 (news reports, via search result), and m-Faisaa and DhiraaguPay both work across networks, so no service is tied to one.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| m-Faisaa (`mv.mfaisaa`) | Ooredoo | none | `send_money` | `phone` "m-Faisaa number" | none documented | [m-Faisaa](https://www.ooredoo.mv/m-Faisaa) | the provider's older steps (via search result) |
+| DhiraaguPay (`mv.dhiraagu_pay`) | Dhiraagu | none | `send_money` | `phone` "Phone number" | none documented | [DhiraaguPay](https://www.dhiraagu.com.mv/personal/lifestyle/dhiraagupay) | the provider's own page, not the prompt |
+| Swipe (`mv.swipe`) | Bank of Maldives | none | `send_money` | `account` "Virtual Payment Address" | none documented | [Terms and Conditions](https://swipe.mv/terms-and-conditions), 5.6.1 | the provider's own terms |
+| Swipe | Bank of Maldives | none | `buy_goods` | `till` "Virtual Payment Address" | none documented | [Terms and Conditions](https://swipe.mv/terms-and-conditions), 5.6.2 | the provider's own terms |
+
+- **m-Faisaa:** its page describes transfers to "friends or family members with a m-Faisaa wallet", and a wallet has a "m-Faisaa Mobile Number". The step "Enter m-Faisaa number of the person to send money" is from an Ooredoo page that now leads to this one (via search result). Ooredoo's [pamphlet](https://www.ooredoo.mv/static/ooredoo_maldives1/pdf/mFaisaa_Pamphlet.pdf) says it is "Accessible no matter what service provider you use".
+- **DhiraaguPay:** "Transfer money easily using just the recipient's phone number". Its [App Store page](https://apps.apple.com/mv/app/dhiraagupay/id6670740246) adds "even across networks".
+- **Swipe:** people without a Bank of Maldives account can register. Each user picks an alphanumeric username, which makes their Virtual Payment Address, and a sender can type it for a person or a shop. The terms don't give the full address's format or length, so the field accepts anything. They say wallets hold MVR and USD, but don't separately confirm sending USD to another user.
+
+### Not included
+
+- FahiPay: a licensed wallet that sends money to another "FahiPay account", but its site, terms and wallet API don't say what is typed.
+- BML Pay: part of the Bank of Maldives' banking app.
+- Paying shops with m-Faisaa or DhiraaguPay: QR codes and online payments, with no shop code found.
+
+### Not checked
+
+- The Maldives Monetary Authority's list of licensed providers.
