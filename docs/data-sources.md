@@ -1619,3 +1619,39 @@ The currency is MAD. Moroccan mobiles are ten digits with the trunk 0. Google li
 ### Not checked
 
 Bank Al-Maghrib's list of payment institutions.
+
+## Tunisia
+
+**Status:** Flouci, walletii, Kashy, IZI and Enda Tao approved by the maintainer on 2026-12-21. The sources were read that day.
+
+**No steps published:** walletii, Kashy and IZI confirm sending by phone number but don't publish the steps, so their label is the service's own wording, not a prompt from a screen.
+
+The currency is TND. Tunisian numbers are eight digits, with no trunk 0. Google lists four carriers: Ooredoo, Orange, Tunisie Telecom and Watany Ettisalat. No wallet has a telco, because none asks for a particular network's number, so no network's number warns.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Flouci (`tn.flouci`) | Flouci | none | `send_money` | `phone` "Phone number", optional `reason` "Message" | none documented | [Send money](https://flouci.com/en/feature/envoi-argent) | Flouci's own steps |
+| walletii (`tn.walletii`) | Ooredoo Fintech Tunisie | none | `send_money` | `phone` "Phone number" | none documented | [Conditions d'utilisation](https://www.walletii.tn/customer-terms) | walletii's terms |
+| Kashy (`tn.kashy`) | Tunisie Telecom | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/fr/app/kashy/id6756111686) | Kashy's own listing |
+| IZI (`tn.izi`) | Zitouna Paiement | none | `send_money` | `phone` "Phone number" | none documented | [Transfert d'argent national](https://www.zitounapayment.com/nos-services/transfert-dargent/) | Zitouna Paiement's service page |
+| Enda Tao (`tn.enda_tao`) | Enda Tao | none | `send_money` | `phone` "Phone number" | none documented | [Transfert d'argent national](https://www.endatao.tn/nos-services/transfert-dargent-national/) | Enda Tao's own steps |
+| Enda Tao | Enda Tao | none | `buy_goods` | `merchant` "Merchant's phone number" | none documented | [Paiement marchand](https://www.endatao.tn/nos-services/paiement-marchand/) | Enda Tao's own steps |
+
+- **Flouci:** "enter the phone number linked to their Flouci account or their full name. You can also scan their QR code", then "Enter the transaction amount and don't forget to add a short message with your transaction".
+- **walletii:** "vous êtes responsable de l'exactitude du numéro de téléphone, de l'alias ou du code QR utilisé". It sends to walletii or any compatible wallet in Tunisia. The [FAQ](https://www.walletii.tn/faq) asks for "un numéro de mobile tunisien" to open an account.
+- **Kashy:** launched by Tunisie Telecom and operated by ViaMobile. "Envoi instantané vers un autre utilisateur Kashy, par numéro de téléphone ou QR code". On the day of reading, kashy.tn said its new site was coming soon.
+- **IZI:** "Transfert par numéro de téléphone", "Transfert par QR code". The [App Store listing](https://apps.apple.com/ao/app/izi/id1603653941) asks for "un Numéro national GSM actif".
+- **Enda Tao:** sending is "Envoyez de l'argent", then "Ecrivez le numéro de téléphone ou scannez le Qr code". Paying is "Payer", then "Entrez le numéro de téléphone du marchand ou scannez le Qr Code".
+- Flouci also takes a full name, walletii an alias, and all five a QR code. Only the phone number is covered.
+
+### Not included
+
+- `buy_goods` for Flouci, walletii, Kashy and IZI: shops are paid by QR code, with no number to type. Flouci also finds a shop by its name.
+- D17 (La Poste Tunisienne): d17.tn didn't answer, and the App Store listing doesn't say what is typed to send money.
+- Wafacash Tunisie: no Tunisian page with steps was found.
+- Bank wallets: not researched.
+- Bills, top ups and bank transfers by RIB.
+
+### Not checked
+
+The Central Bank of Tunisia's list of payment institutions.

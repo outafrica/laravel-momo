@@ -290,5 +290,13 @@
     {"service": "ma.mt_cash", "journey": "buy_goods", "field": "merchant", "value": "0612 34 56 78", "valid": true, "complete": true, "can_complete": true, "formatted": "+212612345678", "why": "the merchant's phone number"},
     {"service": "ma.cash_plus", "journey": "send_money", "field": "reason", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "Cash Plus asks for the reason for the transfer"},
     {"service": "ma.jibi", "journey": "buy_goods", "field": "merchant", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the merchant's phone number is required"},
-    {"service": "ma.jibi", "journey": "send_money", "field": "phone", "value": "0522 27 12 34", "valid": false, "complete": true, "can_complete": false, "formatted": "0522271234", "reason": "invalid_number", "why": "a Casablanca landline"}
+    {"service": "ma.jibi", "journey": "send_money", "field": "phone", "value": "0522 27 12 34", "valid": false, "complete": true, "can_complete": false, "formatted": "0522271234", "reason": "invalid_number", "why": "a Casablanca landline"},
+    {"service": "tn.walletii", "journey": "send_money", "field": "phone", "value": "22 345 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+21622345678", "why": "an Ooredoo number"},
+    {"service": "tn.walletii", "journey": "send_money", "field": "phone", "value": "98 345 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+21698345678", "why": "walletii sends to any wallet, so a Tunisie Telecom number has no warning"},
+    {"service": "tn.kashy", "journey": "send_money", "field": "phone", "value": "52 345 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+21652345678", "why": "an Orange number"},
+    {"service": "tn.izi", "journey": "send_money", "field": "phone", "value": "45 123 456", "valid": true, "complete": true, "can_complete": true, "formatted": "+21645123456", "why": "a Watany Ettisalat number"},
+    {"service": "tn.flouci", "journey": "send_money", "field": "reason", "value": "", "valid": true, "complete": true, "can_complete": true, "formatted": "", "why": "the message is optional"},
+    {"service": "tn.flouci", "journey": "send_money", "field": "phone", "value": "71 234 567", "valid": false, "complete": true, "can_complete": false, "formatted": "71234567", "reason": "invalid_number", "why": "a Tunis landline"},
+    {"service": "tn.enda_tao", "journey": "buy_goods", "field": "merchant", "value": "98 345 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+21698345678", "why": "the merchant's phone number"},
+    {"service": "tn.enda_tao", "journey": "buy_goods", "field": "merchant", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the merchant's phone number is required"}
 ]
