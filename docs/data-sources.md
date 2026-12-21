@@ -1886,3 +1886,24 @@ The currency is MUR. Mauritian mobile numbers are eight digits with no trunk 0; 
 ### Not checked
 
 - Other banks' apps, such as MauBank's and Absa's.
+
+## Seychelles
+
+**Status:** Airtel Money and eboo approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is SCR. Seychellois mobile numbers are seven digits, as long as landlines, with no trunk 0. Google lists three carriers: CWS (Cable & Wireless), Airtel and Intelvision.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Airtel Money (`sc.airtel_money`) | Airtel Seychelles | Airtel | `send_money` | `phone` "Phone number" | none documented | [Customer terms](https://cdn-webportal.airtelstream.net/website/airtel-money/seychelles/assets/pdf/Customer-Subscriber-Terms-and-Conditions.pdf) (via search result) | Airtel Uganda |
+| eboo (`sc.eboo`) | Nebula Fintech | none | `send_money` | `phone` "Mobile number" | none documented | [Google Play](https://play.google.com/store/apps/details?id=com.bpc.eboo) | not the provider's prompt |
+
+- **Airtel Money (via search result):** "You may send E-Money to any Participant on the Airtel Money System as well as any mobile telephone user on any network by following the instructions on your phone's Airtel Money menu". The PDF itself wasn't opened, so this is a weaker source. No prompts are published.
+- **eboo:** "Send money to other eboo users with their mobile number". New users register with a Seychelles mobile number of any network. No prompts are published; "Mobile number" is eboo's wording, not its prompt.
+
+### Not included
+
+- `buy_goods` for Airtel Money: the customer terms confirm paying shops, but the merchant terms have the cashier enter the customer's number and the customer approve with a PIN. No number for the customer to type is published.
+- `buy_goods` for eboo: shops are paid by QR code.
+- Cable & Wireless: third parties mention a wallet, under different names, but nothing from the company was found except airtime transfers.
+- Intelvision: no wallet was found.
