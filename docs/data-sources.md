@@ -1929,3 +1929,41 @@ The currency is ERN. Eritrean mobile numbers are seven digits after a trunk 0, a
 ### Not checked
 
 - M-Nakfa's own site, mnakfa.erihimbol.com, no longer resolves.
+
+## Nigeria
+
+**Status:** all eight approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is NGN. Nigerian mobile numbers are ten digits after a trunk 0, as long as landlines. Google lists MTN, Airtel, Glo, 9mobile and several smaller carriers. Several wallets use the phone number without its first 0 as the account number; a phone field accepts it either way.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MoMo PSB (`ng.momo_psb`) | MoMo Payment Service Bank (MTN) | MTN | `send_money` | `phone` "Recipient's Phone Number", optional `reason` "Reason for sending" | none documented | [MoMo PSB FAQ](https://www.momo.ng/frequently-asked-questions/) | MTN Uganda |
+| SmartCash (`ng.smartcash`) | SmartCash Payment Service Bank (Airtel) | Airtel | `send_money` | `phone` "Phone number" | none documented | [Google Play](https://play.google.com/store/apps/details?id=com.africa.smartcash) | Airtel Uganda |
+| G-Kala (`ng.g_kala`) | MoneyMaster Payment Service Bank (Glo) | none | `send_money` | `phone` "Mobile number" | none documented | [Send & Receive Money](https://moneymasterpsb.com/personal-banking/send-receive-money/) | not the provider's prompt |
+| G-Kala | MoneyMaster Payment Service Bank (Glo) | none | `buy_goods` | `till` "Merchant code", 8 digits | none documented | [Pay Merchant](https://moneymasterpsb.com/personal-banking/pay-merchant/) | G-Kala's own steps |
+| 9PSB (`ng.9psb`) | 9 Payment Service Bank | none | `send_money` | `phone` "Phone number" | none documented | [Bank9ja](https://9psb.com.ng/bank9ja/) | not the provider's prompt |
+| Hope PSBank (`ng.hope_psbank`) | Hope Payment Service Bank | none | `send_money` | `phone` "Phone number" | none documented | [App Store](https://apps.apple.com/us/app/hope-psbank-app/id1562320804) | not the provider's prompt |
+| OPay (`ng.opay`) | OPay Digital Services | none | `send_money` | `phone` "Phone number" | none documented | [App Store](https://apps.apple.com/ng/app/opay-beyond-banking/id1463776084) | not the provider's prompt |
+| PalmPay (`ng.palmpay`) | PalmPay | none | `send_money` | `phone` "Phone number" | none documented | [PalmPay on X](https://x.com/palmpay_ng/status/1250036669954306048) (via search result) | not the provider's prompt |
+| Paga (`ng.paga`) | Paga | none | `send_money` | `phone` "Recipient's mobile number" | none documented | [my242](https://www.mypaga.com/my242/) | Paga's own steps |
+
+- **MoMo PSB:** the FAQ has a friend "click on “Transfer to Wallet”, or dial *671*1*1*1* your MTN phone number#". It adds "Your MTN Phone number without the first zero is your MoMo account number." It shows no reason, so that field is optional.
+- **SmartCash:** "Transfer Money instantly to any mobile number or Bank accounts."
+- **G-Kala:** money goes "To any mobile number". To pay a shop: "Dial *995# Enter 8 digits merchant code Enter amount Enter your G-Kala PIN". Its [Google Play page](https://play.google.com/store/apps/details?id=com.moneymasterpsb.app) lets "Non-Glo Customers" open an account, so no network warns.
+- **9PSB:** "Send money to any phone number". Its FAQ says "your phone number is also your account number".
+- **Hope PSBank:** "Send money to new payees using their bank details or just phone number".
+- **OPay:** "Send money using a phone number or bank account to others, including non-OPay users."
+- **PalmPay (via search result):** a 2020 post: "Your PalmPay number is now your account number". It is about sending from bank apps, and the post itself wasn't opened, so this is the weakest source here.
+- **Paga:** "Dial *242*4# and enter the amount", then "Enter recipients mobile number or 10-digit NUBAN account number".
+
+### Not included
+
+- Sending to a bank account number (NUBAN): a bank transfer, so it belongs in laravel-bank.
+- `buy_goods` for MoMo PSB: shops use a QR code, or enter the customer's number themselves.
+- `buy_goods` for SmartCash: shops are paid by QR code.
+- MoMo PSB's transfers to other African countries: the pages read show no steps.
+
+### Not checked
+
+- Firstmonie, eaZyMoney, PocketMoni, Ecobank Mobile Money, KongaPay, Moniepoint and Kuda.

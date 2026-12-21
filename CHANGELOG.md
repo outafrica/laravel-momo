@@ -52,6 +52,7 @@ Every release is listed here, newest first.
 - Mauritius: my.t money's and blink's send money and Buy Goods, and MCB Juice's, Pop's and SBM Tag's send money, in MUR.
 - Seychelles: Airtel Money's and eboo's send money, in SCR.
 - Eritrea: M-Nakfa's send money, in ERN.
+- Nigeria: G-Kala's send money and Buy Goods, and MoMo PSB's, SmartCash's, 9PSB's, Hope PSBank's, OPay's, PalmPay's and Paga's send money, in NGN.
 
 ## 0.3.0 (2026-12-19)
 
