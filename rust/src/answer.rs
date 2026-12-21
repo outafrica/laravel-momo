@@ -46,6 +46,8 @@ codes! {
         Phone,
         /// A mobile number that may end with one more digit, the account's check digit.
         PhoneCheckDigit,
+        /// A mobile number or an email address, whichever the account is under.
+        PhoneOrEmail,
         BusinessNumber,
         TillNumber,
         AccountReference,

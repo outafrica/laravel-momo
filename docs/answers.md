@@ -49,7 +49,7 @@ Each option has these fields:
 | `max_length` | number or null | The most characters, counted the same way. |
 | `characters` | text | Which characters are allowed: `digits`, `letters_digits` or `any`. |
 
-A `phone` field has no lengths: the country's phone rules decide.
+The three kinds of phone field have no lengths: the country's phone rules, and those of email addresses, decide.
 
 ## Countries
 
@@ -97,6 +97,22 @@ The service's country and telcos decide, through laravel-country-utils (Google's
 
 A `phone_check_digit` field follows the same rules. If the value isn't valid but is without its last digit, that digit is the check digit: the value is valid, and `formatted` is the E.164 number with the digit after it, such as `+88017123456783`. The provider doesn't publish how the digit is worked out, so any digit is accepted.
 
+### Phone or email fields
+
+A `phone_or_email` field holds a mobile number or an email address, whichever the account is under.
+
+1. With an `@`, it is checked as an email address, below. Without one, it is checked as a phone number, as above.
+2. Without an `@`, characters a phone number can't have are taken as the start of an email address: `sita.r` isn't complete yet, with no reason. An email address can start with digits too, so a wrong phone number keeps its reason, `invalid_number`, but can still complete unless it has brackets.
+
+An email address follows these rules, in this order. They cover the addresses people have, not every one the standards allow:
+
+1. Before the `@`: a to z, A to Z, 0 to 9 and ``.!#$%&'*+/=?^_`{|}~-``. After it: a to z, A to Z, 0 to 9, `.` and `-`. Anything else, such as a second `@`: `bad_characters`, and it can't complete.
+2. At most 254 characters in all, 64 before the `@`, and 63 in each part between dots after it. More: `bad_length`, and it can't complete.
+3. `bad_format`, and it can't complete: nothing before the `@`; a dot at either end of what is before it; two dots together; or a part after it that starts with a dot or hyphen, or ends with a hyphen before a dot.
+4. It is complete and valid once it has an `@`, a dot after it, and a last part of two characters or more that isn't all digits and doesn't end with a hyphen. Until then it isn't complete, with no reason.
+
+`formatted` is the address as typed, without spaces. Nothing checks that it exists.
+
 ### Other fields
 
 Business numbers, tills, account references, names and reasons follow the field's rules:
@@ -135,6 +151,7 @@ A service lists only the journeys it has.
 |---|---|
 | `phone` | A mobile number, checked with laravel-country-utils. |
 | `phone_check_digit` | A mobile number that may end with one more digit, the account's check digit, as in Rocket's account numbers. |
+| `phone_or_email` | A mobile number or an email address, whichever the account is under, such as an eSewa ID. |
 | `business_number` | A business's number, such as an M-PESA paybill number. |
 | `till_number` | A till's number. |
 | `account_reference` | The account at the business, such as an invoice or meter number, or a person's wallet reference (Dobra Digital). |
@@ -160,7 +177,7 @@ Business numbers, tills, references and reasons are checked for format only: len
 | `bad_check_digits` | The provider's check digit is wrong. |
 | `invalid_number` | Not a mobile number of the country: a wrong length, a landline, a toll-free number, or another country's number. |
 
-Unfinished input has no reason while it can still complete.
+Unfinished input has no reason while it can still complete. A `phone_or_email` field's wrong phone number is the exception: see its rules.
 
 ### Warnings
 

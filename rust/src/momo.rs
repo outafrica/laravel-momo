@@ -7,6 +7,9 @@ use serde::Deserialize;
 use serde_json::Map;
 use std::sync::LazyLock;
 
+/// What a phone number may be written with, besides spaces.
+const PHONE_SEPARATORS: &str = "-.()/";
+
 /// The country files, copies of the repository's data/. CI fails if the copies drift, and a test
 /// fails if a file is missing here.
 pub(crate) const FILES: &[&str] = &[
@@ -64,6 +67,7 @@ pub(crate) const FILES: &[&str] = &[
     include_str!("../data/bd.json"),
     include_str!("../data/pk.json"),
     include_str!("../data/lk.json"),
+    include_str!("../data/np.json"),
 ];
 
 /// The longest national number in Google's phone data.
@@ -333,7 +337,7 @@ pub fn check(service: &str, journey: &str, field: &str, value: &str) -> Result<A
     let cleaned: String = if matches!(found.kind, Kind::Name | Kind::Reason) {
         value.split_whitespace().collect::<Vec<_>>().join(" ")
     } else {
-        value.chars().filter(|c| !c.is_whitespace() && !(is_phone && "-.()/".contains(*c))).collect()
+        value.chars().filter(|c| !c.is_whitespace() && !(is_phone && PHONE_SEPARATORS.contains(*c))).collect()
     };
     if cleaned.is_empty() {
         return Ok(if found.required {
@@ -345,6 +349,7 @@ pub fn check(service: &str, journey: &str, field: &str, value: &str) -> Result<A
     Ok(match found.kind {
         Kind::Phone => check_phone(base, country, &entry.data.telcos, cleaned),
         Kind::PhoneCheckDigit => check_phone_check_digit(base, country, &entry.data.telcos, cleaned),
+        Kind::PhoneOrEmail => check_phone_or_email(base, country, &entry.data.telcos, cleaned),
         _ => check_other(base, &found, cleaned),
     })
 }
@@ -445,6 +450,53 @@ fn check_phone_check_digit(base: Answer, country: &str, telcos: &[String], clean
     }
     phone.formatted.push(digit);
     phone
+}
+
+/// A phone number, or an email address. Without an @ it can still be either: what a phone number
+/// can't hold is the start of an email address.
+fn check_phone_or_email(base: Answer, country: &str, telcos: &[String], cleaned: String) -> Answer {
+    let number: String = cleaned.chars().filter(|c| !PHONE_SEPARATORS.contains(*c)).collect();
+    let is_email = number.is_empty() || cleaned.contains('@');
+    let email = check_email(base.clone(), cleaned);
+    if is_email {
+        return email;
+    }
+    let mut phone = check_phone(base, country, telcos, number);
+    if phone.reason == Some(Reason::BadCharacters) {
+        return email;
+    }
+    phone.can_complete |= email.can_complete;
+    phone
+}
+
+/// An email address as people have them: plain letters, digits and a few signs, an @, and a domain
+/// with a dot. See docs/answers.md.
+fn check_email(base: Answer, cleaned: String) -> Answer {
+    let (local, domain) = cleaned.split_once('@').map_or((cleaned.as_str(), None), |(l, d)| (l, Some(d)));
+    let mut parts: Vec<&str> = domain.unwrap_or_default().split('.').collect();
+    let reason = if !local.chars().all(|c| c.is_ascii_alphanumeric() || ".!#$%&'*+/=?^_`{|}~-".contains(c))
+        || !parts.iter().all(|part| part.chars().all(|c| c.is_ascii_alphanumeric() || c == '-'))
+    {
+        Some(Reason::BadCharacters)
+    } else if cleaned.len() > 254 || local.len() > 64 || parts.iter().any(|part| part.len() > 63) {
+        Some(Reason::BadLength)
+    } else {
+        None
+    };
+    if reason.is_some() {
+        return answer(base, false, false, false, cleaned, reason, None);
+    }
+    let last = parts.pop().unwrap_or_default();
+    if local.starts_with('.')
+        || local.contains("..")
+        || (domain.is_some() && (local.is_empty() || local.ends_with('.')))
+        || parts.iter().any(|part| part.is_empty() || part.starts_with('-') || part.ends_with('-'))
+        || last.starts_with('-')
+    {
+        return answer(base, false, false, false, cleaned, Some(Reason::BadFormat), None);
+    }
+    let done = !parts.is_empty() && last.len() > 1 && !last.ends_with('-') && !last.bytes().all(|b| b.is_ascii_digit());
+    answer(base, done, done, true, cleaned, None, None)
 }
 
 /// Whether more digits could give the length of the country's mobile numbers. It tries 1s: the

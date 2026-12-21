@@ -22,8 +22,17 @@ import (
 //go:embed data/*.json
 var dataFiles embed.FS
 
+// phoneSeparators is what a phone number may be written with, besides spaces.
+const phoneSeparators = "-.()/"
+
 // maxPhoneDigits is the longest national number in Google's phone data.
 const maxPhoneDigits = 17
+
+// What an email address may hold before and after its @.
+var (
+	emailLocal  = regexp.MustCompile("^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]*$")
+	emailDomain = regexp.MustCompile("^[A-Za-z0-9.-]*$")
+)
 
 type dataField struct {
 	Name       string     `json:"name"`
@@ -263,7 +272,7 @@ func Check(service string, journey Journey, field, value string) (Answer, error)
 		cleaned = strings.Join(strings.FieldsFunc(value, unicode.IsSpace), " ")
 	} else {
 		cleaned = strings.Map(func(r rune) rune {
-			if unicode.IsSpace(r) || (isPhone && strings.ContainsRune("-.()/", r)) {
+			if unicode.IsSpace(r) || (isPhone && strings.ContainsRune(phoneSeparators, r)) {
 				return -1
 			}
 			return r
@@ -280,6 +289,8 @@ func Check(service string, journey Journey, field, value string) (Answer, error)
 		return checkPhone(base, country, entry.Telcos, cleaned), nil
 	case KindPhoneCheckDigit:
 		return checkPhoneCheckDigit(base, country, entry.Telcos, cleaned), nil
+	case KindPhoneOrEmail:
+		return checkPhoneOrEmail(base, country, entry.Telcos, cleaned), nil
 	}
 	return checkOther(base, *found, cleaned), nil
 }
@@ -376,6 +387,50 @@ func checkPhoneCheckDigit(base Answer, country string, telcos []string, cleaned 
 	}
 	phone.Formatted += digit
 	return phone
+}
+
+// checkPhoneOrEmail checks a phone number, or an email address. Without an @ it can still be either:
+// what a phone number can't hold is the start of an email address.
+func checkPhoneOrEmail(base Answer, country string, telcos []string, cleaned string) Answer {
+	email := checkEmail(base, cleaned)
+	number := strings.Map(func(r rune) rune {
+		if strings.ContainsRune(phoneSeparators, r) {
+			return -1
+		}
+		return r
+	}, cleaned)
+	if number == "" || strings.Contains(cleaned, "@") {
+		return email
+	}
+	phone := checkPhone(base, country, telcos, number)
+	if phone.Reason != nil && *phone.Reason == ReasonBadCharacters {
+		return email
+	}
+	phone.CanComplete = phone.CanComplete || email.CanComplete
+	return phone
+}
+
+// checkEmail checks an email address as people have them: plain letters, digits and a few signs, an
+// @, and a domain with a dot. See docs/answers.md.
+func checkEmail(base Answer, cleaned string) Answer {
+	local, domain, at := strings.Cut(cleaned, "@")
+	if !emailLocal.MatchString(local) || !emailDomain.MatchString(domain) {
+		return answer(base, false, false, false, cleaned, ReasonBadCharacters)
+	}
+	parts := strings.Split(domain, ".")
+	if len(cleaned) > 254 || len(local) > 64 || slices.ContainsFunc(parts, func(part string) bool { return len(part) > 63 }) {
+		return answer(base, false, false, false, cleaned, ReasonBadLength)
+	}
+	parts, last := parts[:len(parts)-1], parts[len(parts)-1]
+	badLocal := strings.HasPrefix(local, ".") || strings.Contains(local, "..") || (at && (local == "" || strings.HasSuffix(local, ".")))
+	badPart := slices.ContainsFunc(parts, func(part string) bool {
+		return part == "" || strings.HasPrefix(part, "-") || strings.HasSuffix(part, "-")
+	})
+	if badLocal || badPart || strings.HasPrefix(last, "-") {
+		return answer(base, false, false, false, cleaned, ReasonBadFormat)
+	}
+	done := len(parts) > 0 && len(last) > 1 && !strings.HasSuffix(last, "-") && !isDigits(last)
+	return answer(base, done, done, true, cleaned)
 }
 
 // canGrow reports whether more digits could give the length of the country's mobile numbers. It

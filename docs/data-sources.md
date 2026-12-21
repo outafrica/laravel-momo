@@ -2098,3 +2098,32 @@ The currency is LKR. Google lists Mobitel, Dialog, Airtel, Hutch and Etisalat. N
 ### Not checked
 
 - Genie and WOW, and the central bank's list of licensed wallets, which is a PDF.
+
+## Nepal
+
+**Status:** all four approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is NPR. Google lists NCell, Nepal Telecom, NDCL, Smart Telecom, UTL, STM Telecom and NSTPL. Nothing found ties any of these wallets to a network. All four are on Nepal Rastra Bank's [list of licensed payment service providers](https://www.nrb.org.np/contents/uploads/2026/07/List-of-PSOPSP-in-Asar-32-2083-eng.pdf) of July 2026.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| eSewa (`np.esewa`) | Esewa | none | `send_money` | `account` "eSewa ID", `purpose` "Purpose" (optional), `remarks` "Remarks" (optional) | none documented | [How to load money in eSewa](https://blog.esewa.com.np/how-to-load-money-in-esewa) | the provider's own steps |
+| Khalti by IME (`np.khalti`) | IME Khalti | none | `send_money` | `phone` "Mobile number", `purpose` "Purpose" (optional) | none documented | [Support](https://khalti.com/info/support/load-fund/), Send/Request | the provider's own steps |
+| Moru (`np.moru`) | Pay Nep | none | `send_money` | `phone` "Moru ID" | none documented | [App Store page](https://apps.apple.com/np/app/moru-digital-wallet-nepal/id1497676739) | not the provider's prompt |
+| Namaste Pay (`np.namaste_pay`) | Nepal Digital Payments Company | none | `send_money` | `phone` "Mobile number" | none documented | [App Store page](https://apps.apple.com/np/app/namaste-pay/id1592488606) | not the provider's prompt |
+
+- **eSewa:** "Enter the eSewa ID you want to transfer funds to", then the amount, purpose of transfer and remarks. Its [terms](https://blog.esewa.com.np/terms-and-conditions) say an eSewa ID is "your Mobile phone number/e-mail address which is used during registration", so the field is a `phone_or_email`. Nothing says the purpose or remarks are required, so both are optional.
+- **Khalti:** "Enter the mobile number of your friend registered with Khalti", then the amount and purpose. Nothing says the purpose is required.
+- **Moru:** "your mobile number will be your MORU id", and wallets "Receive funds from other Moru users".
+- **Namaste Pay:** the weakest source here. Its App Store page says money goes "to other wallets", but not what is typed. That a wallet is under its owner's mobile number is from 2021 news (via search result).
+
+### Not included
+
+- IME Pay: merged into Khalti.
+- PrabhuPAY: not on the central bank's list of July 2026.
+- CellPay, MyPay, CG Pay and Hamro Pay: licensed, but nothing found says what is typed to send money.
+- Paying shops: a QR code, with no shop code found for any wallet.
+
+### Not checked
+
+- The other 11 licensed wallets: QPay, MOCO, Nimbuzz Pay, Dpaisa, YOApp, Yatra Card, DigiPay, iPay, iCash, N-Cash and City Pay.

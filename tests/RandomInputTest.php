@@ -114,7 +114,7 @@ class RandomInputTest extends TestCase
         if ($answer->reason === Reason::Empty) {
             $this->assertSame('', $answer->formatted);
         }
-        $phone = in_array($kind, ['phone', 'phone_check_digit'], true);
+        $phone = in_array($kind, ['phone', 'phone_check_digit'], true) || ($kind === 'phone_or_email' && ! str_contains($answer->formatted, '@'));
         $this->assertLessThanOrEqual(1, count($answer->warnings), 'one warning at most');
         if ($answer->warnings !== []) {
             $this->assertTrue($answer->valid && $phone, 'warnings only on valid phone numbers');

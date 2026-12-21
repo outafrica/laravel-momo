@@ -218,7 +218,7 @@ impl Checker {
         if !non_empty(&field["label"]) {
             problems.push(format!("{at}: no label"));
         }
-        if ["phone", "phone_check_digit"].contains(&kind)
+        if ["phone", "phone_check_digit", "phone_or_email"].contains(&kind)
             && ["min_length", "max_length", "characters"].iter().any(|key| has(field, key))
         {
             problems.push(format!("{at}: a phone field's rules are the country's"));

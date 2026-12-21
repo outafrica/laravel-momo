@@ -151,7 +151,8 @@ fn assert_promises(kind: Kind, answer: &Answer) {
         assert!(f.is_empty(), "empty formats as nothing: {answer:?}");
     }
     assert!(answer.warnings.len() <= 1, "one warning at most: {answer:?}");
-    let is_phone = matches!(kind, Kind::Phone | Kind::PhoneCheckDigit);
+    let is_phone =
+        matches!(kind, Kind::Phone | Kind::PhoneCheckDigit) || (kind == Kind::PhoneOrEmail && !f.contains('@'));
     if !answer.warnings.is_empty() {
         assert!(answer.valid && is_phone, "warnings only on valid phone numbers: {answer:?}");
     }

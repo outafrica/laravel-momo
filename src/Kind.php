@@ -10,6 +10,8 @@ enum Kind: string
     case Phone = 'phone';
     /** A mobile number that may end with one more digit, the account's check digit. */
     case PhoneCheckDigit = 'phone_check_digit';
+    /** A mobile number or an email address, whichever the account is under. */
+    case PhoneOrEmail = 'phone_or_email';
     case BusinessNumber = 'business_number';
     case TillNumber = 'till_number';
     case AccountReference = 'account_reference';
