@@ -1,0 +1,86 @@
+{
+    "country": "LY",
+    "services": [
+        {
+            "service": "ly.sadad",
+            "name": "SADAD",
+            "provider": "Almadar Aljadid",
+            "telcos": [
+                "Al-Madar"
+            ],
+            "currencies": [
+                "LYD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "SADAD: money transfer (« يتم إدخال رقم نقال المشترك المراد تحويل له المال »).",
+                        "url": "https://sadad.almadar.ly/services/moneyTransfer",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Notes"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "SADAD: paying a merchant (« أطلب رقم التاجر الخاص من البائع », « يمكن ادخال أي ملاحظات (اختياري) »). No format is published for merchant numbers, so none is set.",
+                        "url": "https://sadad.almadar.ly/services/paymentToMerchant",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ly.hawelli",
+            "name": "Hawelli",
+            "provider": "Zaho",
+            "telcos": [],
+            "currencies": [
+                "LYD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Hawelli: Google Play listing (« التحويل باستخدام رقم الهاتف »). It publishes no steps.",
+                        "url": "https://play.google.com/store/apps/details?id=com.fikratech.hawelli",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}

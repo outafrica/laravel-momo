@@ -43,6 +43,7 @@ Every release is listed here, newest first.
 - Morocco: inwi money, MT Cash and JIBI's send money and Buy Goods, and Orange Money and Cash Plus's send money, in MAD.
 - Tunisia: Enda Tao's send money and Buy Goods, and Flouci, walletii, Kashy and IZI's send money, in TND.
 - Algeria: WIMPAY BNA's send money, in DZD.
+- Libya: SADAD's send money and Buy Goods, and Hawelli's send money, in LYD.
 
 ## 0.3.0 (2026-12-19)
 
