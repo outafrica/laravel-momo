@@ -1584,3 +1584,38 @@ The currency is EGP. Egyptian mobiles are eleven digits with the trunk 0. Google
 ### Not checked
 
 The Central Bank of Egypt's list of mobile wallets.
+
+## Morocco
+
+**Status:** inwi money, Orange Money, MT Cash, Cash Plus and JIBI approved by the maintainer on 2026-12-21, including JIBI, which rests on search results. The sources were read that day.
+
+**Weaker source than usual:** wafacash.com blocked the visit (Cloudflare), so JIBI's steps were read from web search results for the cited pages, which paraphrase them. Recheck it first.
+
+The currency is MAD. Moroccan mobiles are ten digits with the trunk 0. Google lists four carriers: Orange, Maroc Telecom, Inwi and Al Hourria Telecom. No wallet has a telco, so no network's number warns: the first four say any Moroccan mobile number can open an account, and for JIBI this couldn't be checked.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| inwi money (`ma.inwi_money`) | inwi | none | `send_money` | `phone` "Recipient's mobile number" | none documented | [FAQ](https://inwimoney.ma/fr/faq) | inwi money's own steps |
+| inwi money | inwi | none | `buy_goods` | `merchant` "Merchant's phone number" | none documented | [FAQ](https://inwimoney.ma/fr/faq) | inwi money's own steps |
+| Orange Money (`ma.orange_money`) | Orange Maroc | none | `send_money` | `phone` "Mobile phone number" | none documented | [Envoyer de l'argent](https://www.orange.ma/orangemoney/Nos-services/Envoyer-de-l-argent-partout-au-Maroc) | Orange's own steps |
+| MT Cash (`ma.mt_cash`) | Maroc Telecom | none | `send_money` | `phone` "Recipient's phone number", optional `reference` "Reference" | none documented | [Client](https://www.mtcash.ma/client/) | Moov Money Côte d'Ivoire, from the same group |
+| MT Cash | Maroc Telecom | none | `buy_goods` | `merchant` "Merchant's phone number" | none documented | [Services](https://www.mtcash.ma/services-mtcash/) | MT Cash's own steps |
+| Cash Plus (`ma.cash_plus`) | Cash Plus | none | `send_money` | `phone` "Phone number", `reason` "Reason for transfer" | none documented | [FAQ](https://www.cashplus.ma/mobile/frfaq) | Cash Plus's own steps |
+| JIBI (`ma.jibi`) | Wafacash | none | `send_money` | `phone` "Recipient's phone number" | none documented | [Send money to a mobile](https://www.wafacash.com/index.php/en/node/1925) (via search result) | a plain label, not Wafacash's wording |
+| JIBI | Wafacash | none | `buy_goods` | `merchant` "Merchant's phone number" | none documented | [How to pay with JIBI](https://www.wafacash.com/index.php/en/node/1915) (via search result) | Wafacash's steps |
+
+- **inwi money:** open to "Toute personne disposant d'un numéro mobile marocain, quel que soit son opérateur télécom". Sending: « Transfert vers mobile », "Indiquez le numéro mobile du bénéficiaire". Paying: "Scannez le QR code du commerçant : il est également possible d'entrer directement le numéro de téléphone du commerçant".
+- **Orange Money:** the [App Store listing](https://apps.apple.com/us/app/orange-money-maroc/id1488773288) says "quel que soit votre opérateur". Sending: "Renseignez le numéro de téléphone mobile à recharger et le montant désiré". The transfer page does say "à recharger" (to top up).
+- **MT Cash:** open "quel que soit votre opérateur téléphonique". "Envoyez de l'argent à tout moment depuis votre mobile partout au Maroc" confirms sending, without steps. Paying: "Saisissez le numéro de téléphone de votre marchand ou scanner son QR code".
+- **Cash Plus:** open to "Toute personne disposant d'un numéro national de téléphone mobile actif". Sending: "saisissez le numéro téléphone", the amount, then "Saisissez le motif du transfert", so the reason is required.
+- **JIBI:** sending takes the recipient's details or a contact, then the amount; paying takes the merchant's phone number, then the amount.
+
+### Not included
+
+- `buy_goods` for Orange Money, which pays shops by QR code only, and for Cash Plus, which confirms merchant payments but publishes no steps.
+- Barid Pay, Damane Cash, Chaabi Payment, Lana Cash and Al Filahi Cash: a quick search found no steps, and their own sites were not opened.
+- Cash pickup at an agency, bank transfers by RIB and bills.
+
+### Not checked
+
+Bank Al-Maghrib's list of payment institutions.
