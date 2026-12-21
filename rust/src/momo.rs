@@ -402,6 +402,11 @@ fn check_phone(base: Answer, country: &str, telcos: &[String], cleaned: String) 
         return answer(base, false, true, can_complete, cleaned, Some(Reason::InvalidNumber), None);
     }
     let formatted = e164(&cleaned, &code, country);
+    // Some countries have mobile numbers of several lengths, so an unknown number of a shorter one
+    // is more likely half-typed than new.
+    if can_grow(&formatted, country) {
+        return answer(base, false, false, true, cleaned, None, None);
+    }
     answer(base, true, true, true, formatted, None, Some(Warning::UnknownPrefix))
 }
 
@@ -414,12 +419,15 @@ fn can_grow(cleaned: &str, country: &str) -> bool {
 }
 
 /// A number of mobile length that Google's data doesn't know, in E.164: the national number is
-/// what follows the calling code or the leading 0.
+/// what follows the calling code or the trunk 0. In countries such as Côte d'Ivoire the leading 0
+/// is part of the number: without it, what is left hasn't the length of a mobile number.
 fn e164(cleaned: &str, code: &str, country: &str) -> String {
     if cleaned.starts_with('+') {
         return cleaned.to_owned();
     }
-    if let Some(rest) = cleaned.strip_prefix('0') {
+    if let Some(rest) = cleaned.strip_prefix('0')
+        && has_mobile_length(&format!("+{code}{rest}"), country)
+    {
         return format!("+{code}{rest}");
     }
     if let Some(rest) = cleaned.strip_prefix(code)

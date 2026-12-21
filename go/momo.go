@@ -344,7 +344,13 @@ func checkPhone(base Answer, country string, telcos []string, cleaned string) An
 	if valid, _ := countryutils.IsValidPhone(cleaned, country); valid {
 		return answer(base, false, true, canGrow(cleaned, country), cleaned, ReasonInvalidNumber)
 	}
-	return answer(base, true, true, true, e164(cleaned, code, country), WarningUnknownPrefix)
+	formatted := e164(cleaned, code, country)
+	// Some countries have mobile numbers of several lengths, so an unknown number of a shorter one
+	// is more likely half-typed than new.
+	if canGrow(formatted, country) {
+		return answer(base, false, false, true, cleaned)
+	}
+	return answer(base, true, true, true, formatted, WarningUnknownPrefix)
 }
 
 // canGrow reports whether more digits could give the length of the country's mobile numbers. It
@@ -359,12 +365,13 @@ func canGrow(cleaned, country string) bool {
 }
 
 // e164 writes a number of mobile length that Google's data doesn't know in E.164: the national
-// number is what follows the calling code or the leading 0.
+// number is what follows the calling code or the trunk 0. In countries such as Côte d'Ivoire the
+// leading 0 is part of the number: without it, what is left hasn't the length of a mobile number.
 func e164(cleaned, code, country string) string {
 	switch {
 	case strings.HasPrefix(cleaned, "+"):
 		return cleaned
-	case strings.HasPrefix(cleaned, "0"):
+	case strings.HasPrefix(cleaned, "0") && hasMobileLength("+"+code+cleaned[1:], country):
 		return "+" + code + cleaned[1:]
 	}
 	if rest, ok := strings.CutPrefix(cleaned, code); ok && rest != "" && hasMobileLength("+"+code+rest, country) {
