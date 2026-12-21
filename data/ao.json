@@ -1,0 +1,184 @@
+{
+    "country": "AO",
+    "services": [
+        {
+            "service": "ao.unitel_money",
+            "name": "UNITEL Money",
+            "provider": "UNITEL",
+            "telcos": [
+                "UNITEL"
+            ],
+            "currencies": [
+                "AOA"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Note"
+                        }
+                    ],
+                    "lookups": [
+                        "name_check"
+                    ],
+                    "source": {
+                        "name": "UNITEL Money: how to transfer money (« Insere o número da pessoa que pretendes enviar dinheiro », « Regista uma nota (opcional) »).",
+                        "url": "https://unitelmoney.ao/ajuda/como-transferir-dinheiro-no-unitel-money/",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "UNITEL Money: how it works (« Confirma o código de agente ou comerciante »). It publishes no steps or format for the code, so no format is set.",
+                        "url": "https://unitelmoney.ao/como-funciona/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ao.afrimoney",
+            "name": "Afrimoney",
+            "provider": "Africell",
+            "telcos": [
+                "Africell"
+            ],
+            "currencies": [
+                "AOA"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Receiver's number"
+                        }
+                    ],
+                    "lookups": [
+                        "name_check"
+                    ],
+                    "source": {
+                        "name": "Africell Angola: Afrimoney, transferring money (*777#, « Introduz os dados do destinatário »). The page doesn't name the field, so it is Afrimoney Gambia's.",
+                        "url": "https://www.africell.ao/afrimoney_services/Transferir-Dinheiro/",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code"
+                        }
+                    ],
+                    "lookups": [
+                        "name_check"
+                    ],
+                    "source": {
+                        "name": "Africell Angola: Afrimoney services, Merchant Payments (*777#, option 5, \"The merchant code\"). No format is published for the code, so none is set.",
+                        "url": "https://www.africell.ao/en/afrimoney-en/services/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ao.e_kwanza",
+            "name": "é-Kwanza",
+            "provider": "Pay4all",
+            "telcos": [],
+            "currencies": [
+                "AOA"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "é-Kwanza: transfers (*402*1#, « Para nº de telefone »).",
+                        "url": "https://e-kwanza.ao/",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "é-Kwanza: payments (*402*3#, « Paga por telefone », « número de telefone que pretendes pagar »).",
+                        "url": "https://e-kwanza.ao/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ao.paypay",
+            "name": "PayPay",
+            "provider": "Conectando",
+            "telcos": [],
+            "currencies": [
+                "AOA"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "PayPay Angola. The page confirms transfers between users; that they use a phone number comes from PayPay's older pages, read via a search result.",
+                        "url": "https://paypayafrica.com/angola/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
