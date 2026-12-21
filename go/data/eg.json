@@ -1,0 +1,125 @@
+{
+    "country": "EG",
+    "services": [
+        {
+            "service": "eg.vodafone_cash",
+            "name": "Vodafone Cash",
+            "provider": "Vodafone Egypt",
+            "telcos": [
+                "Vodafone"
+            ],
+            "currencies": [
+                "EGP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Vodafone Egypt: Money Transfer (*9*7#, \"Enter the mobile number that you will transfer money to\"). The site blocks automated visits, so the steps were read from a web search result for this page.",
+                        "url": "https://web.vodafone.com.eg/en/money-transfer",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "eg.etisalat_money",
+            "name": "etisalat money",
+            "provider": "e& Egypt",
+            "telcos": [
+                "Etisalat"
+            ],
+            "currencies": [
+                "EGP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "e& Egypt: etisalat money (*777*1#, \"enter the mobile number you want to transfer the money to\").",
+                        "url": "https://www.etisalat.com.eg/portal/etisalat_money/etisalat_money",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "eg.orange_cash",
+            "name": "Orange Cash",
+            "provider": "Orange Egypt",
+            "telcos": [
+                "Orange"
+            ],
+            "currencies": [
+                "EGP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Egypt: Orange Cash (#7115#, Money transfer, \"Enter the mobile number you want to transfer to\").",
+                        "url": "https://www.orange.eg/en/services/orange-financial-services",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "eg.we_pay",
+            "name": "WE Pay",
+            "provider": "Telecom Egypt",
+            "telcos": [
+                "TE"
+            ],
+            "currencies": [
+                "EGP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Receiver's number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Telecom Egypt: WE Pay (\"Enter the Receiver's number and the amount to be sent\").",
+                        "url": "https://te.eg/en/web/guest/personal/we-pay",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
