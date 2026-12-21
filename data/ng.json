@@ -1,0 +1,259 @@
+{
+    "country": "NG",
+    "services": [
+        {
+            "service": "ng.momo_psb",
+            "name": "MoMo PSB",
+            "provider": "MoMo Payment Service Bank (MTN)",
+            "telcos": [
+                "MTN"
+            ],
+            "currencies": [
+                "NGN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's Phone Number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reason for sending"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MoMo PSB: Frequently Asked Questions (\"Transfer to Wallet\", or dial *671*1*1*1* and the MTN phone number). No prompts are published, so the fields are MTN Uganda's send money; its reason is optional here, as nothing in Nigeria shows it.",
+                        "url": "https://www.momo.ng/frequently-asked-questions/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ng.smartcash",
+            "name": "SmartCash",
+            "provider": "SmartCash Payment Service Bank (Airtel)",
+            "telcos": [
+                "Airtel"
+            ],
+            "currencies": [
+                "NGN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "SmartCash PSB on Google Play (\"Transfer Money instantly to any mobile number or Bank accounts\"). No prompts are published, so the field is Airtel Uganda's send money.",
+                        "url": "https://play.google.com/store/apps/details?id=com.africa.smartcash",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ng.g_kala",
+            "name": "G-Kala",
+            "provider": "MoneyMaster Payment Service Bank (Glo)",
+            "telcos": [],
+            "currencies": [
+                "NGN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MoneyMaster PSB: Send & Receive Money (\"To any mobile number\"). No prompts are published.",
+                        "url": "https://moneymasterpsb.com/personal-banking/send-receive-money/",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant code",
+                            "min_length": 8,
+                            "max_length": 8,
+                            "characters": "digits"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MoneyMaster PSB: Pay Merchant (\"Enter 8 digits merchant code\").",
+                        "url": "https://moneymasterpsb.com/personal-banking/pay-merchant/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ng.9psb",
+            "name": "9PSB",
+            "provider": "9 Payment Service Bank",
+            "telcos": [],
+            "currencies": [
+                "NGN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "9PSB: Bank9ja (\"Send money to any phone number\"). No prompts are published.",
+                        "url": "https://9psb.com.ng/bank9ja/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ng.hope_psbank",
+            "name": "Hope PSBank",
+            "provider": "Hope Payment Service Bank",
+            "telcos": [],
+            "currencies": [
+                "NGN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Hope PSBank on the App Store (\"Send money to new payees using their bank details or just phone number\"). No prompts are published.",
+                        "url": "https://apps.apple.com/us/app/hope-psbank-app/id1562320804",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ng.opay",
+            "name": "OPay",
+            "provider": "OPay Digital Services",
+            "telcos": [],
+            "currencies": [
+                "NGN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "OPay on the App Store (\"Send money using a phone number or bank account to others\"). No prompts are published.",
+                        "url": "https://apps.apple.com/ng/app/opay-beyond-banking/id1463776084",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ng.palmpay",
+            "name": "PalmPay",
+            "provider": "PalmPay",
+            "telcos": [],
+            "currencies": [
+                "NGN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "PalmPay Nigeria on X, 2020, read through search results (\"Your PalmPay number is now your account number\", about sending from bank apps). No prompts are published.",
+                        "url": "https://x.com/palmpay_ng/status/1250036669954306048",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ng.paga",
+            "name": "Paga",
+            "provider": "Paga",
+            "telcos": [],
+            "currencies": [
+                "NGN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Paga: my242, Send to Paga account (\"Enter recipients mobile number or 10-digit NUBAN account number\").",
+                        "url": "https://www.mypaga.com/my242/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -158,6 +158,14 @@ The app's screen decides the journey; the package never guesses it.
 | Seychelles | Airtel Money | `send_money` |
 | Seychelles | eboo | `send_money` |
 | Eritrea | M-Nakfa | `send_money` |
+| Nigeria | MoMo PSB (MTN) | `send_money` |
+| Nigeria | SmartCash (Airtel) | `send_money` |
+| Nigeria | G-Kala (MoneyMaster PSB) | `send_money`, `buy_goods` |
+| Nigeria | 9PSB | `send_money` |
+| Nigeria | Hope PSBank | `send_money` |
+| Nigeria | OPay | `send_money` |
+| Nigeria | PalmPay | `send_money` |
+| Nigeria | Paga | `send_money` |
 
 Each journey's source, from the provider's own pages, is in [docs/data-sources.md](docs/data-sources.md). Where a provider publishes no rule for a field, the field has none, so a real payment is never refused on a guess. Where a provider shows a service works but publishes no prompts, as in Rwanda and Burundi, the fields are the same provider's, or a sister service's, from a country already listed.
 
@@ -181,7 +189,7 @@ use Outafrica\Momo\Facades\Momo;
 
 Momo::options('KE', 'KES', 'pay_bill');   // M-PESA and T-Kash, with the fields each needs
 Momo::check('ke.mpesa', 'pay_bill', 'business', '888 880');   // an Answer
-Momo::countries('send_money');            // ['AO', 'BF', 'BI', 'BJ', 'BW', 'CD', 'CF', 'CG', 'CI', 'CM', 'DJ', 'DZ', 'EG', 'ER', 'ET', 'GA', 'GH', 'GM', 'GN', 'GQ', 'GW', 'KE', 'KM', 'LR', 'LS', 'LY', 'MA', 'MG', 'ML', 'MR', 'MU', 'MZ', 'NA', 'NE', 'RW', 'SC', 'SD', 'SL', 'SN', 'SO', 'SS', 'ST', 'SZ', 'TD', 'TN', 'TZ', 'UG', 'ZM', 'ZW']
+Momo::countries('send_money');            // ['AO', 'BF', 'BI', 'BJ', 'BW', 'CD', 'CF', 'CG', 'CI', 'CM', 'DJ', 'DZ', 'EG', 'ER', 'ET', 'GA', 'GH', 'GM', 'GN', 'GQ', 'GW', 'KE', 'KM', 'LR', 'LS', 'LY', 'MA', 'MG', 'ML', 'MR', 'MU', 'MZ', 'NA', 'NE', 'NG', 'RW', 'SC', 'SD', 'SL', 'SN', 'SO', 'SS', 'ST', 'SZ', 'TD', 'TN', 'TZ', 'UG', 'ZM', 'ZW']
 ```
 
 A validation rule for form requests fails only when the value isn't valid, so a warning never blocks:
