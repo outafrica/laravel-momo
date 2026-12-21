@@ -44,6 +44,7 @@ Every release is listed here, newest first.
 - Tunisia: Enda Tao's send money and Buy Goods, and Flouci, walletii, Kashy and IZI's send money, in TND.
 - Algeria: WIMPAY BNA's send money, in DZD.
 - Libya: SADAD's send money and Buy Goods, and Hawelli's send money, in LYD.
+- Sudan: Sah's, Bede's and MyCashi's send money, in SDG.
 
 ## 0.3.0 (2026-12-19)
 

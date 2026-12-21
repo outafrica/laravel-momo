@@ -1,0 +1,91 @@
+{
+    "country": "SD",
+    "services": [
+        {
+            "service": "sd.sah",
+            "name": "Sah",
+            "provider": "Sudani Fintech",
+            "telcos": [],
+            "currencies": [
+                "SDG"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Registered mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Sah: receiving funds (\"send money to you directly using your registered mobile number or your Sah QR ID\"). It publishes no steps.",
+                        "url": "https://www.sah.sd/en/receiving-funds",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "sd.bede",
+            "name": "Bede",
+            "provider": "Zain Fintech",
+            "telcos": [
+                "Zain"
+            ],
+            "currencies": [
+                "SDG"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Bede: FAQs (\"Wallet to wallet\", \"What happens if I send money to a non-registered phone no. ?\"). It publishes no steps.",
+                        "url": "https://bede.sd/faqs/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "sd.mycashi",
+            "name": "MyCashi",
+            "provider": "Cashi",
+            "telcos": [],
+            "currencies": [
+                "SDG"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MyCashi: Cashi for individuals. The page confirms sending money; the field comes from Cashi's older blog, read via a search result (« ادخل رقم هاتف المستلم »).",
+                        "url": "https://getcashi.com/ar/individuals",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
