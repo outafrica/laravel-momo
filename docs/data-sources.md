@@ -1681,3 +1681,32 @@ The currency is DZD. Algerian mobile numbers are ten digits with the trunk 0. Go
 ### Not checked
 
 The Bank of Algeria's list of payment providers.
+
+## Libya
+
+**Status:** SADAD and Hawelli approved by the maintainer on 2026-12-21. The sources were read that day.
+
+**No steps published:** Hawelli confirms sending by phone number but doesn't publish the steps, so its label is the service's own wording, not a prompt from a screen.
+
+The currency is LYD. Libyan mobile numbers are ten digits with the trunk 0. Google lists three carriers: Al-Madar, Libyana and Libya Telecom & Technology. The labels are translated from Arabic.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| SADAD (`ly.sadad`) | Almadar Aljadid | Al-Madar | `send_money` | `phone` "Recipient's mobile number" | none documented | [Money transfer](https://sadad.almadar.ly/services/moneyTransfer) | SADAD's own steps |
+| SADAD | Almadar Aljadid | Al-Madar | `buy_goods` | `till` "Merchant number", optional `reason` "Notes" | none documented | [Paying a merchant](https://sadad.almadar.ly/services/paymentToMerchant) | SADAD's own steps |
+| Hawelli (`ly.hawelli`) | Zaho | none | `send_money` | `phone` "Phone number" | none documented | [Google Play listing](https://play.google.com/store/apps/details?id=com.fikratech.hawelli) | Hawelli's own listing |
+
+- **SADAD, sending:** "يتم إدخال رقم نقال المشترك المراد تحويل له المال" (enter the mobile number of the subscriber to send to), then the amount and the PIN. An alias also works; only the phone number is covered.
+- **SADAD, paying a shop:** "أطلب رقم التاجر الخاص من البائع" (ask the seller for the merchant number), then the amount, then "يمكن ادخال أي ملاحظات (اختياري)" (any notes, optional). SADAD gives each merchant its number and publishes no format, so there is no rule. A QR code and *666# also work.
+- **SADAD, telco:** [signing up through an agent](https://sadad.almadar.ly/subscription) asks for a "رقم مدار" (an Al-Madar number). The pages carry a 2018 copyright; the current [App Store listing](https://apps.apple.com/us/app/id6469495342) still describes both services.
+- **Hawelli:** "التحويل باستخدام رقم الهاتف" (transfer using the phone number). [Its page](https://zaho.ly/hawelli) says it is licensed by the Central Bank of Libya. The [Central Bank's list](https://cbl.gov.ly/en/electronic-payment/), which goes by company name, doesn't show Zaho or Hawelli.
+
+### Not included
+
+- `buy_goods` for Hawelli: shops are paid by QR code or NFC, with no number to type.
+- ATIB Pay: its [listing](https://apps.apple.com/us/app/atib-wallet/id1510038405) says a shop's phone number can be typed, but the apps haven't been updated since 2024 and the bank's page for it now goes to the home page.
+- LYPay, the Central Bank's instant payment service: it uses an IBAN (via search result).
+- Libya Guide GPay: it takes a wallet number, with no format given.
+- EVO, BCD Wallet, Digital Dinar and PayNow: their listings don't say what is typed.
+- MobiCash, Yussor Pay and Masrafi Pay: they pay shops from a bank account, and no payment steps were found.
+- OnePay, MIZA, RunPay, Edfali and Barid Pay: no official page with steps was found.
