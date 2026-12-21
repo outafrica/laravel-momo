@@ -1,0 +1,33 @@
+{
+    "country": "ER",
+    "services": [
+        {
+            "service": "er.m_nakfa",
+            "name": "M-Nakfa",
+            "provider": "Himbol Community Financial Services",
+            "telcos": [],
+            "currencies": [
+                "ERN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Himbol: Customers and Partners Guide (\"Send money instantly to friends or family using their registered mobile phone number\"). No prompts are published.",
+                        "url": "https://erihimbol.com/assets/Himbol%20-%20Customers%20and%20Partners%20Guide-CrBqoCzf.pdf",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}

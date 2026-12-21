@@ -51,6 +51,7 @@ Every release is listed here, newest first.
 - São Tomé and Príncipe: Dobra Digital's send money and Buy Goods, in STN. It is the first send money by a reference instead of a phone number.
 - Mauritius: my.t money's and blink's send money and Buy Goods, and MCB Juice's, Pop's and SBM Tag's send money, in MUR.
 - Seychelles: Airtel Money's and eboo's send money, in SCR.
+- Eritrea: M-Nakfa's send money, in ERN.
 
 ## 0.3.0 (2026-12-19)
 
