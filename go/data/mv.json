@@ -1,0 +1,107 @@
+{
+    "country": "MV",
+    "services": [
+        {
+            "service": "mv.mfaisaa",
+            "name": "m-Faisaa",
+            "provider": "Ooredoo",
+            "telcos": [],
+            "currencies": [
+                "MVR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "m-Faisaa number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Ooredoo: m-Faisaa (transfers to \"friends or family members with a m-Faisaa wallet\"). The label is from Ooredoo's older steps (\"Enter m-Faisaa number of the person to send money\"), read through search results.",
+                        "url": "https://www.ooredoo.mv/m-Faisaa",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "mv.dhiraagu_pay",
+            "name": "DhiraaguPay",
+            "provider": "Dhiraagu",
+            "telcos": [],
+            "currencies": [
+                "MVR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Money Transfer",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Dhiraagu: DhiraaguPay (\"Transfer money easily using just the recipient's phone number\").",
+                        "url": "https://www.dhiraagu.com.mv/personal/lifestyle/dhiraagupay",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "mv.swipe",
+            "name": "Swipe",
+            "provider": "Bank of Maldives",
+            "telcos": [],
+            "currencies": [
+                "MVR",
+                "USD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "account",
+                            "kind": "account_reference",
+                            "required": true,
+                            "label": "Virtual Payment Address"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Swipe: Terms and Conditions, 5.6.1 Person to Person (\"manually inputting the VPA of the other user\"). They don't give the address's full format or length, so anything is accepted.",
+                        "url": "https://swipe.mv/terms-and-conditions",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Virtual Payment Address"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Swipe: Terms and Conditions, 5.6.2 Person to Merchant (\"manually inputting the VPA of the merchant\"). They don't give the address's full format or length, so anything is accepted.",
+                        "url": "https://swipe.mv/terms-and-conditions",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
