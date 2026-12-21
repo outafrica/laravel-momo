@@ -1740,3 +1740,38 @@ The currency is SDG. Sudanese mobile numbers are ten digits with the trunk 0. Go
 ### Not checked
 
 Fawry, O-Cash, Rita Pay, MASHREG, AMIN Plus, AlNile Sahil, Soona-Pay, albarakaPay and Hala Plus.
+
+## Angola
+
+**Status:** UNITEL Money, Afrimoney, é-Kwanza and PayPay approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The currency is AOA. Angolan mobile numbers are nine digits with no trunk 0. Google lists three carriers: UNITEL, Africell and Movicel. The labels are translated from Portuguese.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| UNITEL Money (`ao.unitel_money`) | UNITEL | UNITEL | `send_money` | `phone` "Recipient's number", optional `reason` "Note" | `name_check` | [Transferring money](https://unitelmoney.ao/ajuda/como-transferir-dinheiro-no-unitel-money/) | UNITEL Money's own steps |
+| UNITEL Money | UNITEL | UNITEL | `buy_goods` | `till` "Merchant code" | none documented | [How it works](https://unitelmoney.ao/como-funciona/) | UNITEL Money's own wording |
+| Afrimoney (`ao.afrimoney`) | Africell | Africell | `send_money` | `phone` "Receiver's number" | `name_check` | [Transferring money](https://www.africell.ao/afrimoney_services/Transferir-Dinheiro/) | Afrimoney Gambia |
+| Afrimoney | Africell | Africell | `buy_goods` | `till` "Merchant code" | `name_check` | [Services](https://www.africell.ao/en/afrimoney-en/services/) | Afrimoney's own steps |
+| é-Kwanza (`ao.e_kwanza`) | Pay4all | none | `send_money` | `phone` "Phone number" | none documented | [é-Kwanza](https://e-kwanza.ao/) | é-Kwanza's own wording |
+| é-Kwanza | Pay4all | none | `buy_goods` | `merchant` "Phone number" | none documented | [é-Kwanza](https://e-kwanza.ao/) | é-Kwanza's own wording |
+| PayPay (`ao.paypay`) | Conectando | none | `send_money` | `phone` "Phone number" | none documented | [PayPay Angola](https://paypayafrica.com/angola/) | PayPay's older pages, via search result |
+
+- **UNITEL Money, sending:** "Insere o número da pessoa que pretendes enviar dinheiro" (enter the number of the person to send to). *449# also asks for "uma nota (opcional)" (an optional note) and shows "o nome da pessoa que vai receber o dinheiro" (the recipient's name) before the PIN.
+- **UNITEL Money, paying a shop:** the page says to pay a merchant in the app or by *449#, and "Confirma o código de agente ou comerciante" (check the agent or merchant code), which identifies the shop. The steps aren't published.
+- **Afrimoney, sending:** *777# asks for "os dados do destinatário" (the recipient's details) after a choice of ways to send, so the page doesn't name a phone number. The recipient's name is shown before the PIN.
+- **Afrimoney, paying a shop:** *777#, option 5, "The merchant code", then the amount; "the merchant identity" is shown before the PIN.
+- **é-Kwanza:** *402*1# sends "Para nº de telefone" (to a phone number). *402*3# has "Paga por telefone" (pay by phone), which takes the phone number to pay. Anyone with an active phone can join, so it isn't tied to a telco.
+- **PayPay (weaker source):** the page confirms transfers between PayPay users. That they use the recipient's phone number was read via search results of PayPay's older pages; the one opened gives a 404. PayPay's [KWiK page](https://paypayafrica.com/angola/kwik) lists IBAN, e-mail, address and alias for transfers to other banks and wallets.
+- No format is published for merchant codes, so there is no rule.
+
+### Not included
+
+- `buy_goods` for PayPay: shops are paid by QR code, with nothing to type.
+- é-Kwanza's "Paga por referência": it pays bills by reference.
+- KWiK: the transfer network between wallets and banks, not a wallet.
+- Multicaixa Express: it works from bank cards.
+
+### Not checked
+
+BAI Paga, Guita, Xikila Money, SB24, Sol Kumbu, Net Yetu, and whether Movicel has a wallet.
