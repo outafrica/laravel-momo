@@ -1,0 +1,203 @@
+{
+    "country": "BD",
+    "services": [
+        {
+            "service": "bd.bkash",
+            "name": "bKash",
+            "provider": "bKash Limited",
+            "telcos": [],
+            "currencies": [
+                "BDT"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Receiver's bKash account number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "bKash: Send Money (\"from your bKash Account to another, or to any other mobile number\"). The menu's steps, with the reference, were read through search results.",
+                        "url": "https://www.bkash.com/en/products-services/send-money",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant's bKash account number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "bKash: Personal Retail Account, paying on *247# (merchant account number, amount and reference), read through search results. It gives no length.",
+                        "url": "https://www.bkash.com/en/page/personal-retail-account",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "bd.nagad",
+            "name": "Nagad",
+            "provider": "Nagad",
+            "telcos": [],
+            "currencies": [
+                "BDT"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Nagad account number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Nagad: Send Money (\"Enter the Nagad account number of the recipient\", \"Enter one word as a reference\").",
+                        "url": "https://nagad.com.bd/en/services/?service=send-money",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "till",
+                            "kind": "till_number",
+                            "required": true,
+                            "label": "Merchant Account Number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Nagad: Merchant Pay, in the app (\"Type the Merchant Account Number or scan the QR code\", \"Type reference and PIN\"). It gives no length. *167# also asks for a counter number.",
+                        "url": "https://nagad.com.bd/en/services/?service=merchant-pay",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "bd.rocket",
+            "name": "Rocket",
+            "provider": "Dutch-Bangla Bank",
+            "telcos": [],
+            "currencies": [
+                "BDT"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone_check_digit",
+                            "required": true,
+                            "label": "Receiver's mobile account number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Dutch-Bangla Bank: Rocket brochure (\"your mobile number with an additional check digit\") and NexusPay FAQ (\"check digit is now optional\"), read through search results.",
+                        "url": "https://www.dutchbanglabank.com/rocket/PDF/MobileBankingBrochureEnglish.pdf",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "bd.upay",
+            "name": "upay",
+            "provider": "UCB Fintech Company Limited",
+            "telcos": [],
+            "currencies": [
+                "BDT"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Receiver's wallet number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "upay: Send Money (\"Send money to any upay number\"). The label is from UCB's upay FAQ, read through search results.",
+                        "url": "https://www.upaybd.com/services/details/send-money",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "bd.tap",
+            "name": "tap",
+            "provider": "Trust Axiata Digital Limited",
+            "telcos": [],
+            "currencies": [
+                "BDT"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "tap on the App Store (\"connects to your mobile number\", \"Send money to any tap user\"). No prompts are published.",
+                        "url": "https://apps.apple.com/us/app/tap-trust-and-pay/id1549622155",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}

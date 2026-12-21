@@ -218,7 +218,9 @@ impl Checker {
         if !non_empty(&field["label"]) {
             problems.push(format!("{at}: no label"));
         }
-        if kind == "phone" && ["min_length", "max_length", "characters"].iter().any(|key| has(field, key)) {
+        if ["phone", "phone_check_digit"].contains(&kind)
+            && ["min_length", "max_length", "characters"].iter().any(|key| has(field, key))
+        {
             problems.push(format!("{at}: a phone field's rules are the country's"));
         }
         let mut lengths = HashMap::new();

@@ -119,7 +119,7 @@ class Momo
 
         $answer = new Answer($service, $journey, $field, false, false, true, '', Data::source($rules));
 
-        $spaces = $found->kind === Kind::Phone ? '/['.substr(self::SPACES, 1, -1).self::PHONE_SEPARATORS.']+/u' : '/'.self::SPACES.'+/u';
+        $spaces = $found->kind->isPhone() ? '/['.substr(self::SPACES, 1, -1).self::PHONE_SEPARATORS.']+/u' : '/'.self::SPACES.'+/u';
         // Words keep one space between them; codes and numbers lose every space.
         $cleaned = $found->kind->hasWords()
             ? preg_replace($spaces, ' ', $value)
@@ -132,9 +132,11 @@ class Momo
             return $found->required ? self::answer($answer, false, false, true, '', Reason::Empty) : self::answer($answer, true, true, true, '');
         }
 
-        return $found->kind === Kind::Phone
-            ? $this->phone($answer, $country, $telcos, $cleaned)
-            : $this->other($answer, $found, $cleaned);
+        return match ($found->kind) {
+            Kind::Phone => $this->phone($answer, $country, $telcos, $cleaned),
+            Kind::PhoneCheckDigit => $this->phoneCheckDigit($answer, $country, $telcos, $cleaned),
+            default => $this->other($answer, $found, $cleaned),
+        };
     }
 
     /**
@@ -275,6 +277,27 @@ class Momo
         }
 
         return self::answer($answer, true, true, true, $formatted, null, [Warning::UnknownPrefix]);
+    }
+
+    /**
+     * A phone number, or one with a check digit after it. Nothing says how the digit is worked out,
+     * so any digit is right.
+     *
+     * @param  Answer  $answer  the service, journey, field and source to answer for
+     * @param  list<string>  $telcos
+     */
+    private function phoneCheckDigit(Answer $answer, string $country, array $telcos, string $cleaned): Answer
+    {
+        $whole = $this->phone($answer, $country, $telcos, $cleaned);
+        if ($whole->valid || preg_match('/[0-9]\z/', $cleaned) !== 1) {
+            return $whole;
+        }
+        $rest = substr($cleaned, 0, -1);
+        $phone = $rest === '' ? $whole : $this->phone($answer, $country, $telcos, $rest);
+
+        return $phone->valid
+            ? self::answer($answer, true, true, true, $phone->formatted.substr($cleaned, -1), null, $phone->warnings)
+            : $whole;
     }
 
     /**

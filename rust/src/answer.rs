@@ -42,7 +42,16 @@ codes! {
 
 codes! {
     /// What a field holds.
-    Kind { Phone, BusinessNumber, TillNumber, AccountReference, Name, Reason }
+    Kind {
+        Phone,
+        /// A mobile number that may end with one more digit, the account's check digit.
+        PhoneCheckDigit,
+        BusinessNumber,
+        TillNumber,
+        AccountReference,
+        Name,
+        Reason,
+    }
 }
 
 codes! {

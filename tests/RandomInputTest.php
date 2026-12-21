@@ -114,11 +114,12 @@ class RandomInputTest extends TestCase
         if ($answer->reason === Reason::Empty) {
             $this->assertSame('', $answer->formatted);
         }
+        $phone = in_array($kind, ['phone', 'phone_check_digit'], true);
         $this->assertLessThanOrEqual(1, count($answer->warnings), 'one warning at most');
         if ($answer->warnings !== []) {
-            $this->assertTrue($answer->valid && $kind === 'phone', 'warnings only on valid phone numbers');
+            $this->assertTrue($answer->valid && $phone, 'warnings only on valid phone numbers');
         }
-        if ($answer->valid && $kind === 'phone') {
+        if ($answer->valid && $phone) {
             $this->assertMatchesRegularExpression('/^\+[1-9][0-9]{6,19}\z/', $answer->formatted, 'a valid number is in E.164');
         }
     }

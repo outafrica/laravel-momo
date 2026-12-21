@@ -56,6 +56,8 @@ Every release is listed here, newest first.
 - Eritrea: M-Nakfa's send money, in ERN.
 - Nigeria: G-Kala's send money and Buy Goods, and MoMo PSB's, SmartCash's, 9PSB's, Hope PSBank's, OPay's, PalmPay's and Paga's send money, in NGN.
 - South Africa: MTN MoMo's, VodaPay's, eWallet's, Instant Money's, ChatWallet's and the Money Market Account's send money, in ZAR. A South African number needs all 10 digits, counting its first 0, though Google's data allows fewer.
+- Bangladesh, the first country outside Africa: bKash's and Nagad's send money and Buy Goods, and Rocket's, upay's and tap's send money, in BDT.
+- A new field kind, `phone_check_digit`, for Rocket: a mobile number that may end with one more digit, the account's check digit. Apps that handle each kind by name need to add it.
 
 ## 0.3.0 (2026-12-19)
 

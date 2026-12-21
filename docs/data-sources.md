@@ -2002,3 +2002,35 @@ The currency is ZAR. Google lists Vodacom, MTN, Cell C, Telkom Mobile and Rain, 
 ### Not checked
 
 - MobiCash, Telkom Pay and Spot Money.
+
+## Bangladesh
+
+**Status:** all five approved by the maintainer on 2026-12-21. The sources were read that day.
+
+The first country outside Africa. The currency is BDT. Google lists Grameenphone, Banglalink, Robi, Teletalk and Citycell, which has closed. Every wallet here takes any network's numbers, so none is tied to a network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| bKash (`bd.bkash`) | bKash Limited | none | `send_money` | `phone` "Receiver's bKash account number", optional `reference` "Reference" | none documented | [Send Money](https://www.bkash.com/en/products-services/send-money) | the provider's own steps (via search result) |
+| bKash | bKash Limited | none | `buy_goods` | `till` "Merchant's bKash account number", optional `reference` "Reference" | none documented | [Personal Retail Account](https://www.bkash.com/en/page/personal-retail-account) (via search result) | the provider's own steps (via search result) |
+| Nagad (`bd.nagad`) | Nagad | none | `send_money` | `phone` "Nagad account number", `reference` "Reference" | none documented | [Send Money](https://nagad.com.bd/en/services/?service=send-money) | Nagad's own steps |
+| Nagad | Nagad | none | `buy_goods` | `till` "Merchant Account Number", `reference` "Reference" | none documented | [Merchant Pay](https://nagad.com.bd/en/services/?service=merchant-pay) | Nagad's own steps |
+| Rocket (`bd.rocket`) | Dutch-Bangla Bank | none | `send_money` | `phone` "Receiver's mobile account number", which may end with a check digit | none documented | [Brochure](https://www.dutchbanglabank.com/rocket/PDF/MobileBankingBrochureEnglish.pdf) (via search result) | the bank's own steps (via search result) |
+| upay (`bd.upay`) | UCB Fintech Company Limited | none | `send_money` | `phone` "Receiver's wallet number" | none documented | [Send Money](https://www.upaybd.com/services/details/send-money) | UCB's upay FAQ (via search result) |
+| tap (`bd.tap`) | Trust Axiata Digital Limited | none | `send_money` | `phone` "Mobile number" | none documented | [App Store](https://apps.apple.com/us/app/tap-trust-and-pay/id1549622155) | not the provider's prompt |
+
+- **bKash:** money goes "to another, or to any other mobile number". Its site then showed a bot check, so the steps come from search results.
+- **Nagad:** "Enter the Nagad account number of the recipient", then "Enter one word as a reference". On *167# a merchant payment also asks for a counter number; the app doesn't, so it isn't a field.
+- **Rocket (via search result):** "Your Mobile Account number is your mobile number with an additional check digit." The bank's NexusPay FAQ says "check digit is now optional", so both lengths are valid. How the digit is worked out isn't published. The bank's site didn't answer twice.
+- **upay:** "Send money to any upay number".
+- **tap:** it "connects to your mobile number" and can "Send money to any tap user". It publishes no prompts. This is the weakest source here.
+
+### Not included
+
+- upay's `buy_goods`: its payment page showed a bot check. Rocket's: the merchant starts the payment, so there is nothing to type.
+- mCash (Islami Bank) and Islamic Wallet (Al-Arafah Islami Bank): nothing found says what their account numbers are.
+- MYCash, OK Wallet, Meghna Pay, SureCash and TeleCash: not among the seven wallets on Bangladesh Bank's list of connected services of August 2026 (via search result). TeleCash was reported approved in September 2026.
+
+### Not checked
+
+- GPAY and Spot Cash.

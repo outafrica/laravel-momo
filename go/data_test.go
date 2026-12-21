@@ -263,7 +263,7 @@ func (c *checker) fieldProblems(at string, field *node) []string {
 	if !field.get("label").nonEmpty() {
 		problems = append(problems, at+": no label")
 	}
-	if kind == "phone" && (field.has("min_length") || field.has("max_length") || field.has("characters")) {
+	if (kind == "phone" || kind == "phone_check_digit") && (field.has("min_length") || field.has("max_length") || field.has("characters")) {
 		problems = append(problems, at+": a phone field's rules are the country's")
 	}
 	lengths := map[string]float64{}

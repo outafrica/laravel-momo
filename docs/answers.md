@@ -95,6 +95,8 @@ The service's country and telcos decide, through laravel-country-utils (Google's
 
 `formatted` is E.164 once valid, and the cleaned value (digits, and `+` if typed) before.
 
+A `phone_check_digit` field follows the same rules. If the value isn't valid but is without its last digit, that digit is the check digit: the value is valid, and `formatted` is the E.164 number with the digit after it, such as `+88017123456783`. The provider doesn't publish how the digit is worked out, so any digit is accepted.
+
 ### Other fields
 
 Business numbers, tills, account references, names and reasons follow the field's rules:
@@ -132,6 +134,7 @@ A service lists only the journeys it has.
 | Code | Meaning |
 |---|---|
 | `phone` | A mobile number, checked with laravel-country-utils. |
+| `phone_check_digit` | A mobile number that may end with one more digit, the account's check digit, as in Rocket's account numbers. |
 | `business_number` | A business's number, such as an M-PESA paybill number. |
 | `till_number` | A till's number. |
 | `account_reference` | The account at the business, such as an invoice or meter number, or a person's wallet reference (Dobra Digital). |
