@@ -1,0 +1,208 @@
+{
+    "country": "MA",
+    "services": [
+        {
+            "service": "ma.inwi_money",
+            "name": "inwi money",
+            "provider": "inwi",
+            "telcos": [],
+            "currencies": [
+                "MAD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "inwi money: FAQ (« Transfert vers mobile », « Indiquez le numéro mobile du bénéficiaire »).",
+                        "url": "https://inwimoney.ma/fr/faq",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Merchant's phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "inwi money: FAQ (« Pay », « Scannez le QR code du commerçant : il est également possible d'entrer directement le numéro de téléphone du commerçant »).",
+                        "url": "https://inwimoney.ma/fr/faq",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ma.orange_money",
+            "name": "Orange Money",
+            "provider": "Orange Maroc",
+            "telcos": [],
+            "currencies": [
+                "MAD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Maroc: Envoyer de l'argent partout au Maroc (« Renseignez le numéro de téléphone mobile à recharger et le montant désiré »).",
+                        "url": "https://www.orange.ma/orangemoney/Nos-services/Envoyer-de-l-argent-partout-au-Maroc",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ma.mt_cash",
+            "name": "MT Cash",
+            "provider": "Maroc Telecom",
+            "telcos": [],
+            "currencies": [
+                "MAD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's phone number"
+                        },
+                        {
+                            "name": "reference",
+                            "kind": "reason",
+                            "required": false,
+                            "label": "Reference"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MT Cash: Client (« Envoyez de l'argent à tout moment depuis votre mobile partout au Maroc »). It publishes no steps, so the fields are Moov Money Côte d'Ivoire's, from the same group.",
+                        "url": "https://www.mtcash.ma/client/",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Merchant's phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MT Cash: Services (« Saisissez le numéro de téléphone de votre marchand ou scanner son QR code »).",
+                        "url": "https://www.mtcash.ma/services-mtcash/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ma.cash_plus",
+            "name": "Cash Plus",
+            "provider": "Cash Plus",
+            "telcos": [],
+            "currencies": [
+                "MAD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        },
+                        {
+                            "name": "reason",
+                            "kind": "reason",
+                            "required": true,
+                            "label": "Reason for transfer"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Cash Plus: FAQ (« Envoyer de l'argent vers un Mobile », « saisissez le numéro téléphone », « Saisissez le motif du transfert »).",
+                        "url": "https://www.cashplus.ma/mobile/frfaq",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ma.jibi",
+            "name": "JIBI",
+            "provider": "Wafacash",
+            "telcos": [],
+            "currencies": [
+                "MAD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Wafacash: How to send money to a mobile (send money to a mobile, the recipient's details, the amount). The site blocks automated visits, so the steps were read from a web search result for this page.",
+                        "url": "https://www.wafacash.com/index.php/en/node/1925",
+                        "date": "2026-12-21"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Merchant's phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Wafacash: How to pay with JIBI (the merchant's phone number, then the amount). The site blocks automated visits, so the steps were read from a web search result for this page.",
+                        "url": "https://www.wafacash.com/index.php/en/node/1915",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}
