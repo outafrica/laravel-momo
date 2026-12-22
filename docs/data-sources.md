@@ -2531,3 +2531,22 @@ The currency is USD. Mobile numbers are 8 digits starting 72 to 78, with no lead
 
 - T·PAY (Telkomcel): any Timor-Leste number can register, and premium accounts can transfer between accounts, but no page of its own shows what identifies the recipient.
 - The banks' apps, and the central bank's Ti-FAST and TuQR: bank systems.
+
+## Brunei Darussalam
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is BND. Mobile numbers are 7 digits starting 7 or 8, with no leading 0; some mobile ranges, such as 700 and 850, have no network named. Google names every mobile range UNN (Unified National Networks), the shared national network, and never the retailers (DST, Progresif, imagine). MyDST Wallet is only for DST subscribers, but Google's data cannot tell a DST number from another, so no number gets a warning for its network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MyDST Wallet (`bn.mydst`) | DST (Datastream Digital) | none | `send_money` | `phone` "Phone number" | none documented | [FAQ](https://dst.com.bn/mydst/) | the provider's own page, in English |
+
+- **MyDST Wallet:** transfers between MyDST Wallets by QR code or by the recipient's contact number. Only DST Easi and Mobi subscribers with a Brunei identity card can activate it.
+
+### Not included
+
+- tarus: the national instant payment system linking banks and wallets by phone number; a bank system.
+- Progresif's Ding!: seen only as a tarus participant.
+- BruPay and BNDQR: only the companies' own claims; BruPay is still in the central bank's sandbox.
+- The banks' apps: bank systems.

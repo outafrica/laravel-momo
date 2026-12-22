@@ -77,6 +77,7 @@ Every release is listed here, newest first.
 - Thailand: TrueMoney Wallet's and ShopeePay's send money.
 - Viet Nam: MoMo's, Viettel Money's, Zalopay's and ShopeePay's send money.
 - Timor-Leste: Mosan's send money.
+- Brunei Darussalam: MyDST Wallet's send money.
 
 ## 0.3.0 (2026-12-19)
 
