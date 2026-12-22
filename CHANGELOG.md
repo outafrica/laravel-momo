@@ -95,6 +95,7 @@ Every release is listed here, newest first.
 - Syria: Syriatel Cash's send money and buy goods, by phone number, for Syriatel lines only. Syriatel Cash is becoming Lirtek; recheck before the release.
 - Bahrain: stc pay BH's send money, a plain phone field open to every network, as stc pay publishes no prompts.
 - Israel: PayBox's send money, a plain phone field open to every network, as PayBox publishes no prompts.
+- Oman: Thawani Pay's send money, a plain phone field open to every network, as Thawani publishes no prompts.
 
 ## 0.3.0 (2026-12-19)
 

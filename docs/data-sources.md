@@ -2770,3 +2770,16 @@ The currency is ILS. Mobile numbers are 9 digits starting with 5 after the trunk
 
 - **PayBox:** the wallet of PayBox Ltd. Its FAQ says you transfer to another user by choosing a contact or typing any phone number; someone without PayBox gets an SMS, and the money goes to their personal balance in PayBox. It is free for customers of all banks and issues its own non-bank card, so it is treated as a wallet, not a bank's app (a maintainer decision). It isn't a telco's wallet, so no number warns for its network. It publishes no prompts, and no PayBox wallet is listed in another country, so send money is a plain phone field.
 - **Left out:** Bit, which is Bank Hapoalim's app (its fees are in the bank's tariff and its login is the bank's); and other banks' apps.
+
+## Oman
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is OMR. Mobile numbers are 8 digits with no trunk prefix, and numbers can move between networks. Google names Omantel, Ooredoo and Vodafone Oman.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Thawani Pay (`om.thawani_pay`) | Thawani Technologies LLC | none | `send_money` | `phone` "Phone number" | none documented | [home page](https://thawani.om/) | a plain phone field: the provider publishes no prompts |
+
+- **Thawani Pay:** the wallet of Thawani Technologies LLC, which says it is licensed by the Central Bank of Oman as Oman's first non-bank payment app. Its home page lists mobile payments: sending money by phone number, alias or QR code. It isn't a telco's wallet, so no number warns for its network. It publishes no prompts, and no Thawani Pay wallet is listed in another country, so send money is a plain phone field. Shops are paid by QR code, not phone number, so there is no buy goods journey.
+- **Left out:** walletii by Ooredoo, whose listing never says the recipient is found by phone number; bm Wallet (Bank Muscat), BankDhofar's and Ahli Bank's wallets, which are banks' apps.

@@ -1,0 +1,33 @@
+{
+    "country": "OM",
+    "services": [
+        {
+            "service": "om.thawani_pay",
+            "name": "Thawani Pay",
+            "provider": "Thawani Technologies LLC",
+            "telcos": [],
+            "currencies": [
+                "OMR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Thawani Pay home page: licensed by the Central Bank of Oman, Thawani Pay is Oman's first non-banking super app. Mobile Payments: send money across using phone number, alias & QR code.",
+                        "url": "https://thawani.om/",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
