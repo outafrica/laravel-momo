@@ -2875,3 +2875,18 @@ The currency is PYG. Mobile numbers are 9 digits after +595, with the trunk pref
 
 - **Tigo Money:** Tigo's wallet (Telefónica Celular del Paraguay S.A.). Its App Store listing says you send and receive money in Paraguay; Última Hora (October 2020) describes *555#, option 8, entering the recipient's mobile number and then picking their operator, and the maintainer's rules accept a telco wallet on that evidence. It sends to Claro, Personal and Zimple too, so no number warns. It publishes no field labels, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
 - **Left out:** Personal Pay, Zimple and Claro Giros, whose pages don't say the recipient is found by phone number.
+
+## Fiji
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is FJD. Mobile numbers are 7 digits after +679, with no trunk prefix, and numbers can't move between networks. Google names Vodafone and Digicel among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MyCash (`fj.mycash`) | Digicel Pacific | `Digicel` | `send_money` | `phone` "Phone number" | none documented | [Digicel Fiji's MyCash page](https://www.digicelpacific.com/mobile/fj/promotions/send-and-receive-money) | a plain phone field: Digicel publishes no prompts |
+| M-PAiSA (`fj.mpaisa`) | Vodafone Fiji Limited | none | `send_money` | `phone` "Phone number" | none documented | [M-PAiSA FAQ](https://www.vodafone.com.fj/personal/m-paisa/frequently-asked-questions) | a plain phone field: the provider publishes no prompts |
+
+- **MyCash:** Digicel's wallet. One MyCash app serves Fiji, Samoa, Tonga and Vanuatu, and Digicel Fiji's page says you send to another MyCash user by their Digicel phone number (*888#, Send Money, or the app). This is that page. Under the maintainer's rule, a provider's journey from another listed country applies where its own page publishes none. Numbers outside Digicel warn. Shops are paid by QR, so there is no buy goods journey.
+- **M-PAiSA:** Vodafone Fiji's wallet. Its FAQ says you can send to any mobile user, registered or not, including non-Vodafone numbers, so it takes every network and no number warns. It publishes no prompts beyond *181# and the app, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
+- **Left out:** Sole, a wallet seen only on a remittance company's blog.
