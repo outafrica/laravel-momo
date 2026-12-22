@@ -82,6 +82,7 @@ Every release is listed here, newest first.
 - Jordan: Orange Money's and Zain Cash's send money.
 - Qatar: Ooredoo Money's send money.
 - Turkey: Paycell's send money.
+- United Arab Emirates: etisalat money's and du Pay's send money.
 
 ## 0.3.0 (2026-12-19)
 
