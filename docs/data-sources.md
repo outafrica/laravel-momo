@@ -2965,3 +2965,16 @@ The currency is MDL. Mobile numbers are 8 digits after +373, with the trunk pref
 
 - **moldcell money:** Moldcell's wallet. Moldcell's launch release (March 2023) says it lets subscribers of any mobile network transfer money to any mobile phone number, so it takes every network and no number warns. Its App Store listing says you can send and receive money but publishes no prompts, so send money is a plain phone field.
 - **Left out:** MIA instant payments, the National Bank of Moldova's bank rail; Paynet's Leu Transfer, a remittance service.
+
+## Russia
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is RUB. Mobile numbers are 10 digits after +7, with the trunk prefix 8, and numbers can move between networks. Google names Motiv, T2, Antares, MTS, Beeline and MegaFon among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| ЮMoney (`ru.yoomoney`) | NKO YuMani LLC | none | `send_money` | `phone` "Phone number" | none documented | [transfer page](https://yoomoney.ru/document/v-drugoi-koshelek) | a phone field: the recipient may be a wallet number, phone or email, and Momo takes the phone |
+
+- **ЮMoney:** the wallet of NKO YuMani LLC, a non-bank credit organisation in the Sber group. Its transfer page says the recipient can be a wallet number, a phone number or an email, then the amount, then the wallet balance as the source; Momo takes the phone number. Any network's number works, so none warns. Only named or identified wallets can send.
+- **Left out:** SBP (the Faster Payments System), a bank rail that ЮMoney also joins.
