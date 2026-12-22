@@ -2890,3 +2890,15 @@ The currency is FJD. Mobile numbers are 7 digits after +679, with no trunk prefi
 - **MyCash:** Digicel's wallet. One MyCash app serves Fiji, Samoa, Tonga and Vanuatu, and Digicel Fiji's page says you send to another MyCash user by their Digicel phone number (*888#, Send Money, or the app). This is that page. Under the maintainer's rule, a provider's journey from another listed country applies where its own page publishes none. Numbers outside Digicel warn. Shops are paid by QR, so there is no buy goods journey.
 - **M-PAiSA:** Vodafone Fiji's wallet. Its FAQ says you can send to any mobile user, registered or not, including non-Vodafone numbers, so it takes every network and no number warns. It publishes no prompts beyond *181# and the app, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
 - **Left out:** Sole, a wallet seen only on a remittance company's blog.
+
+## Solomon Islands
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is SBD. Mobile numbers are 7 digits after +677, with no trunk prefix, and numbers can't move between networks. Google names Satsol, Solomon Telekom, BMobile and Smile among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| M-SELEN (`sb.mselen`) | Solomon Telekom Company Limited | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/fj/app/m-selen/id6479240477) | a plain phone field: the provider publishes no prompts |
+
+- **M-SELEN:** Our Telekom's wallet (Google names the network Solomon Telekom). Its App Store listing says Send Money goes to any M-Selen wallet or to anyone with a cell phone number, so it takes every network and no number warns. It publishes no prompts, so send money is a plain phone field. How merchants are paid isn't stated, so there is no buy goods journey.

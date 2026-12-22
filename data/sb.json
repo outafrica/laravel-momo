@@ -1,0 +1,33 @@
+{
+    "country": "SB",
+    "services": [
+        {
+            "service": "sb.mselen",
+            "name": "M-SELEN",
+            "provider": "Solomon Telekom Company Limited",
+            "telcos": [],
+            "currencies": [
+                "SBD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "M-SELEN App Store listing (seller Solomon Telekom Company Limited): use Send Money to transfer to any other M-Selen wallet, or to anyone who doesn't have one but has a cell phone number.",
+                        "url": "https://apps.apple.com/fj/app/m-selen/id6479240477",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

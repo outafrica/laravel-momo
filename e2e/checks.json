@@ -1070,5 +1070,15 @@
     {"service": "fj.mpaisa", "journey": "send_money", "field": "phone", "value": "321 2345", "valid": false, "complete": true, "can_complete": false, "formatted": "3212345", "reason": "invalid_number", "why": "a landline"},
     {"service": "fj.mpaisa", "journey": "send_money", "field": "phone", "value": "200034", "valid": false, "complete": false, "can_complete": true, "formatted": "200034", "why": "a digit short"},
     {"service": "fj.mpaisa", "journey": "send_money", "field": "phone", "value": "20003455", "valid": false, "complete": false, "can_complete": false, "formatted": "20003455", "reason": "invalid_number", "why": "a digit too many"},
-    {"service": "fj.mpaisa", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "fj.mpaisa", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "68 00234", "valid": true, "complete": true, "can_complete": true, "formatted": "+6776800234", "why": "a Satsol number"},
+    {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "71 00234", "valid": true, "complete": true, "can_complete": true, "formatted": "+6777100234", "why": "a Solomon Telekom number"},
+    {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "84 00234", "valid": true, "complete": true, "can_complete": true, "formatted": "+6778400234", "why": "a BMobile number"},
+    {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "99 00234", "valid": true, "complete": true, "can_complete": true, "formatted": "+6779900234", "why": "a Smile number"},
+    {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "+677 68 00234", "valid": true, "complete": true, "can_complete": true, "formatted": "+6776800234", "why": "a Satsol number with the calling code"},
+    {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "6776800234", "valid": true, "complete": true, "can_complete": true, "formatted": "+6776800234", "why": "a Satsol number, the calling code without +"},
+    {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "40123", "valid": false, "complete": true, "can_complete": true, "formatted": "40123", "reason": "invalid_number", "why": "a landline"},
+    {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "680023", "valid": false, "complete": false, "can_complete": true, "formatted": "680023", "why": "a digit short"},
+    {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "68002345", "valid": false, "complete": false, "can_complete": false, "formatted": "68002345", "reason": "invalid_number", "why": "a digit too many"},
+    {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]
