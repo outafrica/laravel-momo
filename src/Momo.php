@@ -277,6 +277,9 @@ class Momo
         }
 
         $formatted = $this->e164($cleaned, $code, $country);
+        if ($formatted === null) {
+            return self::answer($answer, false, false, false, $cleaned, Reason::InvalidNumber);
+        }
         // Some countries have mobile numbers of several lengths, so an unknown number of a shorter
         // one is more likely half-typed than new.
         if ($this->canGrow($formatted, $country)) {
@@ -394,9 +397,10 @@ class Momo
      * A number of mobile length that Google's data doesn't know, in E.164: the national number is
      * what follows the calling code or the trunk prefix, mostly 0 but 8 in Kazakhstan. In countries
      * such as Côte d'Ivoire the leading 0 is part of the number: without it, what is left hasn't the
-     * length of a mobile number.
+     * length of a mobile number. Null when no way of writing it has that length, as when Google's
+     * data read an international prefix such as 00 that this doesn't.
      */
-    private function e164(string $cleaned, string $code, string $country): string
+    private function e164(string $cleaned, string $code, string $country): ?string
     {
         if ($cleaned[0] === '+') {
             return $cleaned;
@@ -411,7 +415,7 @@ class Momo
             return '+'.$cleaned;
         }
 
-        return '+'.$code.$cleaned;
+        return $this->hasMobileLength('+'.$code.$cleaned, $country) ? '+'.$code.$cleaned : null;
     }
 
     /**

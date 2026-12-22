@@ -484,7 +484,9 @@ fn check_phone(base: Answer, country: &str, telcos: &[String], cleaned: String) 
         let can_complete = can_grow(&cleaned, country);
         return answer(base, false, true, can_complete, cleaned, Some(Reason::InvalidNumber), None);
     }
-    let formatted = e164(&cleaned, &code, country);
+    let Some(formatted) = e164(&cleaned, &code, country) else {
+        return answer(base, false, false, false, cleaned, Some(Reason::InvalidNumber), None);
+    };
     // Some countries have mobile numbers of several lengths, so an unknown number of a shorter one
     // is more likely half-typed than new.
     if can_grow(&formatted, country) {
@@ -573,24 +575,27 @@ fn can_grow(cleaned: &str, country: &str) -> bool {
 
 /// A number of mobile length that Google's data doesn't know, in E.164: the national number is
 /// what follows the calling code or the trunk 0. In countries such as Côte d'Ivoire the leading 0
-/// is part of the number: without it, what is left hasn't the length of a mobile number.
-fn e164(cleaned: &str, code: &str, country: &str) -> String {
+/// is part of the number: without it, what is left hasn't the length of a mobile number. None when
+/// no way of writing it has that length, as when Google's data read an international prefix such
+/// as 00 that this doesn't.
+fn e164(cleaned: &str, code: &str, country: &str) -> Option<String> {
     if cleaned.starts_with('+') {
-        return cleaned.to_owned();
+        return Some(cleaned.to_owned());
     }
     let trunk = TRUNK_PREFIXES.iter().find(|(place, _)| *place == country).map_or("0", |(_, prefix)| *prefix);
     if let Some(rest) = cleaned.strip_prefix(trunk)
         && has_mobile_length(&format!("+{code}{rest}"), country)
     {
-        return format!("+{code}{rest}");
+        return Some(format!("+{code}{rest}"));
     }
     if let Some(rest) = cleaned.strip_prefix(code)
         && !rest.is_empty()
         && has_mobile_length(&format!("+{code}{rest}"), country)
     {
-        return format!("+{cleaned}");
+        return Some(format!("+{cleaned}"));
     }
-    format!("+{code}{cleaned}")
+    let whole = format!("+{code}{cleaned}");
+    has_mobile_length(&whole, country).then_some(whole)
 }
 
 fn check_other(base: Answer, field: &Field, cleaned: String) -> Answer {
