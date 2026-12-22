@@ -1,0 +1,52 @@
+{
+    "country": "SY",
+    "services": [
+        {
+            "service": "sy.syriatel_cash",
+            "name": "Syriatel Cash",
+            "provider": "Syriatel",
+            "telcos": [
+                "Syriatel"
+            ],
+            "currencies": [
+                "SYP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Syriatel Cash: available to all Syriatel customers. A customer can transfer money from their Syriatel Cash account to another customer's Syriatel Cash account, and pay a merchant electronically, using the merchant's or customer's mobile number or a special code.",
+                        "url": "https://www.syriatel.sy/services/syriatel-cash",
+                        "date": "2026-12-22"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Merchant's mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Syriatel Cash: available to all Syriatel customers. A customer can transfer money from their Syriatel Cash account to another customer's Syriatel Cash account, and pay a merchant electronically, using the merchant's or customer's mobile number or a special code.",
+                        "url": "https://www.syriatel.sy/services/syriatel-cash",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
