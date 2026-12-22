@@ -1,0 +1,145 @@
+{
+    "country": "PH",
+    "services": [
+        {
+            "service": "ph.gcash",
+            "name": "GCash",
+            "provider": "G-Xchange",
+            "telcos": [],
+            "currencies": [
+                "PHP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "GCash: Express Send (send money to anyone with a GCash account). Its Help Center's steps (Send, Express Send, the number or a QR code) were read through search results.",
+                        "url": "https://gcash.com/services/express-send",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ph.maya",
+            "name": "Maya",
+            "provider": "Maya Philippines",
+            "telcos": [],
+            "currencies": [
+                "PHP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Maya: Send Money (\"Key in the recipient's @username or mobile number\", the amount).",
+                        "url": "https://www.maya.ph/send-money",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ph.shopeepay",
+            "name": "ShopeePay",
+            "provider": "ShopeePay Philippines",
+            "telcos": [],
+            "currencies": [
+                "PHP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Shopee: help page on sending money with ShopeePay (\"the recipient's mobile number/username\", the amount, an optional purpose, the PIN).",
+                        "url": "https://help.shopee.ph/portal/4/article/81199",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ph.coins",
+            "name": "Coins.ph",
+            "provider": "DCPay Philippines",
+            "telcos": [],
+            "currencies": [
+                "PHP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "account",
+                            "kind": "phone_or_email",
+                            "required": true,
+                            "label": "Mobile number or email"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Coins.ph: help page on sending to another Coins.ph wallet (Send to Coins Account, \"the recipient's registered mobile number or email address\", the amount).",
+                        "url": "https://support.coins.ph/hc/en-us/articles/206378082",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ph.palawanpay",
+            "name": "PalawanPay",
+            "provider": "Palawan Pawnshop",
+            "telcos": [],
+            "currencies": [
+                "PHP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "PalawanPay: help page on sending to another PalawanPay user (Send to another PalawanPay Wallet, Send Money Via Mobile Number, the amount).",
+                        "url": "https://help.palawanpay.com/hc/en-us/articles/4405490396815",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
