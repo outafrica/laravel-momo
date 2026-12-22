@@ -91,6 +91,7 @@ Every release is listed here, newest first.
 - Tajikistan: MegaFon Life's send money, a plain phone field, as MegaFon publishes no prompts.
 - Armenia: Telcell Wallet's and MobiDram's send money, plain phone fields, as neither publishes prompts.
 - Azerbaijan: m10's and MPAY's send money, plain phone fields, as neither publishes prompts.
+- Lebanon: Whish Money's send money, in LBP and USD, a plain phone field, as Whish publishes no prompts.
 
 ## 0.3.0 (2026-12-19)
 

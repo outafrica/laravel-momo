@@ -2716,3 +2716,16 @@ The currency is AZN. Mobile numbers are 9 digits after the trunk 0, and numbers 
 - **m10:** the wallet of PashaPay LLC, licensed by the Central Bank of Azerbaijan. You register with your phone number only, and its transfers page says all you need is the recipient's phone number; a recipient with no wallet gets an SMS telling them how to claim the money. Both sides must pass KYC. Any line can hold one, so no number warns for its network. It publishes no prompts, and no PashaPay wallet is listed in another country, so send money is a plain phone field.
 - **MPAY:** the wallet of MPAY QSC. mpay.az did not answer when checked, so the source is MPAY's own App Store description: you register with your mobile number and send money by entering the recipient's phone number. It publishes no prompts, so send money is a plain phone field. Recheck against mpay.az.
 - **Left out:** both wallets' QR payments, which work by QR code rather than phone number; and banks' apps (Birbank, ABB mobile, Leobank).
+
+## Lebanon
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currencies are LBP and USD, which Whish holds both of. Mobile numbers are 7 digits when they start with 3 (written 03) and 8 digits in the 70s and 81 ranges; the trunk prefix is 0. Numbers can't move between networks. Google names Alfa and Touch, and gives 792 to no carrier.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Whish Money (`lb.whish`) | TecFrac | none | `send_money` | `phone` "Phone number" | none documented | [FAQ](https://www.whish.money/faq) | a plain phone field: the provider publishes no prompts |
+
+- **Whish Money:** the wallet of TecFrac, licensed by Banque du Liban under Resolution 19/21/22. Its FAQ says you send money instantly to any Whish account using only the receiver's mobile number, and that you can convert between LBP and USD in the app. You fill it with cash or a card, with no bank account needed. Whish isn't a telco's wallet, so no number warns for its network. It publishes no prompts, and no Whish wallet is listed in another country, so send money is a plain phone field.
+- **Left out:** OMT Pay, as OMT's pages describe wallet-to-wallet transfers but none says the recipient is found by phone number; Whish's and OMT's cash transfers, collected with a reference number, and their QR payments; and banks' apps.

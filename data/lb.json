@@ -1,0 +1,34 @@
+{
+    "country": "LB",
+    "services": [
+        {
+            "service": "lb.whish",
+            "name": "Whish Money",
+            "provider": "TecFrac",
+            "telcos": [],
+            "currencies": [
+                "LBP",
+                "USD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Whish FAQ: you can send money instantly to any Whish account using only the receiver's mobile number and receive money the same way. You can convert between LBP and USD through the Whish App.",
+                        "url": "https://www.whish.money/faq",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
