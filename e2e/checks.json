@@ -1210,5 +1210,18 @@
     {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "(01) 1234567", "valid": false, "complete": false, "can_complete": true, "formatted": "011234567", "why": "a landline"},
     {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "90004567", "valid": false, "complete": false, "can_complete": true, "formatted": "90004567", "why": "a digit short"},
     {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "9000456785", "valid": false, "complete": false, "can_complete": false, "formatted": "9000456785", "reason": "invalid_number", "why": "a digit too many"},
-    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "hk.alipayhk", "journey": "send_money", "field": "phone", "value": "4060 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+85240604567", "why": "a China Unicom number"},
+    {"service": "hk.alipayhk", "journey": "send_money", "field": "phone", "value": "4093 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+85240934567", "why": "a China Mobile number"},
+    {"service": "hk.alipayhk", "journey": "send_money", "field": "phone", "value": "4243 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+85242434567", "why": "a China Telecom Global Limited number"},
+    {"service": "hk.alipayhk", "journey": "send_money", "field": "phone", "value": "4410 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+85244104567", "why": "an HKT number"},
+    {"service": "hk.alipayhk", "journey": "send_money", "field": "phone", "value": "4420 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+85244204567", "why": "a Hutchison Telecom number"},
+    {"service": "hk.alipayhk", "journey": "send_money", "field": "phone", "value": "4607 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+85246074567", "why": "a Multibyte number"},
+    {"service": "hk.alipayhk", "journey": "send_money", "field": "phone", "value": "5549 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+85255494567", "why": "a mobile range Google names no carrier for"},
+    {"service": "hk.alipayhk", "journey": "send_money", "field": "phone", "value": "+852 4060 4567", "valid": true, "complete": true, "can_complete": true, "formatted": "+85240604567", "why": "a China Unicom number with the calling code"},
+    {"service": "hk.alipayhk", "journey": "send_money", "field": "phone", "value": "85240604567", "valid": true, "complete": true, "can_complete": true, "formatted": "+85240604567", "why": "a China Unicom number, the calling code without +"},
+    {"service": "hk.alipayhk", "journey": "send_money", "field": "phone", "value": "2123 4567", "valid": false, "complete": true, "can_complete": false, "formatted": "21234567", "reason": "invalid_number", "why": "a landline"},
+    {"service": "hk.alipayhk", "journey": "send_money", "field": "phone", "value": "4060456", "valid": false, "complete": false, "can_complete": true, "formatted": "4060456", "why": "a digit short"},
+    {"service": "hk.alipayhk", "journey": "send_money", "field": "phone", "value": "406045675", "valid": false, "complete": false, "can_complete": false, "formatted": "406045675", "reason": "invalid_number", "why": "a digit too many"},
+    {"service": "hk.alipayhk", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]

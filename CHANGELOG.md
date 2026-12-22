@@ -141,4 +141,5 @@ The first release, with Kenya.
 - Japan: PayPay's send money, a mobile number field open to every network, from PayPay's guide (Momo leaves out the PayPay ID).
 - Bahamas: Cash N Go's send money, a plain phone field open to every network, from its App Store listing.
 - Peru: Bim's send money, a plain phone field open to every network, as Bim publishes no prompts in its app.
+- Hong Kong: AlipayHK's send money, a phone field open to every network, from AlipayHK's transfer FAQ (Momo leaves out the account number and FPS).
 - The same answers in PHP, Rust and Go, held to shared cases and fuzz tested in all three.

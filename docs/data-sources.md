@@ -3056,3 +3056,16 @@ The currency is PEN. Mobile numbers are 9 digits after +51, with the trunk prefi
 
 - **Bim:** the wallet of Pagos Digitales Peruanos S.A., a separate company that Gentera (Compartamos Banco's group) bought in 2020. Its App Store listing says it works without going to a bank or having a bank account. Expansión (September 2026) says money is sent with the recipient's phone number, and RPP's 2016 guide gives the USSD steps (*838#, option 3, the recipient's mobile number, the amount, the PIN); the maintainer's rules accept it on that evidence. It works on every network, so no number warns. The app publishes no prompts, so send money is a plain phone field. Shops are paid mostly by QR, so there is no buy goods journey.
 - **Left out:** Yape (Banco de Crédito del Perú's app) and Plin (a bank rail).
+
+## Hong Kong
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is HKD. Mobile numbers are 8 digits after +852, with no trunk prefix, and numbers can move between networks. Google names China Unicom, China Mobile, China Telecom Global Limited, HKT, Hutchison Telecom and Multibyte among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| AlipayHK (`hk.alipayhk`) | Alipay Financial Services (HK) Limited | none | `send_money` | `phone` "Phone number" | none documented | [AlipayHK's transfer FAQ](https://www.alipayhk.com/en/faq-shoppers/transfer-and-remittance/) | the payee's phone number, from the FAQ; the account number is left out |
+
+- **AlipayHK:** the wallet of Alipay Financial Services (HK) Limited, which holds stored value facility licence SVF0004. Its transfer FAQ gives the steps: tap Transfer, select the payee or enter the phone number or AlipayHK account number, pick the transfer method, enter the amount, and confirm with the payment password. Momo takes the phone number for an instant transfer to another AlipayHK user; the FPS method is a bank rail and is left out. Any network's number works, so none warns. Shops are paid by QR, so there is no buy goods journey.
+- **Left out:** PayMe (HSBC's product); WeChat Pay HK, whose local transfers run over FPS; Octopus Wallet, whose transfer page couldn't be read.
