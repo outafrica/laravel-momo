@@ -2701,3 +2701,18 @@ The currency is AMD. Mobile numbers are 8 digits after the trunk 0, and numbers 
 - **Telcell Wallet:** Tel-Cell's wallet. You sign up with your phone number and an SMS code, with no bank needed, and Telcell's transfer page says money sent to a +374 phone number arrives in the wallet. The recipient's wallet must be verified, as wallets in guest status are turned down. Any +374 line can hold one, so no number warns for its network. Telcell publishes no prompts, and no Telcell wallet is listed in another country, so send money is a plain phone field.
 - **MobiDram:** the wallet of MobiDram CJSC, VivaCell-MTS's company. Its FAQ says the phone number or e-mail address you register with becomes your Account ID, and that people who are not VivaCell-MTS subscribers can use every service; Premium clients send money between accounts. It publishes no prompts, so send money is a plain phone field.
 - **Left out:** Idram, as its site offers transfers only to another Idram ID, a 9-digit wallet number, and no page says a wallet can be found by phone number; and banks' phone transfers (IDBank, Evocabank, Unibank, VTB Armenia, Ameriabank).
+
+## Azerbaijan
+
+**Status:** approved by the maintainer on 2026-12-22. The sources were read on 2026-12-22.
+
+The currency is AZN. Mobile numbers are 9 digits after the trunk 0, and numbers can move between networks. Google names Azercell, Bakcell, Nar Mobile, Aztelekom, FONEX and Naxtel.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| m10 (`az.m10`) | PashaPay | none | `send_money` | `phone` "Phone number" | none documented | [m10](https://m10.az/en/transfers) | a plain phone field: the provider publishes no prompts |
+| MPAY (`az.mpay`) | MPAY | none | `send_money` | `phone` "Phone number" | none documented | [MPAY](https://apps.apple.com/az/app/mpay-e-wallet/id6450408051) | a plain phone field: the provider publishes no prompts |
+
+- **m10:** the wallet of PashaPay LLC, licensed by the Central Bank of Azerbaijan. You register with your phone number only, and its transfers page says all you need is the recipient's phone number; a recipient with no wallet gets an SMS telling them how to claim the money. Both sides must pass KYC. Any line can hold one, so no number warns for its network. It publishes no prompts, and no PashaPay wallet is listed in another country, so send money is a plain phone field.
+- **MPAY:** the wallet of MPAY QSC. mpay.az did not answer when checked, so the source is MPAY's own App Store description: you register with your mobile number and send money by entering the recipient's phone number. It publishes no prompts, so send money is a plain phone field. Recheck against mpay.az.
+- **Left out:** both wallets' QR payments, which work by QR code rather than phone number; and banks' apps (Birbank, ABB mobile, Leobank).
