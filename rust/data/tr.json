@@ -1,0 +1,33 @@
+{
+    "country": "TR",
+    "services": [
+        {
+            "service": "tr.paycell",
+            "name": "Paycell",
+            "provider": "Turkcell Ödeme ve Elektronik Para Hizmetleri",
+            "telcos": [],
+            "currencies": [
+                "TRY"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Paycell: Para Transferi page (choose Para Gönder, then type the number of the person you are sending to or pick them from contacts) and its FAQ (you can send to anyone; the recipient need not hold a Paycell card and has 24 hours to sign up with their phone number).",
+                        "url": "https://www.paycell.com.tr/para-transferi",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
