@@ -2648,3 +2648,15 @@ The currency is YER. Mobile numbers are 0 then 9 digits: Google names Yemen Mobi
 | ONE Cash (`ye.one_cash`) | National Electronic Wallet Company | none | `send_money` | `phone` "Phone number" | none documented | [Services guide](https://onecashye.com/services-guide/) | the provider's own services guide and FAQ, in Arabic |
 
 - **ONE Cash:** its services guide says to choose Transfer money, then ONE Cash customer, then enter the recipient's details and the amount. It does not name the detail in one step: the field comes from its FAQ, where you register by entering your phone number, your account is on your phone number, and you are told to check the number sent to before sending. Sign-up takes any phone number and top-ups cover all networks, so no number warns for its network.
+
+## Kazakhstan
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is KZT. Mobile numbers are 8 then 10 digits; Kazakhstan shares the +7 calling code with Russia, so a Russian number is not Kazakh. Google names Kcell/Activ, Beeline and T2, and lists number portability.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Qplus (`kz.qplus`) | QIWI Kazakhstan | none | `send_money` | `phone` "Phone number" | none documented | [FAQ](https://qiwi.kz/Support/Faq) | the provider's own FAQ, in Russian |
+
+- **Qplus:** the QIWI wallet in Kazakhstan, run by the payment organisation QIWI Kazakhstan (the group renamed itself NanduQ in 2025). Its FAQ says to choose Payments and transfers, then To Qplus (transfers between wallets), then enter the recipient's phone number, pay from Qplus and enter the amount. No page ties it to one network, and numbers are portable, so no number warns for its network.
