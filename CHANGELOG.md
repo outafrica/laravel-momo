@@ -2,7 +2,7 @@
 
 Every release is listed here, newest first.
 
-## Unreleased
+## 0.4.0 (2026-12-22)
 
 - Needs laravel-country-utils 0.5.1 in PHP, Go and Rust, so all three answer from Google's phone data 9.0.46, and Rust reads a number typed with its country's calling code but no `+` as PHP and Go do.
 - Fixed: a number of another country that shares the calling code, such as a Russian number for a Kazakh service (both +7), is `invalid_number`. It was valid, with the warning `unknown_prefix`.
