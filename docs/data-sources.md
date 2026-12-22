@@ -2442,3 +2442,28 @@ The currency is PHP. Mobile numbers are 0 followed by 10 digits, starting 9 or 8
 - Banana Pay and eMango: nothing current was found.
 - InstaPay and PESONet: bank systems.
 - Paying shops: done with QR Ph codes; no shop code to type was found.
+
+## Singapore
+
+**Status:** all four approved by the maintainer on 2026-12-22. The sources were read on 2026-12-22.
+
+The currency is SGD. Mobile numbers have 8 digits and start 8 or 9, with no trunk 0. So a number a digit short is unfinished, and one with a digit too many is an error. Numbers can be moved between networks, so the network Google names is the one that first had the number. No page found ties a wallet to one network, so no number gets a warning for its network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| GrabPay (`sg.grabpay`) | GPay Network (S) | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://help.grab.com/passenger/en-sg/360029791152) | the provider's own help page |
+| ShopeePay (`sg.shopeepay`) | ShopeePay Singapore | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://help.shopee.sg/portal/4/article/76714) | the provider's own help page |
+| Dash (`sg.dash`) | Western Union | none | `send_money` | `phone` "Phone number" | none documented | [Transfer Locally](https://dash.com.sg/transfer) | the provider's own page |
+| DBS PayLah! (`sg.paylah`) | DBS Bank | none | `send_money` | `phone` "Phone number" | none documented | [Guide](https://www.dbs.com.sg/personal/support/bank-ssb-paylah-transfer-funds.html) | the provider's own guide |
+
+- **GrabPay:** Finance, Transfer, Another GrabPay Wallet, then the recipient's mobile number and the amount. Only verified users with a Grab PIN can transfer.
+- **ShopeePay:** Me, ShopeePay, Transfer, then a mobile number or Shopee username, the amount and an optional description. This field takes the phone number only.
+- **Dash:** Transfer Locally, then a contact or the recipient's mobile number and the amount. Dash, formerly Singtel's, is now part of the Western Union group.
+- **DBS PayLah!:** run by DBS Bank, but open to anyone. Pay, then under Mobile the recipient's number, the amount and an optional message. To a number without PayLah!, the money goes to the PayNow-linked bank account; the number typed is the same.
+
+### Not included
+
+- PayNow: a bank system.
+- YouTrip, Atome, FavePay, ShopBack Pay and the NETS app: no transfer to a person by phone number was found.
+- Revolut and Wise: app accounts, like Venmo, which are left out.
+- Paying shops: done with SGQR and PayNow QR codes; no shop code to type was found.
