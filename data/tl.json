@@ -1,0 +1,33 @@
+{
+    "country": "TL",
+    "services": [
+        {
+            "service": "tl.mosan",
+            "name": "Mosan",
+            "provider": "Telemor Fintech",
+            "telcos": [],
+            "currencies": [
+                "USD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Mosan: page on transferring money (open the app, TRANSFER, the receiver's phone number and the amount, then confirm). Also by USSD *111#.",
+                        "url": "https://mosan.telemor.tl/services/transfer",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

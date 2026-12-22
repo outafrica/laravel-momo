@@ -76,6 +76,7 @@ Every release is listed here, newest first.
 - Singapore: GrabPay's, ShopeePay's, Dash's and DBS PayLah!'s send money.
 - Thailand: TrueMoney Wallet's and ShopeePay's send money.
 - Viet Nam: MoMo's, Viettel Money's, Zalopay's and ShopeePay's send money.
+- Timor-Leste: Mosan's send money.
 
 ## 0.3.0 (2026-12-19)
 
