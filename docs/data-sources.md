@@ -2514,3 +2514,20 @@ The currency is VND. Mobile numbers are 0 followed by 9 digits. Google names Vie
 - VNPT Money: vnptpay.vn rejected the request; search results say its Mobile Money sends only to VinaPhone numbers.
 - MobiFone Pay: no page of its own describing transfers was found.
 - VietQR and the banks' apps: bank systems.
+
+## Timor-Leste
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is USD. Mobile numbers are 8 digits starting 72 to 78, with no leading 0. Google names Timor Telecom, Telkomcel and Viettel (Telemor brand) as the networks. Numbers can be moved between networks, so the network Google names is the one that first had the number. No page found ties Mosan to Telemor numbers only, so no number gets a warning for its network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Mosan (`tl.mosan`) | Telemor Fintech | none | `send_money` | `phone` "Phone number" | none documented | [Service page](https://mosan.telemor.tl/services/transfer) | the provider's own page, in English |
+
+- **Mosan:** open the app, TRANSFER, then the receiver's phone number and the amount, then confirm. Accounts are opened through Telemor agents; no bank account is needed.
+
+### Not included
+
+- T·PAY (Telkomcel): any Timor-Leste number can register, and premium accounts can transfer between accounts, but no page of its own shows what identifies the recipient.
+- The banks' apps, and the central bank's Ti-FAST and TuQR: bank systems.
