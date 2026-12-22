@@ -2812,3 +2812,16 @@ The currency is HTG. Mobile numbers are 8 digits after +509, with no trunk prefi
 - **Natcash:** Natcom's wallet. Its App Store listing says you can transfer money to any Natcom customer in Haiti; Western Union's Haiti page says a Natcash transfer needs the wallet's mobile number, and the maintainer approved it on that evidence. A Digicel number warns. Shops are paid by QR, so there is no buy goods journey.
 - **Both:** neither publishes prompts, and neither is listed in another country, so send money is a plain phone field.
 - **Left out:** Lajancash (Haitipay), which wasn't found; UniMobile (Unibank's app) and Payiti, an app that pays into MonCash and Natcash.
+
+## Belize
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is BZD. Mobile numbers are 7 digits after +501, with no trunk prefix, and numbers can't move between networks. Google names Belize Telemedia Ltd (Digi) and Speednet (Smart); it names no network for 657 to 659.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| DigiWallet (`bz.digiwallet`) | Belize Telemedia Limited | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/bz/app/digiwallet-bz/id1612144453) | a plain phone field: the provider publishes no prompts |
+
+- **DigiWallet:** the wallet of Belize Telemedia Limited (Digi). Its App Store listing says you send money locally to other registered DigiWallet customers, and that you register with an active DigiCell or Smart number, so it takes both networks and no number warns. The listing doesn't say outright that the recipient is found by phone number; the maintainer approved it on this evidence. It publishes no prompts and isn't listed in another country, so send money is a plain phone field. Merchants are paid by QR, so there is no buy goods journey.
+- **Left out:** E-Kyash, whose recipient is picked from the phone's address book, because The Belize Bank Limited sells it as its own app; HeritagePay, backed by Heritage Bank Limited.

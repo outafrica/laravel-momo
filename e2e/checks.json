@@ -1004,5 +1004,14 @@
     {"service": "ht.natcash", "journey": "send_money", "field": "phone", "value": "2912 3456", "valid": false, "complete": true, "can_complete": false, "formatted": "29123456", "reason": "invalid_number", "why": "a landline"},
     {"service": "ht.natcash", "journey": "send_money", "field": "phone", "value": "9612 3456", "valid": false, "complete": true, "can_complete": false, "formatted": "96123456", "reason": "invalid_number", "why": "a VoIP number"},
     {"service": "ht.natcash", "journey": "send_money", "field": "phone", "value": "3312 345", "valid": false, "complete": false, "can_complete": true, "formatted": "3312345", "why": "a digit short"},
-    {"service": "ht.natcash", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "ht.natcash", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "bz.digiwallet", "journey": "send_money", "field": "phone", "value": "600 1234", "valid": true, "complete": true, "can_complete": true, "formatted": "+5016001234", "why": "a Digi number"},
+    {"service": "bz.digiwallet", "journey": "send_money", "field": "phone", "value": "650 1234", "valid": true, "complete": true, "can_complete": true, "formatted": "+5016501234", "why": "a Smart number; DigiWallet takes DigiCell and Smart numbers, so no warning"},
+    {"service": "bz.digiwallet", "journey": "send_money", "field": "phone", "value": "+501 610 1234", "valid": true, "complete": true, "can_complete": true, "formatted": "+5016101234", "why": "a Digi number with the calling code"},
+    {"service": "bz.digiwallet", "journey": "send_money", "field": "phone", "value": "5016601234", "valid": true, "complete": true, "can_complete": true, "formatted": "+5016601234", "why": "a Smart number, the calling code without +"},
+    {"service": "bz.digiwallet", "journey": "send_money", "field": "phone", "value": "657 1234", "valid": true, "complete": true, "can_complete": true, "formatted": "+5016571234", "why": "a mobile range Google names no network for, so no warning"},
+    {"service": "bz.digiwallet", "journey": "send_money", "field": "phone", "value": "222 1234", "valid": false, "complete": true, "can_complete": false, "formatted": "2221234", "reason": "invalid_number", "why": "a landline"},
+    {"service": "bz.digiwallet", "journey": "send_money", "field": "phone", "value": "600 123", "valid": false, "complete": false, "can_complete": true, "formatted": "600123", "why": "a digit short"},
+    {"service": "bz.digiwallet", "journey": "send_money", "field": "phone", "value": "600 12345", "valid": false, "complete": false, "can_complete": false, "formatted": "60012345", "reason": "invalid_number", "why": "a digit too many"},
+    {"service": "bz.digiwallet", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]
