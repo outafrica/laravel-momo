@@ -1,0 +1,61 @@
+{
+    "country": "AE",
+    "services": [
+        {
+            "service": "ae.etisalat_money",
+            "name": "etisalat money",
+            "provider": "Digital Financial Services",
+            "telcos": [],
+            "currencies": [
+                "AED"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "etisalat money (formerly e& money and eWallet): Send money page (choose To mobile number, pick the receiver from contacts or enter the phone number manually, then the amount; send to any UAE mobile number; the receiver need not be a user and must register within 7 days).",
+                        "url": "https://www.eandmoney.com/en/services/send-money.html",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ae.du_pay",
+            "name": "du Pay",
+            "provider": "du Pay",
+            "telcos": [],
+            "currencies": [
+                "AED"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "du Pay: help article (select Send to UAE Mobile Number, enter the number of the person you wish to send money to, the amount, then PIN or Face ID) and What can I do with du Pay (send money to any mobile number in UAE).",
+                        "url": "https://dupay.ae/en/help/articles/how-can-i-transfer-money-to-a-friend-s-du-pay-wallet",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -2618,3 +2618,21 @@ The currency is TRY. Mobile numbers are 0 then 10 digits starting 5. Google name
 | Paycell (`tr.paycell`) | Turkcell Ödeme ve Elektronik Para Hizmetleri | none | `send_money` | `phone` "Phone number" | none documented | [Para Transferi](https://www.paycell.com.tr/para-transferi) | the provider's own page, in Turkish |
 
 - **Paycell:** Paycell's Para Transferi page says to choose Para Gönder and type the number of the person you are sending to, or pick them from contacts. Its FAQ says you can send to anyone: the recipient need not hold a Paycell card, and has 24 hours to sign up with their phone number before the money returns. No page ties Paycell to Turkcell lines, and numbers are portable, so no number warns for its network.
+
+## United Arab Emirates
+
+**Status:** approved by the maintainer on 2026-12-22. The sources were read on 2026-12-22.
+
+The currency is AED. Mobile numbers are 0 then 9 digits: Google names Etisalat (50, 54, 56), du (52, 55, 58) and Virgin Mobile (53), and lists no number portability.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| etisalat money (`ae.etisalat_money`) | Digital Financial Services | none | `send_money` | `phone` "Mobile number" | none documented | [Send money](https://www.eandmoney.com/en/services/send-money.html) | the provider's own page, in English |
+| du Pay (`ae.du_pay`) | du Pay | none | `send_money` | `phone` "Mobile number" | none documented | [Help article](https://dupay.ae/en/help/articles/how-can-i-transfer-money-to-a-friend-s-du-pay-wallet) | the provider's own page, in English |
+
+- **etisalat money:** formerly e& money, and before that eWallet. Its send money page says to choose To mobile number, pick the receiver from contacts or enter the phone number manually, then the amount. It sends to any UAE mobile number; a receiver who is not a user must register within 7 days or the money is refunded. So no number warns for its network.
+- **du Pay:** its help article says to select Send to UAE Mobile Number, enter the number of the person you wish to send money to, the amount, then your PIN or Face ID. Another help article says it sends money to any mobile number in the UAE, so no number warns for its network.
+
+### Not included
+
+- NOW Money: its help page covers payroll, card top-ups and transfers abroad, but no transfer to a phone number in the UAE.
