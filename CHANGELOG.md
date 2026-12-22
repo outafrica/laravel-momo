@@ -4,6 +4,8 @@ Every release is listed here, newest first.
 
 ## Unreleased
 
+- Fixed: a number of another country that shares the calling code, such as a Russian number for a Kazakh service (both +7), is `invalid_number`. It was valid, with the warning `unknown_prefix`.
+- Fixed: a number with the warning `unknown_prefix` drops a trunk prefix other than 0 in E.164, such as Kazakhstan's 8.
 - Fixed: a half-typed phone number is no longer valid with the warning `unknown_prefix` in countries whose mobile numbers have several lengths, such as DR Congo, Gabon, Liberia and Somalia. It isn't complete yet instead.
 - Fixed: a number with the warning `unknown_prefix` keeps its first 0 in E.164 where that 0 is part of the number, as in Benin and Côte d'Ivoire.
 - Rwanda: MTN MoMo and Airtel Money, send money and Buy Goods. Neither provider publishes the prompts for sending money in Rwanda, so those fields are the same provider's in Uganda; each journey's source is the Rwandan page that shows the service works.

@@ -2,18 +2,21 @@
 
 namespace Outafrica\Momo\Tests;
 
+use libphonenumber\PhoneNumberUtil;
 use Outafrica\Momo\Answer;
 use Outafrica\Momo\Characters;
 use Outafrica\Momo\Field;
 use Outafrica\Momo\Journey;
 use Outafrica\Momo\Kind;
 use Outafrica\Momo\Lookup;
+use Outafrica\Momo\Momo;
 use Outafrica\Momo\PaymentOption;
 use Outafrica\Momo\Reason;
 use Outafrica\Momo\Scope;
 use Outafrica\Momo\Source;
 use Outafrica\Momo\Warning;
 use PHPUnit\Framework\Attributes\Test;
+use ReflectionClassConstant;
 
 /**
  * e2e/codes.json, which Rust and Go must match too.
@@ -39,6 +42,26 @@ class SharedCodesTest extends TestCase
         $this->assertSame($this->codes['lookups'], array_column(Lookup::cases(), 'value'));
         $this->assertSame($this->codes['reasons'], array_column(Reason::cases(), 'value'));
         $this->assertSame($this->codes['warnings'], array_column(Warning::cases(), 'value'));
+    }
+
+    #[Test]
+    public function its_trunk_prefixes_are_googles(): void
+    {
+        $util = PhoneNumberUtil::getInstance();
+        $google = [];
+        foreach ($util->getSupportedRegions() as $region) {
+            $prefix = (string) $util->getMetadataForRegion($region)?->getNationalPrefix();
+            // The +1 countries' 1 is their calling code too.
+            if ($prefix !== '' && $prefix !== '0' && $prefix !== (string) $util->getCountryCodeForRegion($region)) {
+                $google[] = "{$region} {$prefix}";
+            }
+        }
+        sort($google);
+        /** @var array<string, string> $ours */
+        $ours = (new ReflectionClassConstant(Momo::class, 'TRUNK_PREFIXES'))->getValue();
+
+        $this->assertSame($google, $this->codes['trunk_prefixes']);
+        $this->assertSame($google, array_map(fn (string $country, string $prefix) => "{$country} {$prefix}", array_keys($ours), $ours));
     }
 
     #[Test]

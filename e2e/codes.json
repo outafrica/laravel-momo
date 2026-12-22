@@ -32,5 +32,6 @@
     "characters": ["digits", "letters_digits", "any"],
     "lookups": ["name_check"],
     "reasons": ["empty", "bad_characters", "bad_length", "bad_format", "bad_check_digits", "invalid_number"],
+    "trunk_prefixes": ["BY 8", "HU 06", "KZ 8", "MH 1", "RU 8", "TM 8"],
     "warnings": ["other_telco", "unknown_prefix"]
 }

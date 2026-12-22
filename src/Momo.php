@@ -22,6 +22,12 @@ class Momo
     /** The longest national number in Google's phone data. */
     private const MAX_PHONE_DIGITS = 17;
 
+    /**
+     * The trunk prefixes that aren't 0, from Google's data: e2e/codes.json has the list. The +1
+     * countries' 1 is their calling code too, so they are left out.
+     */
+    private const TRUNK_PREFIXES = ['BY' => '8', 'HU' => '06', 'KZ' => '8', 'MH' => '1', 'RU' => '8', 'TM' => '8'];
+
     private readonly Countries $countries;
 
     private readonly Phone $phone;
@@ -276,6 +282,12 @@ class Momo
         if ($this->canGrow($formatted, $country)) {
             return self::answer($answer, false, false, true, $cleaned);
         }
+        // Countries can share a calling code, as Kazakhstan and Russia share +7: a number Google
+        // gives to the other one is not a new range of this one. A half-typed one stays half-typed.
+        $owner = $this->phone->countryOf($formatted);
+        if ($owner !== null && $owner !== $country) {
+            return self::answer($answer, false, false, false, $cleaned, Reason::InvalidNumber);
+        }
 
         return self::answer($answer, true, true, true, $formatted, null, [Warning::UnknownPrefix]);
     }
@@ -380,16 +392,19 @@ class Momo
 
     /**
      * A number of mobile length that Google's data doesn't know, in E.164: the national number is
-     * what follows the calling code or the trunk 0. In countries such as Côte d'Ivoire the leading
-     * 0 is part of the number: without it, what is left hasn't the length of a mobile number.
+     * what follows the calling code or the trunk prefix, mostly 0 but 8 in Kazakhstan. In countries
+     * such as Côte d'Ivoire the leading 0 is part of the number: without it, what is left hasn't the
+     * length of a mobile number.
      */
     private function e164(string $cleaned, string $code, string $country): string
     {
         if ($cleaned[0] === '+') {
             return $cleaned;
         }
-        if ($cleaned[0] === '0' && $this->hasMobileLength('+'.$code.substr($cleaned, 1), $country)) {
-            return '+'.$code.substr($cleaned, 1);
+        $trunk = self::TRUNK_PREFIXES[$country] ?? '0';
+        $national = substr($cleaned, strlen($trunk));
+        if (str_starts_with($cleaned, $trunk) && $this->hasMobileLength('+'.$code.$national, $country)) {
+            return '+'.$code.$national;
         }
         $rest = substr($cleaned, strlen($code));
         if (str_starts_with($cleaned, $code) && $rest !== '' && $this->hasMobileLength('+'.$code.$rest, $country)) {
