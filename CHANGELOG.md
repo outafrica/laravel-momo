@@ -124,4 +124,5 @@ The first release, with Kenya.
 - `stale()`, and `php artisan momo:report` in Laravel, list data entries not checked against their source for over a year.
 - Laravel: the `Momo` facade, and the validation rule `momo:<service>,<journey>,<field>`, also as `Rules\Field`.
 - Kenya's data: M-PESA, Airtel Money and T-Kash, each journey with the provider's own source.
+- Bolivia: Tigo Money's send money, a plain phone field open to every network, as Tigo publishes no prompts.
 - The same answers in PHP, Rust and Go, held to shared cases and fuzz tested in all three.

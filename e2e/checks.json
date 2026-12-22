@@ -1023,5 +1023,15 @@
     {"service": "hn.tengo", "journey": "send_money", "field": "phone", "value": "2232 1234", "valid": false, "complete": true, "can_complete": false, "formatted": "22321234", "reason": "invalid_number", "why": "a landline"},
     {"service": "hn.tengo", "journey": "send_money", "field": "phone", "value": "9012 345", "valid": false, "complete": false, "can_complete": true, "formatted": "9012345", "why": "a digit short"},
     {"service": "hn.tengo", "journey": "send_money", "field": "phone", "value": "9012 34567", "valid": false, "complete": false, "can_complete": false, "formatted": "901234567", "reason": "invalid_number", "why": "a digit too many"},
-    {"service": "hn.tengo", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "hn.tengo", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "57004567", "valid": true, "complete": true, "can_complete": true, "formatted": "+59157004567", "why": "an Entel number"},
+    {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "60004567", "valid": true, "complete": true, "can_complete": true, "formatted": "+59160004567", "why": "a Nuevatel number"},
+    {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "62004567", "valid": true, "complete": true, "can_complete": true, "formatted": "+59162004567", "why": "a Tigo number"},
+    {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "66004567", "valid": true, "complete": true, "can_complete": true, "formatted": "+59166004567", "why": "a mobile range Google names no carrier for"},
+    {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "+591 57004567", "valid": true, "complete": true, "can_complete": true, "formatted": "+59157004567", "why": "an Entel number with the calling code"},
+    {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "59157004567", "valid": true, "complete": true, "can_complete": true, "formatted": "+59157004567", "why": "an Entel number, the calling code without +"},
+    {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "2 2123456", "valid": false, "complete": true, "can_complete": false, "formatted": "22123456", "reason": "invalid_number", "why": "a landline"},
+    {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "5700456", "valid": false, "complete": false, "can_complete": true, "formatted": "5700456", "why": "a digit short"},
+    {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "570045675", "valid": false, "complete": false, "can_complete": false, "formatted": "570045675", "reason": "invalid_number", "why": "a digit too many"},
+    {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]
