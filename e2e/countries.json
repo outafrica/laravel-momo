@@ -1,5 +1,5 @@
 [
-    {"journey": "send_money", "countries": ["AE", "AF", "AM", "AO", "BD", "BF", "BI", "BJ", "BN", "BT", "BW", "CD", "CF", "CG", "CI", "CM", "DJ", "DZ", "EG", "ER", "ET", "GA", "GH", "GM", "GN", "GQ", "GW", "ID", "IN", "IQ", "IR", "JO", "KE", "KG", "KH", "KM", "KZ", "LA", "LK", "LR", "LS", "LY", "MA", "MG", "ML", "MM", "MR", "MU", "MV", "MY", "MZ", "NA", "NE", "NG", "NP", "PH", "PK", "QA", "RW", "SC", "SD", "SG", "SL", "SN", "SO", "SS", "ST", "SZ", "TD", "TH", "TJ", "TL", "TN", "TR", "TZ", "UG", "VN", "YE", "ZA", "ZM", "ZW"]},
+    {"journey": "send_money", "countries": ["AE", "AF", "AM", "AO", "AZ", "BD", "BF", "BI", "BJ", "BN", "BT", "BW", "CD", "CF", "CG", "CI", "CM", "DJ", "DZ", "EG", "ER", "ET", "GA", "GH", "GM", "GN", "GQ", "GW", "ID", "IN", "IQ", "IR", "JO", "KE", "KG", "KH", "KM", "KZ", "LA", "LK", "LR", "LS", "LY", "MA", "MG", "ML", "MM", "MR", "MU", "MV", "MY", "MZ", "NA", "NE", "NG", "NP", "PH", "PK", "QA", "RW", "SC", "SD", "SG", "SL", "SN", "SO", "SS", "ST", "SZ", "TD", "TH", "TJ", "TL", "TN", "TR", "TZ", "UG", "VN", "YE", "ZA", "ZM", "ZW"]},
     {"journey": "top_up", "countries": ["KE"], "why": "only Kenya has a provider that documents top up"},
     {"journey": "pay_business_phone", "countries": ["KE"]},
     {"journey": "pay_bill", "countries": ["ET", "KE", "LK", "SO", "TZ", "UG"]},

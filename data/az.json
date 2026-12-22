@@ -1,0 +1,61 @@
+{
+    "country": "AZ",
+    "services": [
+        {
+            "service": "az.m10",
+            "name": "m10",
+            "provider": "PashaPay",
+            "telcos": [],
+            "currencies": [
+                "AZN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "m10: instant transfers between wallets by phone number; all you need is the recipient's phone number, and the app shows the recipient's initials before you send. A recipient with no m10 wallet gets an SMS with instructions to register and claim the transfer. You must complete KYC to send, receive or request money.",
+                        "url": "https://m10.az/en/transfers",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "az.mpay",
+            "name": "MPAY",
+            "provider": "MPAY",
+            "telcos": [],
+            "currencies": [
+                "AZN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MPAY's App Store description (provider MPAY QSC): you register with your mobile phone number, and you transfer money to the MPAY accounts of family members, friends or any user by simply entering their phone numbers. mpay.az did not answer when checked.",
+                        "url": "https://apps.apple.com/az/app/mpay-e-wallet/id6450408051",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
