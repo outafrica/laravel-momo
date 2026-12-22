@@ -370,6 +370,11 @@ func checkPhone(base Answer, country string, telcos []string, cleaned string) An
 	if canGrow(formatted, country) {
 		return answer(base, false, false, true, cleaned)
 	}
+	// Countries can share a calling code, as Kazakhstan and Russia share +7: a number Google gives
+	// to the other one is not a new range of this one. A half-typed one stays half-typed.
+	if owner := countryutils.CountryOfPhone(formatted); owner != "" && owner != country {
+		return answer(base, false, false, false, cleaned, ReasonInvalidNumber)
+	}
 	return answer(base, true, true, true, formatted, WarningUnknownPrefix)
 }
 
@@ -444,15 +449,24 @@ func canGrow(cleaned, country string) bool {
 	return false
 }
 
+// trunkPrefixes are the trunk prefixes that aren't 0, from Google's data: e2e/codes.json has the
+// list. The +1 countries' 1 is their calling code too, so they are left out.
+var trunkPrefixes = map[string]string{"BY": "8", "HU": "06", "KZ": "8", "MH": "1", "RU": "8", "TM": "8"}
+
 // e164 writes a number of mobile length that Google's data doesn't know in E.164: the national
 // number is what follows the calling code or the trunk 0. In countries such as Côte d'Ivoire the
 // leading 0 is part of the number: without it, what is left hasn't the length of a mobile number.
+// The trunk prefix is mostly 0, but 8 in Kazakhstan.
 func e164(cleaned, code, country string) string {
-	switch {
-	case strings.HasPrefix(cleaned, "+"):
+	if strings.HasPrefix(cleaned, "+") {
 		return cleaned
-	case strings.HasPrefix(cleaned, "0") && hasMobileLength("+"+code+cleaned[1:], country):
-		return "+" + code + cleaned[1:]
+	}
+	trunk, ok := trunkPrefixes[country]
+	if !ok {
+		trunk = "0"
+	}
+	if national, ok := strings.CutPrefix(cleaned, trunk); ok && hasMobileLength("+"+code+national, country) {
+		return "+" + code + national
 	}
 	if rest, ok := strings.CutPrefix(cleaned, code); ok && rest != "" && hasMobileLength("+"+code+rest, country) {
 		return "+" + cleaned

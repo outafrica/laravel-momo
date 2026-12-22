@@ -95,6 +95,11 @@ pub(crate) const FILES: &[&str] = &[
 /// The longest national number in Google's phone data.
 const MAX_PHONE_DIGITS: usize = 17;
 
+/// The trunk prefixes that aren't 0, from Google's data: e2e/codes.json has the list. The +1
+/// countries' 1 is their calling code too, so they are left out.
+const TRUNK_PREFIXES: [(&str, &str); 6] =
+    [("BY", "8"), ("HU", "06"), ("KZ", "8"), ("MH", "1"), ("RU", "8"), ("TM", "8")];
+
 /// A programming mistake: an unknown country, currency, journey, service or field, or a day that
 /// isn't a date.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -453,6 +458,11 @@ fn check_phone(base: Answer, country: &str, telcos: &[String], cleaned: String) 
     if can_grow(&formatted, country) {
         return answer(base, false, false, true, cleaned, None, None);
     }
+    // Countries can share a calling code, as Kazakhstan and Russia share +7: a number Google gives
+    // to the other one is not a new range of this one. A half-typed one stays half-typed.
+    if phone::country_of(&formatted).is_some_and(|owner| owner != country) {
+        return answer(base, false, false, false, cleaned, Some(Reason::InvalidNumber), None);
+    }
     answer(base, true, true, true, formatted, None, Some(Warning::UnknownPrefix))
 }
 
@@ -536,7 +546,8 @@ fn e164(cleaned: &str, code: &str, country: &str) -> String {
     if cleaned.starts_with('+') {
         return cleaned.to_owned();
     }
-    if let Some(rest) = cleaned.strip_prefix('0')
+    let trunk = TRUNK_PREFIXES.iter().find(|(place, _)| *place == country).map_or("0", |(_, prefix)| *prefix);
+    if let Some(rest) = cleaned.strip_prefix(trunk)
         && has_mobile_length(&format!("+{code}{rest}"), country)
     {
         return format!("+{code}{rest}");
@@ -567,4 +578,21 @@ fn check_other(base: Answer, field: &Field, cleaned: String) -> Answer {
         return answer(base, false, false, true, cleaned, None, None);
     }
     answer(base, true, true, true, cleaned, None, None)
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::HashMap;
+
+    #[test]
+    fn its_trunk_prefixes_are_the_shared_ones() {
+        // The published crate has no e2e folder.
+        let Ok(text) = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../e2e/codes.json")) else {
+            return;
+        };
+        let codes: HashMap<String, Vec<String>> = serde_json::from_str(&text).expect("codes.json");
+        let ours: Vec<String> =
+            super::TRUNK_PREFIXES.iter().map(|(place, prefix)| format!("{place} {prefix}")).collect();
+        assert_eq!(ours, codes["trunk_prefixes"]);
+    }
 }

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"reflect"
+	"sort"
 	"testing"
 )
 
@@ -40,6 +41,14 @@ func TestItKnowsExactlyTheSharedCodes(t *testing.T) {
 		"lookups":    asStrings(Lookups),
 		"reasons":    asStrings(Reasons),
 		"warnings":   asStrings(Warnings),
+		"trunk_prefixes": func() []string {
+			var out []string
+			for country, prefix := range trunkPrefixes {
+				out = append(out, country+" "+prefix)
+			}
+			sort.Strings(out)
+			return out
+		}(),
 	} {
 		if !reflect.DeepEqual(got, want[name]) {
 			t.Errorf("%s: %v, want %v", name, got, want[name])
