@@ -1,0 +1,33 @@
+{
+    "country": "HK",
+    "services": [
+        {
+            "service": "hk.alipayhk",
+            "name": "AlipayHK",
+            "provider": "Alipay Financial Services (HK) Limited",
+            "telcos": [],
+            "currencies": [
+                "HKD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "AlipayHK's transfer FAQ: tap Transfer, select the payee or enter the phone number or AlipayHK account number, select the transfer method, enter and confirm the amount, and enter the payment password.",
+                        "url": "https://www.alipayhk.com/en/faq-shoppers/transfer-and-remittance/",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

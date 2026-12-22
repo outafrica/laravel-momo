@@ -124,4 +124,22 @@ The first release, with Kenya.
 - `stale()`, and `php artisan momo:report` in Laravel, list data entries not checked against their source for over a year.
 - Laravel: the `Momo` facade, and the validation rule `momo:<service>,<journey>,<field>`, also as `Rules\Field`.
 - Kenya's data: M-PESA, Airtel Money and T-Kash, each journey with the provider's own source.
+- Bolivia: Tigo Money's send money, a plain phone field open to every network, as Tigo publishes no prompts.
+- Guyana: MMG's send money, a plain phone field open to every network, from MMG's steps.
+- Paraguay: Tigo Money's send money, a plain phone field open to every network, as Tigo publishes no prompts.
+- Fiji: MyCash (Digicel) and M-PAiSA (Vodafone) send money, plain phone fields; MyCash warns for other networks' numbers, while M-PAiSA sends to any network.
+- Solomon Islands: M-SELEN's send money, a plain phone field open to every network, as Our Telekom publishes no prompts.
+- Vanuatu: MyCash's send money, a plain phone field that warns for other networks' numbers, on Digicel Fiji's journey.
+- Cook Islands: E-Moni's send money, a phone field labelled from Vodafone's steps that warns for other networks' numbers.
+- Samoa: MyCash's send money, a plain phone field that warns for other networks' numbers, on Digicel Fiji's journey.
+- Tonga: MyCash's send money, a plain phone field that warns for other networks' numbers, on Digicel Fiji's journey.
+- Moldova: moldcell money's send money, a plain phone field open to every network, as Moldcell publishes no prompts.
+- Russia: ЮMoney's send money to another wallet, a phone field (the recipient may also be a wallet number or email, which Momo leaves out).
+- Togo: Mixx by Yas's send money, a plain phone field that warns for Moov numbers, as Togocom publishes no prompts.
+- Malawi: Airtel Money and TNM Mpamba send money, plain phone fields that warn for other networks' numbers.
+- China: 和包 (Hebao)'s send money, a plain phone field open to every network, as China Mobile's payment company publishes no prompts.
+- Japan: PayPay's send money, a mobile number field open to every network, from PayPay's guide (Momo leaves out the PayPay ID).
+- Bahamas: Cash N Go's send money, a plain phone field open to every network, from its App Store listing.
+- Peru: Bim's send money, a plain phone field open to every network, as Bim publishes no prompts in its app.
+- Hong Kong: AlipayHK's send money, a phone field open to every network, from AlipayHK's transfer FAQ (Momo leaves out the account number and FPS).
 - The same answers in PHP, Rust and Go, held to shared cases and fuzz tested in all three.

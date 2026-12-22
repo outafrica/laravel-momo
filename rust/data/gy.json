@@ -1,0 +1,33 @@
+{
+    "country": "GY",
+    "services": [
+        {
+            "service": "gy.mmg",
+            "name": "MMG",
+            "provider": "Guyana Telephone & Telegraph Co. Ltd",
+            "telcos": [],
+            "currencies": [
+                "GYD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MMG's how it works page: Pay, Send Money, search the recipient's number, then the amount. MMG's FAQ: MMG can be used on any mobile network.",
+                        "url": "https://mmg.gy/works/",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

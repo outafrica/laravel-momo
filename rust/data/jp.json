@@ -1,0 +1,33 @@
+{
+    "country": "JP",
+    "services": [
+        {
+            "service": "jp.paypay",
+            "name": "PayPay",
+            "provider": "PayPay Corporation",
+            "telcos": [],
+            "currencies": [
+                "JPY"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "PayPay's sending guide: pick Send on the home screen, pick PayPay ID, phone number or display name, enter the recipient's mobile number or PayPay ID and check the name shown, then the amount.",
+                        "url": "https://paypay.ne.jp/guide/send/",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

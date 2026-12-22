@@ -1,0 +1,35 @@
+{
+    "country": "TO",
+    "services": [
+        {
+            "service": "to.mycash",
+            "name": "MyCash",
+            "provider": "Digicel Pacific",
+            "telcos": [
+                "Digicel"
+            ],
+            "currencies": [
+                "TOP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Digicel Fiji's MyCash page: send money to another MyCash user by providing their Digicel phone number, through *888# Send Money or the app. The MyCash Digicel app (seller Digicel Central Resources (Fiji) Pte Limited) is available in Fiji, Samoa, Tonga and Vanuatu.",
+                        "url": "https://www.digicelpacific.com/mobile/fj/promotions/send-and-receive-money",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

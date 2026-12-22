@@ -1,0 +1,33 @@
+{
+    "country": "BS",
+    "services": [
+        {
+            "service": "bs.cashngo",
+            "name": "Cash N Go",
+            "provider": "Cash N Go Ltd",
+            "telcos": [],
+            "currencies": [
+                "BSD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Cash N Go App Store listing (seller Cash N Go Ltd): simply enter the phone number of any Cash N' Go mobile wallet user, then the amount, and send.",
+                        "url": "https://apps.apple.com/bs/app/cash-n-go/id1511187205",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

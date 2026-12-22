@@ -2838,3 +2838,234 @@ The currency is HNL. Mobile numbers are 8 digits after +504, with no trunk prefi
 
 - **TENGO:** the wallet of Astra Honduras S.A. Its App Store listing says that when you send money you see your phone contacts and which of them already have the TENGO app, so the recipient is picked by phone number; it doesn't name the field, and the maintainer approved it on this evidence. Any network's line can hold it, so no number warns for its network. It publishes no prompts and isn't listed in another country, so send money is a plain phone field.
 - **Left out:** Tigo Money Honduras, because none of Tigo's pages say the recipient is found by phone number (its send money page covers bank transfers, and remittances are claimed with a reference code), and its app has left the App Store; Claro Pay Honduras, whose App Store listing is gone.
+
+## Bolivia
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is BOB. Mobile numbers are 8 digits after +591, with the trunk prefix 0, and numbers can't move between networks. Google names Entel, Nuevatel and Tigo among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Tigo Money (`bo.tigomoney`) | Telefónica Celular de Bolivia S.A. | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/us/app/tigo-money/id1004658616) | a plain phone field: the provider publishes no prompts |
+
+- **Tigo Money:** Tigo's wallet (Telefónica Celular de Bolivia S.A.). Its App Store listing says you send money from the wallet, and its first release notes describe transfers to a Tigo Money user saved in the phone's contacts; the maintainer accepted a wallet found through phone contacts (TENGO in Honduras). It has been open to Entel and Viva users since 2016, so it takes every network and no number warns. It publishes no prompts, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
+
+## Guyana
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is GYD. Mobile numbers are 7 digits after +592, with no trunk prefix, and numbers can't move between networks. Google names Digicel Guyana, GTT, Green Gibraltar and E-Networks among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MMG (`gy.mmg`) | Guyana Telephone & Telegraph Co. Ltd | none | `send_money` | `phone` "Phone number" | none documented | [MMG's how it works page](https://mmg.gy/works/) | a plain phone field: the provider publishes no prompts |
+
+- **MMG (Mobile Money Guyana):** the wallet of GTT (now One Communications). Its how-it-works page gives the steps: tap Pay, Send Money, search the recipient's number, then the amount. Its FAQ says MMG works on any mobile network (One Communications, Digicel or ENet), so no number warns. The steps don't give a field label, so send money is a plain phone field. Merchants are found by name or number, and the number isn't said to be a phone number, so there is no buy goods journey.
+
+## Paraguay
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is PYG. Mobile numbers are 9 digits after +595, with the trunk prefix 0, and numbers can move between networks. Google names VOX, Personal, Tigo and Claro among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Tigo Money (`py.tigomoney`) | Telefónica Celular del Paraguay S.A. | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/py/app/billetera-tigo-money-paraguay/id1589504689) | a plain phone field: the provider publishes no prompts |
+
+- **Tigo Money:** Tigo's wallet (Telefónica Celular del Paraguay S.A.). Its App Store listing says you send and receive money in Paraguay; Última Hora (October 2020) describes *555#, option 8, entering the recipient's mobile number and then picking their operator, and the maintainer's rules accept a telco wallet on that evidence. It sends to Claro, Personal and Zimple too, so no number warns. It publishes no field labels, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
+- **Left out:** Personal Pay, Zimple and Claro Giros, whose pages don't say the recipient is found by phone number.
+
+## Fiji
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is FJD. Mobile numbers are 7 digits after +679, with no trunk prefix, and numbers can't move between networks. Google names Vodafone and Digicel among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MyCash (`fj.mycash`) | Digicel Pacific | `Digicel` | `send_money` | `phone` "Phone number" | none documented | [Digicel Fiji's MyCash page](https://www.digicelpacific.com/mobile/fj/promotions/send-and-receive-money) | a plain phone field: Digicel publishes no prompts |
+| M-PAiSA (`fj.mpaisa`) | Vodafone Fiji Limited | none | `send_money` | `phone` "Phone number" | none documented | [M-PAiSA FAQ](https://www.vodafone.com.fj/personal/m-paisa/frequently-asked-questions) | a plain phone field: the provider publishes no prompts |
+
+- **MyCash:** Digicel's wallet. One MyCash app serves Fiji, Samoa, Tonga and Vanuatu, and Digicel Fiji's page says you send to another MyCash user by their Digicel phone number (*888#, Send Money, or the app). This is that page. Under the maintainer's rule, a provider's journey from another listed country applies where its own page publishes none. Numbers outside Digicel warn. Shops are paid by QR, so there is no buy goods journey.
+- **M-PAiSA:** Vodafone Fiji's wallet. Its FAQ says you can send to any mobile user, registered or not, including non-Vodafone numbers, so it takes every network and no number warns. It publishes no prompts beyond *181# and the app, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
+- **Left out:** Sole, a wallet seen only on a remittance company's blog.
+
+## Solomon Islands
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is SBD. Mobile numbers are 7 digits after +677, with no trunk prefix, and numbers can't move between networks. Google names Satsol, Solomon Telekom, BMobile and Smile among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| M-SELEN (`sb.mselen`) | Solomon Telekom Company Limited | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/fj/app/m-selen/id6479240477) | a plain phone field: the provider publishes no prompts |
+
+- **M-SELEN:** Our Telekom's wallet (Google names the network Solomon Telekom). Its App Store listing says Send Money goes to any M-Selen wallet or to anyone with a cell phone number, so it takes every network and no number warns. It publishes no prompts, so send money is a plain phone field. How merchants are paid isn't stated, so there is no buy goods journey.
+
+## Vanuatu
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is VUV. Mobile numbers are 7 digits after +678, with no trunk prefix, and numbers can't move between networks. Google names Digicel, Telecom Vanuatu Ltd and Wan Tok among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MyCash (`vu.mycash`) | Digicel Pacific | `Digicel` | `send_money` | `phone` "Phone number" | none documented | [Digicel Fiji's MyCash page](https://www.digicelpacific.com/mobile/fj/promotions/send-and-receive-money) | a plain phone field: Digicel publishes no prompts |
+
+- **MyCash:** Digicel's wallet. One MyCash app serves Fiji, Samoa, Tonga and Vanuatu, and Digicel Fiji's page says you send to another MyCash user by their Digicel phone number (*888#, Send Money, or the app). Digicel Vanuatu's own page shows remitters entering the recipient's MyCash mobile number. Under the maintainer's rule, a provider's journey from another listed country applies where its own page publishes none. Numbers outside Digicel warn. Shops are paid by QR, so there is no buy goods journey.
+- **Left out:** M-Vatu (Telecom Vanuatu), whose own page couldn't be read and whose listing doesn't say the recipient is found by phone number.
+
+## Cook Islands
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is NZD. Mobile numbers are 5 digits after +682, with no trunk prefix, and numbers can't move between networks. Google names Bluesky among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| E-Moni (`ck.emoni`) | Vodafone Cook Islands | `Bluesky` | `send_money` | `phone` "Recipient's mobile number" | none documented | [E-Moni page](https://vodafone.co.ck/e-moni) | the recipient's mobile number, from the published steps |
+
+- **E-Moni:** Vodafone Cook Islands' wallet. Its page gives the steps: open the app and pick Send Money, enter the amount, input the recipient's mobile number beginning with the country code, and confirm with your PIN. Momo's field takes the number with or without +682. Transfers are between Vodafone numbers, and Google still names the network Bluesky (Vodafone's former name), so a number Google names otherwise would warn. Shops are paid by QR, so there is no buy goods journey. Fees are in New Zealand dollars.
+
+## Samoa
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is WST. Mobile numbers are 7 digits after +685, with no trunk prefix, and numbers can't move between networks. Google names Vodafone and Digicel among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MyCash (`ws.mycash`) | Digicel Pacific | `Digicel` | `send_money` | `phone` "Phone number" | none documented | [Digicel Fiji's MyCash page](https://www.digicelpacific.com/mobile/fj/promotions/send-and-receive-money) | a plain phone field: Digicel publishes no prompts |
+
+- **MyCash:** Digicel's wallet. One MyCash app serves Fiji, Samoa, Tonga and Vanuatu, and Digicel Fiji's page says you send to another MyCash user by their Digicel phone number (*888#, Send Money, or the app). Xe lists Samoa among Digicel's wallet destinations. Under the maintainer's rule, a provider's journey from another listed country applies where its own page publishes none. Numbers outside Digicel warn. Shops are paid by QR, so there is no buy goods journey.
+- **Left out:** M-Tala (Vodafone Samoa), whose own pages don't say the recipient is found by phone number.
+
+## Tonga
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is TOP. Mobile numbers are 7 digits after +676, with no trunk prefix, and numbers can't move between networks. Google names Toko Wireless, Digicel and U-Call Tonga among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MyCash (`to.mycash`) | Digicel Pacific | `Digicel` | `send_money` | `phone` "Phone number" | none documented | [Digicel Fiji's MyCash page](https://www.digicelpacific.com/mobile/fj/promotions/send-and-receive-money) | a plain phone field: Digicel publishes no prompts |
+
+- **MyCash:** Digicel's wallet. One MyCash app serves Fiji, Samoa, Tonga and Vanuatu, and Digicel Fiji's page says you send to another MyCash user by their Digicel phone number (*888#, Send Money, or the app). Digicel Tonga's own transfer page has remitters enter the recipient's MyCash mobile number. Under the maintainer's rule, a provider's journey from another listed country applies where its own page publishes none. Numbers outside Digicel warn. Shops are paid by QR, so there is no buy goods journey.
+
+## Moldova
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is MDL. Mobile numbers are 8 digits after +373, with the trunk prefix 0, and numbers can move between networks. Google names IDC, Orange, Moldtelecom and Moldcell among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| moldcell money (`md.moldcellmoney`) | Moldcell S.A. | none | `send_money` | `phone` "Phone number" | none documented | [launch release](https://prnewswire.com/news-releases/moldcell-launches-first-of-its-kind-digital-wallet---moldcell-money-supported-by-comviva-301774075.html) | a plain phone field: the provider publishes no prompts |
+
+- **moldcell money:** Moldcell's wallet. Moldcell's launch release (March 2023) says it lets subscribers of any mobile network transfer money to any mobile phone number, so it takes every network and no number warns. Its App Store listing says you can send and receive money but publishes no prompts, so send money is a plain phone field.
+- **Left out:** MIA instant payments, the National Bank of Moldova's bank rail; Paynet's Leu Transfer, a remittance service.
+
+## Russia
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is RUB. Mobile numbers are 10 digits after +7, with the trunk prefix 8, and numbers can move between networks. Google names Motiv, T2, Antares, MTS, Beeline and MegaFon among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| ЮMoney (`ru.yoomoney`) | NKO YuMani LLC | none | `send_money` | `phone` "Phone number" | none documented | [transfer page](https://yoomoney.ru/document/v-drugoi-koshelek) | a phone field: the recipient may be a wallet number, phone or email, and Momo takes the phone |
+
+- **ЮMoney:** the wallet of NKO YuMani LLC, a non-bank credit organisation in the Sber group. Its transfer page says the recipient can be a wallet number, a phone number or an email, then the amount, then the wallet balance as the source; Momo takes the phone number. Any network's number works, so none warns. Only named or identified wallets can send.
+- **Left out:** SBP (the Faster Payments System), a bank rail that ЮMoney also joins.
+
+## Togo
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is XOF. Mobile numbers are 8 digits after +228, with no trunk prefix, and numbers can't move between networks. Google names Togo Telecom and Moov among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Mixx by Yas (`tg.mixx`) | Togocom | `Togo Telecom` | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/us/app/mixx-togo/id6443914936) | a plain phone field: the provider publishes no prompts |
+
+- **Mixx by Yas:** the wallet of Togocom (formerly TMoney). Its App Store listing says you transfer to other Mixx by Yas accounts, banks and e-wallets in Togo, picking saved contacts instead of typing account numbers; Taptap Send's Togo page says the recipient needs their Mixx by Yas registered phone number, and the maintainer approved it on that evidence. Google names Togocom's numbers Togo Telecom, so a Moov number warns. It publishes no prompts, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
+- **Left out:** Flooz (Moov Money), whose own pages don't say the recipient is found by phone number; Gozem Money, launched in October 2025 with NSIA Banque, whose sending isn't described; Coris Money, Coris Bank's wallet.
+
+## Malawi
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is MWK. Mobile numbers are 9 digits after +265, with the trunk prefix 0, and numbers can't move between networks. Google names Malawi Telecom-munications Ltd (MTL), Zero2, TNM, Globally Advanced Integrated Networks Ltd and Airtel among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Airtel Money (`mw.airtelmoney`) | Airtel Malawi Plc | `Airtel` | `send_money` | `phone` "Phone number" | none documented | [Airtel Malawi's post](https://x.com/AirtelMalawiPlc/status/1532615218177646592) | a plain phone field: the provider publishes no prompts |
+| TNM Mpamba (`mw.mpamba`) | Telekom Networks Malawi Limited | `TNM` | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/mw/app/id1286645382) | a plain phone field: the provider publishes no prompts |
+
+- **Airtel Money:** Airtel Malawi's wallet. Airtel Malawi's own post gives the send money steps on *211# with the recipient's phone number, and its how-it-works page (seen through search) gives *211#, Send Money, the network, then the recipient's number. Numbers outside Airtel warn. The prompts aren't quoted word for word, so send money is a plain phone field.
+- **TNM Mpamba:** TNM's wallet. The TNM Smart listing covers Mpamba send money; Taptap Send's Malawi page says money goes to the wallet linked to the recipient's mobile number, and the maintainer approved it on that evidence. Numbers outside TNM warn. It publishes no prompts, so send money is a plain phone field.
+
+## China
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is CNY. Mobile numbers are 11 digits after +86, with the trunk prefix 0, and numbers can't move between networks. Google names China Unicom, China Telecom, China Mobile and China Broadnet among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| 和包 (`cn.hebao`) | 中移支付有限公司 (China Mobile) | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/cn/app/%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8%E9%92%B1%E5%8C%85-%E5%92%8C%E5%8C%85/id597795676) | a plain phone field: the provider publishes no prompts |
+
+- **和包 (Hebao):** the wallet of 中移支付有限公司, China Mobile's payment company. Its App Store listing names phone-number transfers (手机号转账) among its features. It doesn't say the recipient must be on China Mobile, so it takes every network and no number warns. It publishes no prompts, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
+- **Left out:** WeChat Pay and Alipay, whose phone-number transfers are described only in the press, not on their own pages.
+
+## Japan
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is JPY. Mobile numbers are 10 digits after +81, with the trunk prefix 0, and numbers can move between networks. Google names NTT Docomo, Softbank, KDDI, Okinawa Cellular and Rakuten Communications among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| PayPay (`jp.paypay`) | PayPay Corporation | none | `send_money` | `phone` "Mobile number" | none documented | [PayPay's sending guide](https://paypay.ne.jp/guide/send/) | the recipient's mobile number (携帯電話番号), from the guide; the PayPay ID is left out |
+
+- **PayPay:** PayPay Corporation's wallet. Its sending guide gives the steps: on the home screen pick 送る (Send), pick PayPay ID, phone number or display name, enter the recipient's mobile number (携帯電話番号) or PayPay ID and check the name shown, then enter the amount and send. Momo takes the mobile number; any network's works, so none warns. The money comes from the PayPay balance. Shops are paid by code, so there is no buy goods journey.
+
+## Bahamas
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is BSD. Mobile numbers are 10 digits after +1, with the trunk prefix 1, and numbers can move between networks. Google names BaTelCo among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Cash N Go (`bs.cashngo`) | Cash N Go Ltd | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/bs/app/cash-n-go/id1511187205) | a plain phone field: the provider publishes no prompts |
+
+- **Cash N Go:** Cash N Go Ltd's wallet. Its App Store listing says you simply enter the phone number of any Cash N' Go mobile wallet user, then the amount, and send. Any network's number works, so none warns. It publishes no field labels, so send money is a plain phone field. How merchants are paid isn't stated, so there is no buy goods journey.
+- **Left out:** Sand Dollar wallets (SunCash, Kanoo), whose pages don't say the recipient is found by phone number.
+
+## Peru
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is PEN. Mobile numbers are 9 digits after +51, with the trunk prefix 0, and numbers can move between networks. Google names Claro, Entel, Americatel, Intermax and Movistar among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Bim (`pe.bim`) | Pagos Digitales Peruanos S.A. | none | `send_money` | `phone` "Phone number" | none documented | [Expansión article](https://expansion.mx/economia/2026/09/30/mexico-tiene-codi-peru-compartamos-banco-apuesta-bim) | a plain phone field: the provider publishes no prompts |
+
+- **Bim:** the wallet of Pagos Digitales Peruanos S.A., a separate company that Gentera (Compartamos Banco's group) bought in 2020. Its App Store listing says it works without going to a bank or having a bank account. Expansión (September 2026) says money is sent with the recipient's phone number, and RPP's 2016 guide gives the USSD steps (*838#, option 3, the recipient's mobile number, the amount, the PIN); the maintainer's rules accept it on that evidence. It works on every network, so no number warns. The app publishes no prompts, so send money is a plain phone field. Shops are paid mostly by QR, so there is no buy goods journey.
+- **Left out:** Yape (Banco de Crédito del Perú's app) and Plin (a bank rail).
+
+## Hong Kong
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is HKD. Mobile numbers are 8 digits after +852, with no trunk prefix, and numbers can move between networks. Google names China Unicom, China Mobile, China Telecom Global Limited, HKT, Hutchison Telecom and Multibyte among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| AlipayHK (`hk.alipayhk`) | Alipay Financial Services (HK) Limited | none | `send_money` | `phone` "Phone number" | none documented | [AlipayHK's transfer FAQ](https://www.alipayhk.com/en/faq-shoppers/transfer-and-remittance/) | the payee's phone number, from the FAQ; the account number is left out |
+
+- **AlipayHK:** the wallet of Alipay Financial Services (HK) Limited, which holds stored value facility licence SVF0004. Its transfer FAQ gives the steps: tap Transfer, select the payee or enter the phone number or AlipayHK account number, pick the transfer method, enter the amount, and confirm with the payment password. Momo takes the phone number for an instant transfer to another AlipayHK user; the FPS method is a bank rail and is left out. Any network's number works, so none warns. Shops are paid by QR, so there is no buy goods journey.
+- **Left out:** PayMe (HSBC's product); WeChat Pay HK, whose local transfers run over FPS; Octopus Wallet, whose transfer page couldn't be read.

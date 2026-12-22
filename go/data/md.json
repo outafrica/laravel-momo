@@ -1,0 +1,33 @@
+{
+    "country": "MD",
+    "services": [
+        {
+            "service": "md.moldcellmoney",
+            "name": "moldcell money",
+            "provider": "Moldcell S.A.",
+            "telcos": [],
+            "currencies": [
+                "MDL"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Moldcell's launch release for moldcell money (March 2023): subscribers of any mobile network can transfer money to any mobile phone number. App Store listing (provider Moldcell SATI): send and receive money.",
+                        "url": "https://prnewswire.com/news-releases/moldcell-launches-first-of-its-kind-digital-wallet---moldcell-money-supported-by-comviva-301774075.html",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

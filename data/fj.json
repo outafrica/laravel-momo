@@ -1,0 +1,63 @@
+{
+    "country": "FJ",
+    "services": [
+        {
+            "service": "fj.mycash",
+            "name": "MyCash",
+            "provider": "Digicel Pacific",
+            "telcos": [
+                "Digicel"
+            ],
+            "currencies": [
+                "FJD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Digicel Fiji's MyCash page: send money to another MyCash user by providing their Digicel phone number, through *888# Send Money or the app. The MyCash Digicel app (seller Digicel Central Resources (Fiji) Pte Limited) is available in Fiji, Samoa, Tonga and Vanuatu.",
+                        "url": "https://www.digicelpacific.com/mobile/fj/promotions/send-and-receive-money",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "fj.mpaisa",
+            "name": "M-PAiSA",
+            "provider": "Vodafone Fiji Limited",
+            "telcos": [],
+            "currencies": [
+                "FJD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Vodafone Fiji's M-PAiSA FAQ: you can send money to any mobile user, including non-Vodafone numbers; activated by dialling *181# or through the M-PAiSA app.",
+                        "url": "https://www.vodafone.com.fj/personal/m-paisa/frequently-asked-questions",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

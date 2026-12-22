@@ -1,0 +1,33 @@
+{
+    "country": "BO",
+    "services": [
+        {
+            "service": "bo.tigomoney",
+            "name": "Tigo Money",
+            "provider": "Telefónica Celular de Bolivia S.A.",
+            "telcos": [],
+            "currencies": [
+                "BOB"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Tigo Money App Store listing (seller Telefonica Celular de Bolivia S.A.): send money from your wallet; version 1.0.1 notes describe transfers to a Tigo Money user saved in the iPhone's contacts.",
+                        "url": "https://apps.apple.com/us/app/tigo-money/id1004658616",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
