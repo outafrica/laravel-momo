@@ -2729,3 +2729,18 @@ The currencies are LBP and USD, which Whish holds both of. Mobile numbers are 7 
 
 - **Whish Money:** the wallet of TecFrac, licensed by Banque du Liban under Resolution 19/21/22. Its FAQ says you send money instantly to any Whish account using only the receiver's mobile number, and that you can convert between LBP and USD in the app. You fill it with cash or a card, with no bank account needed. Whish isn't a telco's wallet, so no number warns for its network. It publishes no prompts, and no Whish wallet is listed in another country, so send money is a plain phone field.
 - **Left out:** OMT Pay, as OMT's pages describe wallet-to-wallet transfers but none says the recipient is found by phone number; Whish's and OMT's cash transfers, collected with a reference number, and their QR payments; and banks' apps.
+
+## Syria
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is SYP. Mobile numbers are 9 digits after the trunk 0, and numbers can't move between networks. Google names Syriatel, MTN and Rcell.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Syriatel Cash (`sy.syriatel_cash`) | Syriatel | `Syriatel` | `send_money` | `phone` "Phone number" | none documented | [Syriatel Cash](https://www.syriatel.sy/services/syriatel-cash) | the page says both are by mobile number; it publishes no prompts |
+| Syriatel Cash (`sy.syriatel_cash`) | Syriatel | `Syriatel` | `buy_goods` | `phone` "Merchant's mobile number" | none documented | [Syriatel Cash](https://www.syriatel.sy/services/syriatel-cash) | the page says both are by mobile number; it publishes no prompts |
+
+- **Syriatel Cash:** Syriatel's wallet, which its page says is available to all Syriatel customers, so an MTN or Rcell number gets the `other_telco` warning. A customer sends money to another customer's account, and pays a merchant, using the merchant's or customer's mobile number (or a special code), so merchants are paid by their mobile number under `buy_goods`. It publishes no prompts.
+- **Coming change:** on 2026-12-20 Syriatel announced that Syriatel Cash becomes Lirtek, a separate e-wallet company with the Central Bank of Syria's preliminary licence No. 1; accounts will move over automatically. Lirtek's site says it will send by mobile number only and take shop payments by QR code, and gives no launch date. The service id, name, provider, telco tie and `buy_goods` may change: recheck before the release.
+- **Left out:** MTN Cash, as mtn.com.sy has an expired certificate and no other MTN page describes it; and banks' apps.

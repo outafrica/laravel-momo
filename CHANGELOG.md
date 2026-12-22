@@ -92,6 +92,7 @@ Every release is listed here, newest first.
 - Armenia: Telcell Wallet's and MobiDram's send money, plain phone fields, as neither publishes prompts.
 - Azerbaijan: m10's and MPAY's send money, plain phone fields, as neither publishes prompts.
 - Lebanon: Whish Money's send money, in LBP and USD, a plain phone field, as Whish publishes no prompts.
+- Syria: Syriatel Cash's send money and buy goods, by phone number, for Syriatel lines only. Syriatel Cash is becoming Lirtek; recheck before the release.
 
 ## 0.3.0 (2026-12-19)
 
