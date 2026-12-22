@@ -3030,3 +3030,16 @@ The currency is JPY. Mobile numbers are 10 digits after +81, with the trunk pref
 | PayPay (`jp.paypay`) | PayPay Corporation | none | `send_money` | `phone` "Mobile number" | none documented | [PayPay's sending guide](https://paypay.ne.jp/guide/send/) | the recipient's mobile number (携帯電話番号), from the guide; the PayPay ID is left out |
 
 - **PayPay:** PayPay Corporation's wallet. Its sending guide gives the steps: on the home screen pick 送る (Send), pick PayPay ID, phone number or display name, enter the recipient's mobile number (携帯電話番号) or PayPay ID and check the name shown, then enter the amount and send. Momo takes the mobile number; any network's works, so none warns. The money comes from the PayPay balance. Shops are paid by code, so there is no buy goods journey.
+
+## Bahamas
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is BSD. Mobile numbers are 10 digits after +1, with the trunk prefix 1, and numbers can move between networks. Google names BaTelCo among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Cash N Go (`bs.cashngo`) | Cash N Go Ltd | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/bs/app/cash-n-go/id1511187205) | a plain phone field: the provider publishes no prompts |
+
+- **Cash N Go:** Cash N Go Ltd's wallet. Its App Store listing says you simply enter the phone number of any Cash N' Go mobile wallet user, then the amount, and send. Any network's number works, so none warns. It publishes no field labels, so send money is a plain phone field. How merchants are paid isn't stated, so there is no buy goods journey.
+- **Left out:** Sand Dollar wallets (SunCash, Kanoo), whose pages don't say the recipient is found by phone number.

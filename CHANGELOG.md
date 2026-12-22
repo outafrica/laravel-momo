@@ -139,4 +139,5 @@ The first release, with Kenya.
 - Malawi: Airtel Money and TNM Mpamba send money, plain phone fields that warn for other networks' numbers.
 - China: 和包 (Hebao)'s send money, a plain phone field open to every network, as China Mobile's payment company publishes no prompts.
 - Japan: PayPay's send money, a mobile number field open to every network, from PayPay's guide (Momo leaves out the PayPay ID).
+- Bahamas: Cash N Go's send money, a plain phone field open to every network, from its App Store listing.
 - The same answers in PHP, Rust and Go, held to shared cases and fuzz tested in all three.

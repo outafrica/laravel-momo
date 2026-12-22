@@ -1191,5 +1191,12 @@
     {"service": "jp.paypay", "journey": "send_money", "field": "phone", "value": "03-1234-5678", "valid": false, "complete": false, "can_complete": true, "formatted": "0312345678", "why": "a landline"},
     {"service": "jp.paypay", "journey": "send_money", "field": "phone", "value": "0701034567", "valid": false, "complete": false, "can_complete": true, "formatted": "0701034567", "why": "a digit short"},
     {"service": "jp.paypay", "journey": "send_money", "field": "phone", "value": "070103456785", "valid": false, "complete": false, "can_complete": false, "formatted": "070103456785", "reason": "invalid_number", "why": "a digit too many"},
-    {"service": "jp.paypay", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "jp.paypay", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "bs.cashngo", "journey": "send_money", "field": "phone", "value": "(242) 359-1234", "valid": true, "complete": true, "can_complete": true, "formatted": "+12423591234", "why": "a BaTelCo number"},
+    {"service": "bs.cashngo", "journey": "send_money", "field": "phone", "value": "+1 242-359-1234", "valid": true, "complete": true, "can_complete": true, "formatted": "+12423591234", "why": "a BaTelCo number with the calling code"},
+    {"service": "bs.cashngo", "journey": "send_money", "field": "phone", "value": "12423591234", "valid": true, "complete": true, "can_complete": true, "formatted": "+12423591234", "why": "a BaTelCo number, the calling code without +"},
+    {"service": "bs.cashngo", "journey": "send_money", "field": "phone", "value": "(242) 345-6789", "valid": false, "complete": true, "can_complete": false, "formatted": "2423456789", "reason": "invalid_number", "why": "a landline"},
+    {"service": "bs.cashngo", "journey": "send_money", "field": "phone", "value": "242359123", "valid": false, "complete": false, "can_complete": true, "formatted": "242359123", "why": "a digit short"},
+    {"service": "bs.cashngo", "journey": "send_money", "field": "phone", "value": "24235912345", "valid": false, "complete": false, "can_complete": false, "formatted": "24235912345", "reason": "invalid_number", "why": "a digit too many"},
+    {"service": "bs.cashngo", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]
