@@ -1,0 +1,33 @@
+{
+    "country": "BH",
+    "services": [
+        {
+            "service": "bh.stc_pay",
+            "name": "stc pay BH",
+            "provider": "STC Bahrain B.S.C. Closed",
+            "telcos": [],
+            "currencies": [
+                "BHD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "stc pay BH (App Store listing): Your new mobile wallet. stc pay transfers: Send money to any stc pay number instantly without any fees!",
+                        "url": "https://apps.apple.com/bh/app/stc-pay-bh/id1336421084",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
