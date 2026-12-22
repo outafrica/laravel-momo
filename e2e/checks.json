@@ -1198,5 +1198,17 @@
     {"service": "bs.cashngo", "journey": "send_money", "field": "phone", "value": "(242) 345-6789", "valid": false, "complete": true, "can_complete": false, "formatted": "2423456789", "reason": "invalid_number", "why": "a landline"},
     {"service": "bs.cashngo", "journey": "send_money", "field": "phone", "value": "242359123", "valid": false, "complete": false, "can_complete": true, "formatted": "242359123", "why": "a digit short"},
     {"service": "bs.cashngo", "journey": "send_money", "field": "phone", "value": "24235912345", "valid": false, "complete": false, "can_complete": false, "formatted": "24235912345", "reason": "invalid_number", "why": "a digit too many"},
-    {"service": "bs.cashngo", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "bs.cashngo", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "900 045 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+51900045678", "why": "a Claro number"},
+    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "902 045 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+51902045678", "why": "an Entel number"},
+    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "909 045 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+51909045678", "why": "an Americatel number"},
+    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "919 945 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+51919945678", "why": "an Intermax number"},
+    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "920 045 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+51920045678", "why": "a Movistar number"},
+    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "911 045 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+51911045678", "why": "a mobile range Google names no carrier for"},
+    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "+51 900 045 678", "valid": true, "complete": true, "can_complete": true, "formatted": "+51900045678", "why": "a Claro number with the calling code"},
+    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "51900045678", "valid": true, "complete": true, "can_complete": true, "formatted": "+51900045678", "why": "a Claro number, the calling code without +"},
+    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "(01) 1234567", "valid": false, "complete": false, "can_complete": true, "formatted": "011234567", "why": "a landline"},
+    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "90004567", "valid": false, "complete": false, "can_complete": true, "formatted": "90004567", "why": "a digit short"},
+    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "9000456785", "valid": false, "complete": false, "can_complete": false, "formatted": "9000456785", "reason": "invalid_number", "why": "a digit too many"},
+    {"service": "pe.bim", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]

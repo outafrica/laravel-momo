@@ -1,0 +1,33 @@
+{
+    "country": "PE",
+    "services": [
+        {
+            "service": "pe.bim",
+            "name": "Bim",
+            "provider": "Pagos Digitales Peruanos S.A.",
+            "telcos": [],
+            "currencies": [
+                "PEN"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Expansión (30 September 2026): Bim sends money using the recipient's phone number. Bim App Store listing (seller Pagos Digitales Peruanos S.A.): no bank or bank account needed.",
+                        "url": "https://expansion.mx/economia/2026/09/30/mexico-tiene-codi-peru-compartamos-banco-apuesta-bim",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
