@@ -2902,3 +2902,16 @@ The currency is SBD. Mobile numbers are 7 digits after +677, with no trunk prefi
 | M-SELEN (`sb.mselen`) | Solomon Telekom Company Limited | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/fj/app/m-selen/id6479240477) | a plain phone field: the provider publishes no prompts |
 
 - **M-SELEN:** Our Telekom's wallet (Google names the network Solomon Telekom). Its App Store listing says Send Money goes to any M-Selen wallet or to anyone with a cell phone number, so it takes every network and no number warns. It publishes no prompts, so send money is a plain phone field. How merchants are paid isn't stated, so there is no buy goods journey.
+
+## Vanuatu
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is VUV. Mobile numbers are 7 digits after +678, with no trunk prefix, and numbers can't move between networks. Google names Digicel, Telecom Vanuatu Ltd and Wan Tok among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MyCash (`vu.mycash`) | Digicel Pacific | `Digicel` | `send_money` | `phone` "Phone number" | none documented | [Digicel Fiji's MyCash page](https://www.digicelpacific.com/mobile/fj/promotions/send-and-receive-money) | a plain phone field: Digicel publishes no prompts |
+
+- **MyCash:** Digicel's wallet. One MyCash app serves Fiji, Samoa, Tonga and Vanuatu, and Digicel Fiji's page says you send to another MyCash user by their Digicel phone number (*888#, Send Money, or the app). Digicel Vanuatu's own page shows remitters entering the recipient's MyCash mobile number. Under the maintainer's rule, a provider's journey from another listed country applies where its own page publishes none. Numbers outside Digicel warn. Shops are paid by QR, so there is no buy goods journey.
+- **Left out:** M-Vatu (Telecom Vanuatu), whose own page couldn't be read and whose listing doesn't say the recipient is found by phone number.

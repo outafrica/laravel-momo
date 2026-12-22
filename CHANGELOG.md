@@ -129,4 +129,5 @@ The first release, with Kenya.
 - Paraguay: Tigo Money's send money, a plain phone field open to every network, as Tigo publishes no prompts.
 - Fiji: MyCash (Digicel) and M-PAiSA (Vodafone) send money, plain phone fields; MyCash warns for other networks' numbers, while M-PAiSA sends to any network.
 - Solomon Islands: M-SELEN's send money, a plain phone field open to every network, as Our Telekom publishes no prompts.
+- Vanuatu: MyCash's send money, a plain phone field that warns for other networks' numbers, on Digicel Fiji's journey.
 - The same answers in PHP, Rust and Go, held to shared cases and fuzz tested in all three.

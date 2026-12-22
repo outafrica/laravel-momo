@@ -1080,5 +1080,14 @@
     {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "40123", "valid": false, "complete": true, "can_complete": true, "formatted": "40123", "reason": "invalid_number", "why": "a landline"},
     {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "680023", "valid": false, "complete": false, "can_complete": true, "formatted": "680023", "why": "a digit short"},
     {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "68002345", "valid": false, "complete": false, "can_complete": false, "formatted": "68002345", "reason": "invalid_number", "why": "a digit too many"},
-    {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "sb.mselen", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "500 0345", "valid": true, "complete": true, "can_complete": true, "formatted": "+6785000345", "why": "a Digicel number"},
+    {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "700 0345", "valid": true, "complete": true, "can_complete": true, "formatted": "+6787000345", "warnings": ["other_telco"], "why": "a Telecom Vanuatu Ltd number: MyCash is Digicel's, so it warns"},
+    {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "800 0345", "valid": true, "complete": true, "can_complete": true, "formatted": "+6788000345", "warnings": ["other_telco"], "why": "a Wan Tok number: MyCash is Digicel's, so it warns"},
+    {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "+678 500 0345", "valid": true, "complete": true, "can_complete": true, "formatted": "+6785000345", "why": "a Digicel number with the calling code"},
+    {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "6785000345", "valid": true, "complete": true, "can_complete": true, "formatted": "+6785000345", "why": "a Digicel number, the calling code without +"},
+    {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "22123", "valid": false, "complete": false, "can_complete": true, "formatted": "22123", "why": "a landline"},
+    {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "500034", "valid": false, "complete": false, "can_complete": true, "formatted": "500034", "why": "a digit short"},
+    {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "50003455", "valid": false, "complete": false, "can_complete": false, "formatted": "50003455", "reason": "invalid_number", "why": "a digit too many"},
+    {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]
