@@ -1,0 +1,33 @@
+{
+    "country": "HN",
+    "services": [
+        {
+            "service": "hn.tengo",
+            "name": "TENGO",
+            "provider": "Astra Honduras S.A.",
+            "telcos": [],
+            "currencies": [
+                "HNL"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "TENGO App Store listing (seller Astra Honduras S.A.): when you send money you see your phone contacts and which of them already have the TENGO app; you can also request money from friends and family in Honduras or the US.",
+                        "url": "https://apps.apple.com/hn/app/tengo-app/id962381914",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

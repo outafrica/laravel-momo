@@ -99,6 +99,7 @@ Every release is listed here, newest first.
 - Dominican Republic: Billet's send money, a plain phone field open to every network, as Billet publishes no prompts.
 - Haiti: MonCash (Digicel) and Natcash (Natcom) send money, plain phone fields that warn for the other network's numbers, as neither publishes prompts.
 - Belize: DigiWallet's send money, a plain phone field open to DigiCell and Smart numbers, as Digi publishes no prompts.
+- Honduras: TENGO's send money, a plain phone field open to every network, as TENGO publishes no prompts.
 
 ## 0.3.0 (2026-12-19)
 
