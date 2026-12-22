@@ -1,0 +1,35 @@
+{
+    "country": "CK",
+    "services": [
+        {
+            "service": "ck.emoni",
+            "name": "E-Moni",
+            "provider": "Vodafone Cook Islands",
+            "telcos": [
+                "Bluesky"
+            ],
+            "currencies": [
+                "NZD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Recipient's mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Vodafone Cook Islands' E-Moni page: open the E-Moni app and select Send Money, enter the amount, input the recipient's mobile number beginning with the country code, and confirm with your 4-digit PIN.",
+                        "url": "https://vodafone.co.ck/e-moni",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

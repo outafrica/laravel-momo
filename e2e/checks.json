@@ -1089,5 +1089,12 @@
     {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "22123", "valid": false, "complete": false, "can_complete": true, "formatted": "22123", "why": "a landline"},
     {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "500034", "valid": false, "complete": false, "can_complete": true, "formatted": "500034", "why": "a digit short"},
     {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "50003455", "valid": false, "complete": false, "can_complete": false, "formatted": "50003455", "reason": "invalid_number", "why": "a digit too many"},
-    {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "vu.mycash", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "ck.emoni", "journey": "send_money", "field": "phone", "value": "50 234", "valid": true, "complete": true, "can_complete": true, "formatted": "+68250234", "why": "a Bluesky number"},
+    {"service": "ck.emoni", "journey": "send_money", "field": "phone", "value": "+682 50 234", "valid": true, "complete": true, "can_complete": true, "formatted": "+68250234", "why": "a Bluesky number with the calling code"},
+    {"service": "ck.emoni", "journey": "send_money", "field": "phone", "value": "68250234", "valid": true, "complete": true, "can_complete": true, "formatted": "+68250234", "why": "a Bluesky number, the calling code without +"},
+    {"service": "ck.emoni", "journey": "send_money", "field": "phone", "value": "21 234", "valid": false, "complete": true, "can_complete": false, "formatted": "21234", "reason": "invalid_number", "why": "a landline"},
+    {"service": "ck.emoni", "journey": "send_money", "field": "phone", "value": "5023", "valid": false, "complete": false, "can_complete": true, "formatted": "5023", "why": "a digit short"},
+    {"service": "ck.emoni", "journey": "send_money", "field": "phone", "value": "502345", "valid": false, "complete": false, "can_complete": false, "formatted": "502345", "reason": "invalid_number", "why": "a digit too many"},
+    {"service": "ck.emoni", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]

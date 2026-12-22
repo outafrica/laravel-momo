@@ -2915,3 +2915,15 @@ The currency is VUV. Mobile numbers are 7 digits after +678, with no trunk prefi
 
 - **MyCash:** Digicel's wallet. One MyCash app serves Fiji, Samoa, Tonga and Vanuatu, and Digicel Fiji's page says you send to another MyCash user by their Digicel phone number (*888#, Send Money, or the app). Digicel Vanuatu's own page shows remitters entering the recipient's MyCash mobile number. Under the maintainer's rule, a provider's journey from another listed country applies where its own page publishes none. Numbers outside Digicel warn. Shops are paid by QR, so there is no buy goods journey.
 - **Left out:** M-Vatu (Telecom Vanuatu), whose own page couldn't be read and whose listing doesn't say the recipient is found by phone number.
+
+## Cook Islands
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is NZD. Mobile numbers are 5 digits after +682, with no trunk prefix, and numbers can't move between networks. Google names Bluesky among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| E-Moni (`ck.emoni`) | Vodafone Cook Islands | `Bluesky` | `send_money` | `phone` "Recipient's mobile number" | none documented | [E-Moni page](https://vodafone.co.ck/e-moni) | the recipient's mobile number, from the published steps |
+
+- **E-Moni:** Vodafone Cook Islands' wallet. Its page gives the steps: open the app and pick Send Money, enter the amount, input the recipient's mobile number beginning with the country code, and confirm with your PIN. Momo's field takes the number with or without +682. Transfers are between Vodafone numbers, and Google still names the network Bluesky (Vodafone's former name), so a number Google names otherwise would warn. Shops are paid by QR, so there is no buy goods journey. Fees are in New Zealand dollars.
