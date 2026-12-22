@@ -1,0 +1,117 @@
+{
+    "country": "SG",
+    "services": [
+        {
+            "service": "sg.grabpay",
+            "name": "GrabPay",
+            "provider": "GPay Network (S)",
+            "telcos": [],
+            "currencies": [
+                "SGD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Grab: help page on transferring your balance (Transfer via mobile number: Another GrabPay Wallet, \"Enter the recipient's mobile number or select them from your contacts\", the amount).",
+                        "url": "https://help.grab.com/passenger/en-sg/360029791152",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "sg.shopeepay",
+            "name": "ShopeePay",
+            "provider": "ShopeePay Singapore",
+            "telcos": [],
+            "currencies": [
+                "SGD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Shopee: help page on transfers with ShopeePay (Transfer, \"Fill in mobile number/username\", the amount, an optional description, the PIN).",
+                        "url": "https://help.shopee.sg/portal/4/article/76714",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "sg.dash",
+            "name": "Dash",
+            "provider": "Western Union",
+            "telcos": [],
+            "currencies": [
+                "SGD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Dash: Transfer Locally (\"Select a contact from your contact list, or enter the recipient's mobile number\", the amount).",
+                        "url": "https://dash.com.sg/transfer",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "sg.paylah",
+            "name": "DBS PayLah!",
+            "provider": "DBS Bank",
+            "telcos": [],
+            "currencies": [
+                "SGD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "DBS: guide to transferring funds with PayLah! (Pay, then under Mobile \"enter their Mobile Number\", the amount, an optional message).",
+                        "url": "https://www.dbs.com.sg/personal/support/bank-ssb-paylah-transfer-funds.html",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -234,6 +234,10 @@ The app's screen decides the journey; the package never guesses it.
 | Philippines | ShopeePay | `send_money` |
 | Philippines | Coins.ph | `send_money` |
 | Philippines | PalawanPay | `send_money` |
+| Singapore | GrabPay | `send_money` |
+| Singapore | ShopeePay | `send_money` |
+| Singapore | Dash | `send_money` |
+| Singapore | DBS PayLah! | `send_money` |
 
 Each journey's source, from the provider's own pages, is in [docs/data-sources.md](docs/data-sources.md). Where a provider publishes no rule for a field, the field has none, so a real payment is never refused on a guess. Where a provider shows a service works but publishes no prompts, as in Rwanda and Burundi, the fields are the same provider's, or a sister service's, from a country already listed.
 
@@ -257,7 +261,7 @@ use Outafrica\Momo\Facades\Momo;
 
 Momo::options('KE', 'KES', 'pay_bill');   // M-PESA and T-Kash, with the fields each needs
 Momo::check('ke.mpesa', 'pay_bill', 'business', '888 880');   // an Answer
-Momo::countries('send_money');            // ['AF', 'AO', 'BD', 'BF', 'BI', 'BJ', 'BT', 'BW', 'CD', 'CF', 'CG', 'CI', 'CM', 'DJ', 'DZ', 'EG', 'ER', 'ET', 'GA', 'GH', 'GM', 'GN', 'GQ', 'GW', 'ID', 'IN', 'IR', 'KE', 'KH', 'KM', 'LA', 'LK', 'LR', 'LS', 'LY', 'MA', 'MG', 'ML', 'MM', 'MR', 'MU', 'MV', 'MY', 'MZ', 'NA', 'NE', 'NG', 'NP', 'PH', 'PK', 'RW', 'SC', 'SD', 'SL', 'SN', 'SO', 'SS', 'ST', 'SZ', 'TD', 'TN', 'TZ', 'UG', 'ZA', 'ZM', 'ZW']
+Momo::countries('send_money');            // ['AF', 'AO', 'BD', 'BF', 'BI', 'BJ', 'BT', 'BW', 'CD', 'CF', 'CG', 'CI', 'CM', 'DJ', 'DZ', 'EG', 'ER', 'ET', 'GA', 'GH', 'GM', 'GN', 'GQ', 'GW', 'ID', 'IN', 'IR', 'KE', 'KH', 'KM', 'LA', 'LK', 'LR', 'LS', 'LY', 'MA', 'MG', 'ML', 'MM', 'MR', 'MU', 'MV', 'MY', 'MZ', 'NA', 'NE', 'NG', 'NP', 'PH', 'PK', 'RW', 'SC', 'SD', 'SG', 'SL', 'SN', 'SO', 'SS', 'ST', 'SZ', 'TD', 'TN', 'TZ', 'UG', 'ZA', 'ZM', 'ZW']
 ```
 
 A validation rule for form requests fails only when the value isn't valid, so a warning never blocks:
