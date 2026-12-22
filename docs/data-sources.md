@@ -2850,3 +2850,15 @@ The currency is BOB. Mobile numbers are 8 digits after +591, with the trunk pref
 | Tigo Money (`bo.tigomoney`) | Telefónica Celular de Bolivia S.A. | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/us/app/tigo-money/id1004658616) | a plain phone field: the provider publishes no prompts |
 
 - **Tigo Money:** Tigo's wallet (Telefónica Celular de Bolivia S.A.). Its App Store listing says you send money from the wallet, and its first release notes describe transfers to a Tigo Money user saved in the phone's contacts; the maintainer accepted a wallet found through phone contacts (TENGO in Honduras). It has been open to Entel and Viva users since 2016, so it takes every network and no number warns. It publishes no prompts, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
+
+## Guyana
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is GYD. Mobile numbers are 7 digits after +592, with no trunk prefix, and numbers can't move between networks. Google names Digicel Guyana, GTT, Green Gibraltar and E-Networks among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MMG (`gy.mmg`) | Guyana Telephone & Telegraph Co. Ltd | none | `send_money` | `phone` "Phone number" | none documented | [MMG's how it works page](https://mmg.gy/works/) | a plain phone field: the provider publishes no prompts |
+
+- **MMG (Mobile Money Guyana):** the wallet of GTT (now One Communications). Its how-it-works page gives the steps: tap Pay, Send Money, search the recipient's number, then the amount. Its FAQ says MMG works on any mobile network (One Communications, Digicel or ENet), so no number warns. The steps don't give a field label, so send money is a plain phone field. Merchants are found by name or number, and the number isn't said to be a phone number, so there is no buy goods journey.

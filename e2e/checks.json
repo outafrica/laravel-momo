@@ -1033,5 +1033,16 @@
     {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "2 2123456", "valid": false, "complete": true, "can_complete": false, "formatted": "22123456", "reason": "invalid_number", "why": "a landline"},
     {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "5700456", "valid": false, "complete": false, "can_complete": true, "formatted": "5700456", "why": "a digit short"},
     {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "570045675", "valid": false, "complete": false, "can_complete": false, "formatted": "570045675", "reason": "invalid_number", "why": "a digit too many"},
-    {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "bo.tigomoney", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "600 0234", "valid": true, "complete": true, "can_complete": true, "formatted": "+5926000234", "why": "a Digicel Guyana number"},
+    {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "609 0234", "valid": true, "complete": true, "can_complete": true, "formatted": "+5926090234", "why": "a GTT number"},
+    {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "631 0234", "valid": true, "complete": true, "can_complete": true, "formatted": "+5926310234", "why": "a Green Gibraltar number"},
+    {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "635 0234", "valid": true, "complete": true, "can_complete": true, "formatted": "+5926350234", "why": "an E-Networks number"},
+    {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "605 0234", "valid": true, "complete": true, "can_complete": true, "formatted": "+5926050234", "why": "a mobile range Google names no carrier for"},
+    {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "+592 600 0234", "valid": true, "complete": true, "can_complete": true, "formatted": "+5926000234", "why": "a Digicel Guyana number with the calling code"},
+    {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "5926000234", "valid": true, "complete": true, "can_complete": true, "formatted": "+5926000234", "why": "a Digicel Guyana number, the calling code without +"},
+    {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "220 1234", "valid": false, "complete": true, "can_complete": false, "formatted": "2201234", "reason": "invalid_number", "why": "a landline"},
+    {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "600023", "valid": false, "complete": false, "can_complete": true, "formatted": "600023", "why": "a digit short"},
+    {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "60002345", "valid": false, "complete": false, "can_complete": false, "formatted": "60002345", "reason": "invalid_number", "why": "a digit too many"},
+    {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]
