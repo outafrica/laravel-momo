@@ -1,0 +1,61 @@
+{
+    "country": "AM",
+    "services": [
+        {
+            "service": "am.telcell_wallet",
+            "name": "Telcell Wallet",
+            "provider": "Tel-Cell",
+            "telcos": [],
+            "currencies": [
+                "AMD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Telcell Wallet: you sign up with your phone number and an SMS code. Money sent to a +374 phone number arrives in Telcell Wallet; the recipient needs a +374 number and a verified wallet, and wallets in guest status are turned down.",
+                        "url": "https://telcell.am/en/money-transfer",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "am.mobidram",
+            "name": "MobiDram",
+            "provider": "MobiDram",
+            "telcos": [],
+            "currencies": [
+                "AMD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MobiDram FAQ: a mobile phone number or e-mail address you register with becomes an identifier of your account (Account ID), and people who are not VivaCell-MTS subscribers can use every service. Premium clients send money between MobiDram accounts in the app or on the web.",
+                        "url": "https://mobidram.viva.am/en/f-a-q/mobile-wallet",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

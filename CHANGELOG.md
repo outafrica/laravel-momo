@@ -89,6 +89,7 @@ Every release is listed here, newest first.
 - Kazakhstan: Qplus's send money.
 - Kyrgyzstan: O!Dengi's send money.
 - Tajikistan: MegaFon Life's send money, a plain phone field, as MegaFon publishes no prompts.
+- Armenia: Telcell Wallet's and MobiDram's send money, plain phone fields, as neither publishes prompts.
 
 ## 0.3.0 (2026-12-19)
 
