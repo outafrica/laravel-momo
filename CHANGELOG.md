@@ -136,4 +136,5 @@ The first release, with Kenya.
 - Moldova: moldcell money's send money, a plain phone field open to every network, as Moldcell publishes no prompts.
 - Russia: ЮMoney's send money to another wallet, a phone field (the recipient may also be a wallet number or email, which Momo leaves out).
 - Togo: Mixx by Yas's send money, a plain phone field that warns for Moov numbers, as Togocom publishes no prompts.
+- Malawi: Airtel Money and TNM Mpamba send money, plain phone fields that warn for other networks' numbers.
 - The same answers in PHP, Rust and Go, held to shared cases and fuzz tested in all three.

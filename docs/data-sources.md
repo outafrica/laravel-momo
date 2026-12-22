@@ -2991,3 +2991,17 @@ The currency is XOF. Mobile numbers are 8 digits after +228, with no trunk prefi
 
 - **Mixx by Yas:** the wallet of Togocom (formerly TMoney). Its App Store listing says you transfer to other Mixx by Yas accounts, banks and e-wallets in Togo, picking saved contacts instead of typing account numbers; Taptap Send's Togo page says the recipient needs their Mixx by Yas registered phone number, and the maintainer approved it on that evidence. Google names Togocom's numbers Togo Telecom, so a Moov number warns. It publishes no prompts, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
 - **Left out:** Flooz (Moov Money), whose own pages don't say the recipient is found by phone number; Gozem Money, launched in October 2025 with NSIA Banque, whose sending isn't described; Coris Money, Coris Bank's wallet.
+
+## Malawi
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is MWK. Mobile numbers are 9 digits after +265, with the trunk prefix 0, and numbers can't move between networks. Google names Malawi Telecom-munications Ltd (MTL), Zero2, TNM, Globally Advanced Integrated Networks Ltd and Airtel among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Airtel Money (`mw.airtelmoney`) | Airtel Malawi Plc | `Airtel` | `send_money` | `phone` "Phone number" | none documented | [Airtel Malawi's post](https://x.com/AirtelMalawiPlc/status/1532615218177646592) | a plain phone field: the provider publishes no prompts |
+| TNM Mpamba (`mw.mpamba`) | Telekom Networks Malawi Limited | `TNM` | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/mw/app/id1286645382) | a plain phone field: the provider publishes no prompts |
+
+- **Airtel Money:** Airtel Malawi's wallet. Airtel Malawi's own post gives the send money steps on *211# with the recipient's phone number, and its how-it-works page (seen through search) gives *211#, Send Money, the network, then the recipient's number. Numbers outside Airtel warn. The prompts aren't quoted word for word, so send money is a plain phone field.
+- **TNM Mpamba:** TNM's wallet. The TNM Smart listing covers Mpamba send money; Taptap Send's Malawi page says money goes to the wallet linked to the recipient's mobile number, and the maintainer approved it on that evidence. Numbers outside TNM warn. It publishes no prompts, so send money is a plain phone field.
