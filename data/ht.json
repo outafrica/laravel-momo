@@ -1,0 +1,65 @@
+{
+    "country": "HT",
+    "services": [
+        {
+            "service": "ht.moncash",
+            "name": "MonCash",
+            "provider": "Digicel Group Limited",
+            "telcos": [
+                "Digicel"
+            ],
+            "currencies": [
+                "HTG"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MonCash App Store listing (seller Digicel Group Limited): sign up on your Digicel phone; transfer funds to other MonCash accounts; version 3.1.8: manual entry of the merchant code or the phone number. Ria's MonCash page: the recipient's MonCash-registered mobile number is all you need.",
+                        "url": "https://apps.apple.com/us/app/moncash/id1498332907",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "ht.natcash",
+            "name": "Natcash",
+            "provider": "National Telecom S.A.",
+            "telcos": [
+                "Natcom"
+            ],
+            "currencies": [
+                "HTG"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Natcash App Store listing (seller National Telecom S.A.): transfer money to any Natcom customer in Haiti, through *202# on your phone. Western Union's Haiti page: a Natcash transfer needs the wallet's mobile number.",
+                        "url": "https://apps.apple.com/us/app/natcash-natcom/id1613464862",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
