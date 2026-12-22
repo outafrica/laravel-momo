@@ -2606,3 +2606,15 @@ The currency is QAR. Mobile numbers are 8 digits with no trunk 0, starting 3, 5,
 ### Not included
 
 - iPay (Vodafone Qatar): Vodafone Qatar's news page says it enables users to transfer funds locally, but no page names the field, and Vodafone Qatar has no wallet of the same group in this package to borrow from.
+
+## Turkey
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is TRY. Mobile numbers are 0 then 10 digits starting 5. Google names Turkcell (53x), Vodafone (54x) and Turk Telekom (50x, 55x), and lists number portability.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Paycell (`tr.paycell`) | Turkcell Ödeme ve Elektronik Para Hizmetleri | none | `send_money` | `phone` "Phone number" | none documented | [Para Transferi](https://www.paycell.com.tr/para-transferi) | the provider's own page, in Turkish |
+
+- **Paycell:** Paycell's Para Transferi page says to choose Para Gönder and type the number of the person you are sending to, or pick them from contacts. Its FAQ says you can send to anyone: the recipient need not hold a Paycell card, and has 24 hours to sign up with their phone number before the money returns. No page ties Paycell to Turkcell lines, and numbers are portable, so no number warns for its network.

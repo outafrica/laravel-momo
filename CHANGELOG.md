@@ -81,6 +81,7 @@ Every release is listed here, newest first.
 - Iraq: Zain Cash's send money, on Zain.
 - Jordan: Orange Money's and Zain Cash's send money.
 - Qatar: Ooredoo Money's send money.
+- Turkey: Paycell's send money.
 
 ## 0.3.0 (2026-12-19)
 
