@@ -1,0 +1,145 @@
+{
+    "country": "MY",
+    "services": [
+        {
+            "service": "my.touch_n_go",
+            "name": "Touch 'n Go eWallet",
+            "provider": "TNG Digital",
+            "telcos": [],
+            "currencies": [
+                "MYR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Touch 'n Go: eWallet digital handbook, 2.3 How to transfer funds (\"key in the recipient's mobile number that is registered with TNG eWallet\").",
+                        "url": "https://www.touchngo.com.my/assets/pdf/TNG_eWallet_user_guide.pdf",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "my.grabpay",
+            "name": "GrabPay",
+            "provider": "GPay Network",
+            "telcos": [],
+            "currencies": [
+                "MYR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Grab: help page on transferring your balance (Send, the recipient's name or mobile number, the amount).",
+                        "url": "https://help.grab.com/passenger/en-my/360029791152",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "my.shopeepay",
+            "name": "ShopeePay",
+            "provider": "ShopeePay Malaysia",
+            "telcos": [],
+            "currencies": [
+                "MYR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Shopee: help page on transfers with ShopeePay (Transfer, a mobile number or username, the amount).",
+                        "url": "https://help.shopee.com.my/portal/4/article/78714",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "my.bigpay",
+            "name": "BigPay",
+            "provider": "BigPay Malaysia",
+            "telcos": [],
+            "currencies": [
+                "MYR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "BigPay: help page on transfers to another BigPay user (a contact's number or one added manually, the amount).",
+                        "url": "https://bigpaysupport.zendesk.com/hc/en-us/articles/7310443368333",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        },
+        {
+            "service": "my.kiple",
+            "name": "Kiple",
+            "provider": "Kiplepay",
+            "telcos": [],
+            "currencies": [
+                "MYR"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Kiple: support page on transfers to other Kiple users (the recipient's mobile number). Read through search results.",
+                        "url": "https://kiple.com/support/",
+                        "date": "2026-12-21"
+                    }
+                }
+            }
+        }
+    ]
+}

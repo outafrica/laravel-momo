@@ -2350,3 +2350,35 @@ The currency is LAK. After the first 0, mobile numbers are 20 and 8 digits, or 3
 - BCEL One: a bank's app.
 - LOCA Pay, ETL and T-Plus: nothing was found about a wallet that sends to a person.
 - Paying shops: done with the national QR code; no shop code to type was found.
+
+## Malaysia
+
+**Status:** all five approved by the maintainer on 2026-12-22. The sources were read on 2026-12-21; Kiple's through search results only.
+
+The currency is MYR. After the first 0, mobile numbers have 9 digits, or 10 for those starting 011. So a number with a digit too many can be as long as one starting 011: it gets the `unknown_prefix` warning, not an error. Numbers starting 015 are mostly internet phone numbers, not mobile ones. Google lists Malaysia as having number portability, so the network it names is the one that first had the number. No page found ties a wallet to one network, so no number gets a warning for its network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Touch 'n Go eWallet (`my.touch_n_go`) | TNG Digital | none | `send_money` | `phone` "Phone number" | none documented | [Handbook](https://www.touchngo.com.my/assets/pdf/TNG_eWallet_user_guide.pdf) | the provider's own guide |
+| GrabPay (`my.grabpay`) | GPay Network | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://help.grab.com/passenger/en-my/360029791152) | the provider's own help page |
+| ShopeePay (`my.shopeepay`) | ShopeePay Malaysia | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://help.shopee.com.my/portal/4/article/78714) | the provider's own help page |
+| BigPay (`my.bigpay`) | BigPay Malaysia | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://bigpaysupport.zendesk.com/hc/en-us/articles/7310443368333) | the provider's own help page |
+| Kiple (`my.kiple`) | Kiplepay | none | `send_money` | `phone` "Phone number" | none documented | [Support page](https://kiple.com/support/) | the provider's own steps (via search result) |
+
+- **Touch 'n Go eWallet:** Transfer, then a recipient or their mobile number registered with TNG eWallet, the amount and a purpose, which starts filled in as "Fund Transfer" and is left out here. Only verified users can transfer, its [help page](https://support.tngdigital.com.my/hc/en-my/articles/360045257833) says.
+- **GrabPay:** Balance, GrabPay Wallet, Send, then the recipient's name or mobile number and the amount. Both wallets must be upgraded.
+- **ShopeePay:** Transfer, then a mobile number registered with Shopee or a Shopee username, the amount and an optional description. This field takes the phone number only. Only identity-verified accounts can transfer.
+- **BigPay:** More, BigPay Transfer, then a contact's number or one added manually, the amount and an optional note.
+- **Kiple:** a transfer to another Kiple user starts with the recipient's mobile number (via search result); its services page also mentions an email address. Its site blocks automated visits. Its [Google Play listing](https://play.google.com/store/apps/details?id=com.mobi.wallet) says it is licensed by Bank Negara Malaysia.
+
+### Not included
+
+- Boost: its wallet has been suspended since 15 December 2026; its [site](https://myboost.co/product-disclosure) says Boost Wallet services remain unavailable. Its steps took the recipient's number (via search result). Check again before the next release.
+- MCash: it has wallet-to-wallet transfers, but its [help page](https://www.mcash.my/need-help) names a mobile number only for DuitNow transfers.
+- S Pay Global: it sends by username (via search result); its help page timed out, then was not found.
+- Setel: it sends through DuitNow, a bank system.
+- Merchantrade Money: it sends from card to card (via search result). Merchantrade bought Valyou in 2020.
+- Instapay: it lists transfers to other users, but no steps were found.
+- AEON Wallet, WeChat Pay Malaysia, Presto and Fave: nothing was found about sending to a person.
+- MAE and the digital banks: bank accounts.
+- Paying shops: done with DuitNow QR codes; no shop code to type was found.
