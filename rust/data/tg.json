@@ -1,0 +1,35 @@
+{
+    "country": "TG",
+    "services": [
+        {
+            "service": "tg.mixx",
+            "name": "Mixx by Yas",
+            "provider": "Togocom",
+            "telcos": [
+                "Togo Telecom"
+            ],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Mixx by Yas App Store listing (seller Holding Togolaise des Communications Electroniques (Togocom) SA): transfer to other Mixx by Yas accounts, banks and e-wallets in Togo, picking saved contacts. Taptap Send's Togo page: the recipient's Mixx by Yas registered phone number.",
+                        "url": "https://apps.apple.com/us/app/mixx-togo/id6443914936",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

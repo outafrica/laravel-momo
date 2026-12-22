@@ -135,4 +135,5 @@ The first release, with Kenya.
 - Tonga: MyCash's send money, a plain phone field that warns for other networks' numbers, on Digicel Fiji's journey.
 - Moldova: moldcell money's send money, a plain phone field open to every network, as Moldcell publishes no prompts.
 - Russia: ЮMoney's send money to another wallet, a phone field (the recipient may also be a wallet number or email, which Momo leaves out).
+- Togo: Mixx by Yas's send money, a plain phone field that warns for Moov numbers, as Togocom publishes no prompts.
 - The same answers in PHP, Rust and Go, held to shared cases and fuzz tested in all three.

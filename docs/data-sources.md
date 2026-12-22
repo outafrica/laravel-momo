@@ -2978,3 +2978,16 @@ The currency is RUB. Mobile numbers are 10 digits after +7, with the trunk prefi
 
 - **ЮMoney:** the wallet of NKO YuMani LLC, a non-bank credit organisation in the Sber group. Its transfer page says the recipient can be a wallet number, a phone number or an email, then the amount, then the wallet balance as the source; Momo takes the phone number. Any network's number works, so none warns. Only named or identified wallets can send.
 - **Left out:** SBP (the Faster Payments System), a bank rail that ЮMoney also joins.
+
+## Togo
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is XOF. Mobile numbers are 8 digits after +228, with no trunk prefix, and numbers can't move between networks. Google names Togo Telecom and Moov among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Mixx by Yas (`tg.mixx`) | Togocom | `Togo Telecom` | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/us/app/mixx-togo/id6443914936) | a plain phone field: the provider publishes no prompts |
+
+- **Mixx by Yas:** the wallet of Togocom (formerly TMoney). Its App Store listing says you transfer to other Mixx by Yas accounts, banks and e-wallets in Togo, picking saved contacts instead of typing account numbers; Taptap Send's Togo page says the recipient needs their Mixx by Yas registered phone number, and the maintainer approved it on that evidence. Google names Togocom's numbers Togo Telecom, so a Moov number warns. It publishes no prompts, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
+- **Left out:** Flooz (Moov Money), whose own pages don't say the recipient is found by phone number; Gozem Money, launched in October 2025 with NSIA Banque, whose sending isn't described; Coris Money, Coris Bank's wallet.

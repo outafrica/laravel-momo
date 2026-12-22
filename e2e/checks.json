@@ -1138,5 +1138,13 @@
     {"service": "ru.yoomoney", "journey": "send_money", "field": "phone", "value": "8 (301) 123-45-67", "valid": false, "complete": true, "can_complete": false, "formatted": "83011234567", "reason": "invalid_number", "why": "a landline"},
     {"service": "ru.yoomoney", "journey": "send_money", "field": "phone", "value": "900045678", "valid": false, "complete": false, "can_complete": true, "formatted": "900045678", "why": "a digit short"},
     {"service": "ru.yoomoney", "journey": "send_money", "field": "phone", "value": "90004567895", "valid": false, "complete": false, "can_complete": false, "formatted": "90004567895", "reason": "invalid_number", "why": "a digit too many"},
-    {"service": "ru.yoomoney", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "ru.yoomoney", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "tg.mixx", "journey": "send_money", "field": "phone", "value": "70 00 23 45", "valid": true, "complete": true, "can_complete": true, "formatted": "+22870002345", "why": "a Togo Telecom number"},
+    {"service": "tg.mixx", "journey": "send_money", "field": "phone", "value": "78 00 23 45", "valid": true, "complete": true, "can_complete": true, "formatted": "+22878002345", "warnings": ["other_telco"], "why": "a Moov number: Mixx by Yas is Togo Telecom's, so it warns"},
+    {"service": "tg.mixx", "journey": "send_money", "field": "phone", "value": "+228 70 00 23 45", "valid": true, "complete": true, "can_complete": true, "formatted": "+22870002345", "why": "a Togo Telecom number with the calling code"},
+    {"service": "tg.mixx", "journey": "send_money", "field": "phone", "value": "22870002345", "valid": true, "complete": true, "can_complete": true, "formatted": "+22870002345", "why": "a Togo Telecom number, the calling code without +"},
+    {"service": "tg.mixx", "journey": "send_money", "field": "phone", "value": "22 21 23 45", "valid": false, "complete": true, "can_complete": false, "formatted": "22212345", "reason": "invalid_number", "why": "a landline"},
+    {"service": "tg.mixx", "journey": "send_money", "field": "phone", "value": "7000234", "valid": false, "complete": false, "can_complete": true, "formatted": "7000234", "why": "a digit short"},
+    {"service": "tg.mixx", "journey": "send_money", "field": "phone", "value": "700023455", "valid": false, "complete": false, "can_complete": false, "formatted": "700023455", "reason": "invalid_number", "why": "a digit too many"},
+    {"service": "tg.mixx", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]
