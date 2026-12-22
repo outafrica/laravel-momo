@@ -2568,3 +2568,25 @@ The currency is IQD. Mobile numbers are 07 followed by 9 digits. Google names As
 - AsiaHawala, now AsiaPay (Asiacell): Asiacell's own page covers bill payment only; sending to a number appears only in a 2019 case study by Comviva, the vendor.
 - NassWallet: its site failed to load twice, and its App Store listing no longer says how the recipient is chosen.
 - Qi Card and the banks: bank systems.
+
+## Jordan
+
+**Status:** approved by the maintainer on 2026-12-22. The sources were read on 2026-12-22.
+
+The currency is JOD. Mobile numbers are 07 followed by 8 digits. Google names Zain JO (079, and ranges such as 072), Umniah (078) and Orange (077), and lists number portability. JoPACC, which runs JoMoPay, the switch joining every Jordanian wallet, says in its [JoMoPay FAQs](https://www.jopacc.com/faqs/jomopay-faqs) that anyone with a Jordanian mobile line can open a wallet and that no bank account is needed, so neither wallet is tied to a network and no number warns for its network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Orange Money (`jo.orange_money`) | Orange Jordan | none | `send_money` | `phone` "Mobile number" | none documented | [FAQs](https://orange.jo/en/orange-money/faqs) | the provider's own page, in English |
+| Zain Cash (`jo.zaincash`) | Zain Jordan | none | `send_money` | `phone` "Phone number" | none documented | [Zain apps page](https://jo.zain.com/english/Pages/ZainLife.aspx) | Zain Cash Iraq's `send_money` |
+
+- **Orange Money:** the FAQ answers "How do I transfer money from my wallet to another mobile wallet?": choose Money transfer and enter the mobile number that you want to transfer money to. The app takes any number; the USSD menu *999# is for Orange lines only.
+- **Zain Cash:** Zain Jordan's apps page says Zain Cash lets you pay bills, transfer money and recharge. It names no prompts, so the fields come from Zain Cash's send money in Iraq, Zain's wallet there (the maintainer's rule of 2026-12-19).
+
+### Not included
+
+JoPACC lists eight wallet companies. These six have no page found that says they send to a phone number:
+
+- Dinarak: its FAQ shows transfers between wallets but only says to enter the beneficiary's details; its page sends by phone number or alias only through CliQ, the banks' instant payment system.
+- UWallet (Umniah): its site rejected the request; Umniah's 2021 article says transfers go by wallet number, alias or IBAN.
+- MEPS National Wallet, MadPay, Alawneh Pay and GatetoPay Wallet: only app-store listings or nothing.

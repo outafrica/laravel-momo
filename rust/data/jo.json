@@ -1,0 +1,61 @@
+{
+    "country": "JO",
+    "services": [
+        {
+            "service": "jo.orange_money",
+            "name": "Orange Money",
+            "provider": "Orange Jordan",
+            "telcos": [],
+            "currencies": [
+                "JOD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Orange Jordan: Orange Money FAQs (How do I transfer money from my wallet to another mobile wallet: choose Money transfer and enter the mobile number that you want to transfer money to; the app works for any number, USSD *999# for Orange lines only)",
+                        "url": "https://orange.jo/en/orange-money/faqs",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "jo.zaincash",
+            "name": "Zain Cash",
+            "provider": "Zain Jordan",
+            "telcos": [],
+            "currencies": [
+                "JOD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Zain Jordan: Zain apps page (Zain Cash: pay bills, transfer money, recharge). It names no prompts, so the fields come from Zain Cash's send money in Iraq, Zain's wallet there.",
+                        "url": "https://jo.zain.com/english/Pages/ZainLife.aspx",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
