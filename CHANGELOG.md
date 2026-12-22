@@ -131,4 +131,5 @@ The first release, with Kenya.
 - Solomon Islands: M-SELEN's send money, a plain phone field open to every network, as Our Telekom publishes no prompts.
 - Vanuatu: MyCash's send money, a plain phone field that warns for other networks' numbers, on Digicel Fiji's journey.
 - Cook Islands: E-Moni's send money, a phone field labelled from Vodafone's steps that warns for other networks' numbers.
+- Samoa: MyCash's send money, a plain phone field that warns for other networks' numbers, on Digicel Fiji's journey.
 - The same answers in PHP, Rust and Go, held to shared cases and fuzz tested in all three.

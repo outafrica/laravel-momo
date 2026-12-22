@@ -1096,5 +1096,13 @@
     {"service": "ck.emoni", "journey": "send_money", "field": "phone", "value": "21 234", "valid": false, "complete": true, "can_complete": false, "formatted": "21234", "reason": "invalid_number", "why": "a landline"},
     {"service": "ck.emoni", "journey": "send_money", "field": "phone", "value": "5023", "valid": false, "complete": false, "can_complete": true, "formatted": "5023", "why": "a digit short"},
     {"service": "ck.emoni", "journey": "send_money", "field": "phone", "value": "502345", "valid": false, "complete": false, "can_complete": false, "formatted": "502345", "reason": "invalid_number", "why": "a digit too many"},
-    {"service": "ck.emoni", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "ck.emoni", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "ws.mycash", "journey": "send_money", "field": "phone", "value": "71 00345", "valid": true, "complete": true, "can_complete": true, "formatted": "+6857100345", "warnings": ["other_telco"], "why": "a Vodafone number: MyCash is Digicel's, so it warns"},
+    {"service": "ws.mycash", "journey": "send_money", "field": "phone", "value": "72 00345", "valid": true, "complete": true, "can_complete": true, "formatted": "+6857200345", "why": "a Digicel number"},
+    {"service": "ws.mycash", "journey": "send_money", "field": "phone", "value": "+685 71 00345", "valid": true, "complete": true, "can_complete": true, "formatted": "+6857100345", "warnings": ["other_telco"], "why": "a Vodafone number with the calling code: MyCash is Digicel's, so it warns"},
+    {"service": "ws.mycash", "journey": "send_money", "field": "phone", "value": "6857100345", "valid": true, "complete": true, "can_complete": true, "formatted": "+6857100345", "warnings": ["other_telco"], "why": "a Vodafone number, the calling code without +: MyCash is Digicel's, so it warns"},
+    {"service": "ws.mycash", "journey": "send_money", "field": "phone", "value": "22123", "valid": false, "complete": false, "can_complete": true, "formatted": "22123", "why": "a landline"},
+    {"service": "ws.mycash", "journey": "send_money", "field": "phone", "value": "710034", "valid": false, "complete": false, "can_complete": true, "formatted": "710034", "why": "a digit short"},
+    {"service": "ws.mycash", "journey": "send_money", "field": "phone", "value": "71003455", "valid": false, "complete": false, "can_complete": true, "formatted": "71003455", "why": "a digit too many"},
+    {"service": "ws.mycash", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]
