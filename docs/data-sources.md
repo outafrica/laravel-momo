@@ -2686,3 +2686,18 @@ The currency is TJS. Mobile numbers are 9 digits with no trunk prefix, so a lead
 
 - **MegaFon Life:** the app of TT mobile, which trades as MegaFon Tajikistan, linked from megafon.tj. Its wallet sends money, and its list of new features includes transfer by phone number. Its FAQ says the app is open to subscribers of every Tajik network, so no number warns for its network. It publishes no prompts, and no MegaFon wallet is listed in another country, so send money is a plain phone field.
 - **Left out:** TezSum, Tcell's wallet, as Tcell's page for it is gone and its own site is down; MyBabilon, as no page describes transfers by phone; and banks' and lenders' apps (Alif Mobi, Eskhata Online, Amonat Mobile, Arvand, IMON Online, Humo Online, Dushanbe City).
+
+## Armenia
+
+**Status:** approved by the maintainer on 2026-12-22. The sources were read on 2026-12-22.
+
+The currency is AMD. Mobile numbers are 8 digits after the trunk 0, and numbers can move between networks. Google names Team Telecom Armenia, Ucom and VivaCell-MTS.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Telcell Wallet (`am.telcell_wallet`) | Tel-Cell | none | `send_money` | `phone` "Phone number" | none documented | [Telcell Wallet](https://telcell.am/en/money-transfer) | a plain phone field: the provider publishes no prompts |
+| MobiDram (`am.mobidram`) | MobiDram | none | `send_money` | `phone` "Phone number" | none documented | [MobiDram](https://mobidram.viva.am/en/f-a-q/mobile-wallet) | a plain phone field: the provider publishes no prompts |
+
+- **Telcell Wallet:** Tel-Cell's wallet. You sign up with your phone number and an SMS code, with no bank needed, and Telcell's transfer page says money sent to a +374 phone number arrives in the wallet. The recipient's wallet must be verified, as wallets in guest status are turned down. Any +374 line can hold one, so no number warns for its network. Telcell publishes no prompts, and no Telcell wallet is listed in another country, so send money is a plain phone field.
+- **MobiDram:** the wallet of MobiDram CJSC, VivaCell-MTS's company. Its FAQ says the phone number or e-mail address you register with becomes your Account ID, and that people who are not VivaCell-MTS subscribers can use every service; Premium clients send money between accounts. It publishes no prompts, so send money is a plain phone field.
+- **Left out:** Idram, as its site offers transfers only to another Idram ID, a 9-digit wallet number, and no page says a wallet can be found by phone number; and banks' phone transfers (IDBank, Evocabank, Unibank, VTB Armenia, Ameriabank).
