@@ -1,0 +1,33 @@
+{
+    "country": "TJ",
+    "services": [
+        {
+            "service": "tj.megafon_life",
+            "name": "MegaFon Life",
+            "provider": "TT mobile",
+            "telcos": [],
+            "currencies": [
+                "TJS"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MegaFon Life: the app's wallet sends money; What's new lists Transfer by phone number, a new way to send money to family and friends. The FAQ says the app is open to subscribers of every Tajik network.",
+                        "url": "https://life.tj/",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

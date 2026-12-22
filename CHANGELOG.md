@@ -88,6 +88,7 @@ Every release is listed here, newest first.
 - Yemen: ONE Cash's send money.
 - Kazakhstan: Qplus's send money.
 - Kyrgyzstan: O!Dengi's send money.
+- Tajikistan: MegaFon Life's send money, a plain phone field, as MegaFon publishes no prompts.
 
 ## 0.3.0 (2026-12-19)
 

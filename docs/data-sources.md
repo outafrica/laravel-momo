@@ -2673,3 +2673,16 @@ The currency is KGS. Mobile numbers are 9 digits after a trunk 0. Google names N
 
 - **O!Dengi:** run by Green Telecom Service, a payment company licensed by the National Bank, with O!Bank issuing its e-money. Its announcement of 29 February 2024 says to open the O!Dengi wallet in the My O! app, choose Money Transfer, then Money Transfer by Phone Number, and enter the recipient's phone number. No page ties it to O!'s lines, so no number warns for its network.
 - **Left out:** Elsom, Balance.kg and MegaPay, as their sites didn't answer. Elpay and banks' apps are payments between bank accounts.
+
+## Tajikistan
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is TJS. Mobile numbers are 9 digits with no trunk prefix, so a leading 0 makes a number invalid. Google names Megafon, ZET-MOBILE, Tcell, Babilon-M, O-Mobile and Anor.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MegaFon Life (`tj.megafon_life`) | TT mobile | none | `send_money` | `phone` "Phone number" | none documented | [MegaFon Life](https://life.tj/) | a plain phone field: the provider publishes no prompts |
+
+- **MegaFon Life:** the app of TT mobile, which trades as MegaFon Tajikistan, linked from megafon.tj. Its wallet sends money, and its list of new features includes transfer by phone number. Its FAQ says the app is open to subscribers of every Tajik network, so no number warns for its network. It publishes no prompts, and no MegaFon wallet is listed in another country, so send money is a plain phone field.
+- **Left out:** TezSum, Tcell's wallet, as Tcell's page for it is gone and its own site is down; MyBabilon, as no page describes transfers by phone; and banks' and lenders' apps (Alif Mobi, Eskhata Online, Amonat Mobile, Arvand, IMON Online, Humo Online, Dushanbe City).
