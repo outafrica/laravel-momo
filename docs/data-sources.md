@@ -2660,3 +2660,16 @@ The currency is KZT. Mobile numbers are 8 then 10 digits; Kazakhstan shares the 
 | Qplus (`kz.qplus`) | QIWI Kazakhstan | none | `send_money` | `phone` "Phone number" | none documented | [FAQ](https://qiwi.kz/Support/Faq) | the provider's own FAQ, in Russian |
 
 - **Qplus:** the QIWI wallet in Kazakhstan, run by the payment organisation QIWI Kazakhstan (the group renamed itself NanduQ in 2025). Its FAQ says to choose Payments and transfers, then To Qplus (transfers between wallets), then enter the recipient's phone number, pay from Qplus and enter the amount. No page ties it to one network, and numbers are portable, so no number warns for its network.
+
+## Kyrgyzstan
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is KGS. Mobile numbers are 9 digits after a trunk 0. Google names Nur Telecom (O!), ALFA Telecom (MegaCom), Sky mobile (Beeline), Aktel, Katel, Winline, Sotel and Smart Connect.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| O!Dengi (`kg.o_dengi`) | Green Telecom Service | none | `send_money` | `phone` "Phone number" | none documented | [Phone transfers](https://dengi.kg/en/news/-o-dengizapustil-servis-perevodov-po-nomeru-telefona) | the provider's own announcement |
+
+- **O!Dengi:** run by Green Telecom Service, a payment company licensed by the National Bank, with O!Bank issuing its e-money. Its announcement of 29 February 2024 says to open the O!Dengi wallet in the My O! app, choose Money Transfer, then Money Transfer by Phone Number, and enter the recipient's phone number. No page ties it to O!'s lines, so no number warns for its network.
+- **Left out:** Elsom, Balance.kg and MegaPay, as their sites didn't answer. Elpay and banks' apps are payments between bank accounts.

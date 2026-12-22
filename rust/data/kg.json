@@ -1,0 +1,33 @@
+{
+    "country": "KG",
+    "services": [
+        {
+            "service": "kg.o_dengi",
+            "name": "O!Dengi",
+            "provider": "Green Telecom Service",
+            "telcos": [],
+            "currencies": [
+                "KGS"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "O!Dengi: O!Dengi has launched the first universal service for money transfer by phone number (My O! app, O!Dengi wallet, Money Transfer, Money Transfer by Phone Number, enter the recipient's phone number).",
+                        "url": "https://dengi.kg/en/news/-o-dengizapustil-servis-perevodov-po-nomeru-telefona",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
