@@ -2796,3 +2796,19 @@ The currency is DOP. Numbers use the North American plan (+1 809, 829 and 849), 
 
 - **Billet:** the wallet of Tu Pana S.A., a company of the BHD financial group, opened with only an ID card and a phone. Its home page says real-time transfers go to any number, and that to send money you only need the person's phone number; Ria's Billet page agrees that a Billet wallet is found by its mobile number. It isn't a telco's wallet, so no number warns for its network. It publishes no prompts, and no Billet wallet is listed in another country, so send money is a plain phone field. Shops are paid with a Billet code or QR, not a phone number, so there is no buy goods journey.
 - **Left out:** Qik (Banco BHD's digital bank) and e.fectivo Móvil (Claro with Banco Popular), banks' services. Altice's wallets were not found.
+
+## Haiti
+
+**Status:** approved by the maintainer on 2026-12-22. The sources were read on 2026-12-22.
+
+The currency is HTG. Mobile numbers are 8 digits after +509, with no trunk prefix, and numbers can't move between networks. Google names Digicel and Natcom; it names no network for the 45 range.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MonCash (`ht.moncash`) | Digicel Group Limited | `Digicel` | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/us/app/moncash/id1498332907) | a plain phone field: the provider publishes no prompts |
+| Natcash (`ht.natcash`) | National Telecom S.A. | `Natcom` | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/us/app/natcash-natcom/id1613464862) | a plain phone field: the provider publishes no prompts |
+
+- **MonCash:** Digicel's wallet. Its App Store listing says you sign up on your Digicel phone and transfer to other MonCash accounts, and its November 2024 release added typing in a merchant code or a phone number. The listing doesn't say outright that the recipient is found by phone number; Ria's MonCash page does, and the maintainer approved it on that evidence. A Natcom number warns. Merchants are paid by their ID number, not a phone number, so there is no buy goods journey.
+- **Natcash:** Natcom's wallet. Its App Store listing says you can transfer money to any Natcom customer in Haiti; Western Union's Haiti page says a Natcash transfer needs the wallet's mobile number, and the maintainer approved it on that evidence. A Digicel number warns. Shops are paid by QR, so there is no buy goods journey.
+- **Both:** neither publishes prompts, and neither is listed in another country, so send money is a plain phone field.
+- **Left out:** Lajancash (Haitipay), which wasn't found; UniMobile (Unibank's app) and Payiti, an app that pays into MonCash and Natcash.
