@@ -1,0 +1,33 @@
+{
+    "country": "PY",
+    "services": [
+        {
+            "service": "py.tigomoney",
+            "name": "Tigo Money",
+            "provider": "Telefónica Celular del Paraguay S.A.",
+            "telcos": [],
+            "currencies": [
+                "PYG"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Billetera Tigo Money Paraguay App Store listing (seller Telefonica Celular del Paraguay S.A.): send and receive money in Paraguay. Última Hora (24 October 2020): enter the recipient's mobile number, then pick the operator.",
+                        "url": "https://apps.apple.com/py/app/billetera-tigo-money-paraguay/id1589504689",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

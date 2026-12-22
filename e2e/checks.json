@@ -1044,5 +1044,15 @@
     {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "220 1234", "valid": false, "complete": true, "can_complete": false, "formatted": "2201234", "reason": "invalid_number", "why": "a landline"},
     {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "600023", "valid": false, "complete": false, "can_complete": true, "formatted": "600023", "why": "a digit short"},
     {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "60002345", "valid": false, "complete": false, "can_complete": false, "formatted": "60002345", "reason": "invalid_number", "why": "a digit too many"},
-    {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "gy.mmg", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "py.tigomoney", "journey": "send_money", "field": "phone", "value": "0951 056789", "valid": true, "complete": true, "can_complete": true, "formatted": "+595951056789", "why": "a VOX number"},
+    {"service": "py.tigomoney", "journey": "send_money", "field": "phone", "value": "0971 056789", "valid": true, "complete": true, "can_complete": true, "formatted": "+595971056789", "why": "a Personal number"},
+    {"service": "py.tigomoney", "journey": "send_money", "field": "phone", "value": "0981 056789", "valid": true, "complete": true, "can_complete": true, "formatted": "+595981056789", "why": "a Tigo number"},
+    {"service": "py.tigomoney", "journey": "send_money", "field": "phone", "value": "0991 056789", "valid": true, "complete": true, "can_complete": true, "formatted": "+595991056789", "why": "a Claro number"},
+    {"service": "py.tigomoney", "journey": "send_money", "field": "phone", "value": "+595 951 056789", "valid": true, "complete": true, "can_complete": true, "formatted": "+595951056789", "why": "a VOX number with the calling code"},
+    {"service": "py.tigomoney", "journey": "send_money", "field": "phone", "value": "595951056789", "valid": true, "complete": true, "can_complete": true, "formatted": "+595951056789", "why": "a VOX number, the calling code without +"},
+    {"service": "py.tigomoney", "journey": "send_money", "field": "phone", "value": "(021) 234 5678", "valid": false, "complete": true, "can_complete": false, "formatted": "0212345678", "reason": "invalid_number", "why": "a landline"},
+    {"service": "py.tigomoney", "journey": "send_money", "field": "phone", "value": "095105678", "valid": false, "complete": false, "can_complete": true, "formatted": "095105678", "why": "a digit short"},
+    {"service": "py.tigomoney", "journey": "send_money", "field": "phone", "value": "09510567895", "valid": false, "complete": false, "can_complete": false, "formatted": "09510567895", "reason": "invalid_number", "why": "a digit too many"},
+    {"service": "py.tigomoney", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]

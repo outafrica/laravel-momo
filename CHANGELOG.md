@@ -126,4 +126,5 @@ The first release, with Kenya.
 - Kenya's data: M-PESA, Airtel Money and T-Kash, each journey with the provider's own source.
 - Bolivia: Tigo Money's send money, a plain phone field open to every network, as Tigo publishes no prompts.
 - Guyana: MMG's send money, a plain phone field open to every network, from MMG's steps.
+- Paraguay: Tigo Money's send money, a plain phone field open to every network, as Tigo publishes no prompts.
 - The same answers in PHP, Rust and Go, held to shared cases and fuzz tested in all three.

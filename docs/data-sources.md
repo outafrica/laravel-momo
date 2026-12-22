@@ -2862,3 +2862,16 @@ The currency is GYD. Mobile numbers are 7 digits after +592, with no trunk prefi
 | MMG (`gy.mmg`) | Guyana Telephone & Telegraph Co. Ltd | none | `send_money` | `phone` "Phone number" | none documented | [MMG's how it works page](https://mmg.gy/works/) | a plain phone field: the provider publishes no prompts |
 
 - **MMG (Mobile Money Guyana):** the wallet of GTT (now One Communications). Its how-it-works page gives the steps: tap Pay, Send Money, search the recipient's number, then the amount. Its FAQ says MMG works on any mobile network (One Communications, Digicel or ENet), so no number warns. The steps don't give a field label, so send money is a plain phone field. Merchants are found by name or number, and the number isn't said to be a phone number, so there is no buy goods journey.
+
+## Paraguay
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is PYG. Mobile numbers are 9 digits after +595, with the trunk prefix 0, and numbers can move between networks. Google names VOX, Personal, Tigo and Claro among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Tigo Money (`py.tigomoney`) | Telefónica Celular del Paraguay S.A. | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/py/app/billetera-tigo-money-paraguay/id1589504689) | a plain phone field: the provider publishes no prompts |
+
+- **Tigo Money:** Tigo's wallet (Telefónica Celular del Paraguay S.A.). Its App Store listing says you send and receive money in Paraguay; Última Hora (October 2020) describes *555#, option 8, entering the recipient's mobile number and then picking their operator, and the maintainer's rules accept a telco wallet on that evidence. It sends to Claro, Personal and Zimple too, so no number warns. It publishes no field labels, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
+- **Left out:** Personal Pay, Zimple and Claro Giros, whose pages don't say the recipient is found by phone number.
