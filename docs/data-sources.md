@@ -2467,3 +2467,26 @@ The currency is SGD. Mobile numbers have 8 digits and start 8 or 9, with no trun
 - YouTrip, Atome, FavePay, ShopBack Pay and the NETS app: no transfer to a person by phone number was found.
 - Revolut and Wise: app accounts, like Venmo, which are left out.
 - Paying shops: done with SGQR and PayNow QR codes; no shop code to type was found.
+
+## Thailand
+
+**Status:** both approved by the maintainer on 2026-12-22. The sources were read on 2026-12-22.
+
+The currency is THB. Mobile numbers are 0 followed by 9 digits. Google names AIS, DTAC, True Move and Penguin SIM as the networks; numbers starting 060 are internet phone numbers. Numbers can be moved between networks, so the network Google names is the one that first had the number. No page found ties a wallet to one network, so no number gets a warning for its network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| TrueMoney Wallet (`th.truemoney`) | True Money | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://support.truemoney.com/en/knowledge-base/transfer-to-truemoney-wallet-account/) | the provider's own help page, in Thai |
+| ShopeePay (`th.shopeepay`) | ShopeePay (Thailand) | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://help.shopee.co.th/portal/4/article/80489) | the provider's own help page, in Thai |
+
+- **TrueMoney Wallet:** Transfer, Transfer to TrueMoney account, then the recipient's mobile phone number or a contact, the amount and an optional message. Its English help page calls the field the "destination account number"; the Thai one says the mobile phone number.
+- **ShopeePay:** Transfer, then a phone number registered with ShopeePay or a Shopee username, the amount, an optional message and the PIN. This field takes the phone number only. A number with no ShopeePay account has 24 hours to open one.
+
+### Not included
+
+- mPay: AIS ended it on 1 November 2023 (via search result).
+- Dolfin: ended in 2023 (via search result).
+- LINE Pay: still running in Thailand, but it sends money to LINE friends; no steps using a phone number were found.
+- PromptPay: a bank system.
+- Paotang and the banks' apps: bank apps.
+- Paying shops: done with Thai QR codes; no shop code to type was found.

@@ -74,6 +74,7 @@ Every release is listed here, newest first.
 - Myanmar: KBZPay's, WavePay's, AYA Pay's, OK$'s and MytelPay's send money, and OK$'s Buy Goods.
 - Philippines: GCash's, Maya's, ShopeePay's, Coins.ph's and PalawanPay's send money.
 - Singapore: GrabPay's, ShopeePay's, Dash's and DBS PayLah!'s send money.
+- Thailand: TrueMoney Wallet's and ShopeePay's send money.
 
 ## 0.3.0 (2026-12-19)
 

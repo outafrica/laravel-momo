@@ -1,0 +1,61 @@
+{
+    "country": "TH",
+    "services": [
+        {
+            "service": "th.truemoney",
+            "name": "TrueMoney Wallet",
+            "provider": "True Money",
+            "telcos": [],
+            "currencies": [
+                "THB"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "TrueMoney: help page on transferring to a TrueMoney account (Transfer, Transfer to TrueMoney account, the recipient's mobile phone number or a contact, the amount, an optional message). The steps are in Thai; its English page calls the field the destination account number.",
+                        "url": "https://support.truemoney.com/en/knowledge-base/transfer-to-truemoney-wallet-account/",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "th.shopeepay",
+            "name": "ShopeePay",
+            "provider": "ShopeePay (Thailand)",
+            "telcos": [],
+            "currencies": [
+                "THB"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Shopee: help page on transferring with ShopeePay (Transfer, to a phone number registered with ShopeePay or a Shopee username, the amount, an optional message, the PIN). The page is in Thai.",
+                        "url": "https://help.shopee.co.th/portal/4/article/80489",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
