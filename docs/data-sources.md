@@ -2490,3 +2490,27 @@ The currency is THB. Mobile numbers are 0 followed by 9 digits. Google names AIS
 - PromptPay: a bank system.
 - Paotang and the banks' apps: bank apps.
 - Paying shops: done with Thai QR codes; no shop code to type was found.
+
+## Viet Nam
+
+**Status:** all four approved by the maintainer on 2026-12-22. The sources were read on 2026-12-22.
+
+The currency is VND. Mobile numbers are 0 followed by 9 digits. Google names Viettel, Vinaphone, MobiFone, Vietnamobile and G-Mobile as the networks; some mobile ranges, such as 099, have no network named, and ranges such as 052 and 055 are not in use. Numbers can be moved between networks, so the network Google names is the one that first had the number. No page found ties a wallet to one network, so no number gets a warning for its network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| MoMo (`vn.momo`) | M_Service | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://www.momo.vn/hoi-dap/momo-hien-dang-co-cac-hinh-thuc-chuyen-tien-nao) | the provider's own help page, in Vietnamese |
+| Viettel Money (`vn.viettelmoney`) | Viettel Digital Financial Services | none | `send_money` | `phone` "Phone number" | none documented | [Service page](https://viettelmoney.vn/service/chuyen-tien-den-so-dien-thoai/) | the provider's own page, in Vietnamese |
+| Zalopay (`vn.zalopay`) | ZION JSC | none | `send_money` | `phone` "Phone number" | none documented | [Service page](https://zalopay.vn/dich-vu/chuyen-tien-vao-vi-zalopay) | the provider's own page, in Vietnamese |
+| ShopeePay (`vn.shopeepay`) | ShopeePay JSC | none | `send_money` | `phone` "Phone number" | none documented | [Blog guide](https://shopee.vn/blog/shopeepay-la-gi/) | the provider's own blog, in Vietnamese |
+
+- **MoMo:** its help page lists transferring by phone number, MoMo to MoMo, as the first way to send. Its step-by-step guide is pictures only.
+- **Viettel Money:** formerly ViettelPay. Its page says a transfer takes only the phone number of the app's user.
+- **Zalopay:** Transfer, Transfer to friends, then a Zalo friend or the recipient's Zalopay phone number, the amount and an optional message.
+- **ShopeePay:** Transfer, To ShopeePay wallet, then a phone number, a contact or a Shopee username, the amount and the password. This field takes the phone number only.
+
+### Not included
+
+- VNPT Money: vnptpay.vn rejected the request; search results say its Mobile Money sends only to VinaPhone numbers.
+- MobiFone Pay: no page of its own describing transfers was found.
+- VietQR and the banks' apps: bank systems.

@@ -1,0 +1,117 @@
+{
+    "country": "VN",
+    "services": [
+        {
+            "service": "vn.momo",
+            "name": "MoMo",
+            "provider": "M_Service",
+            "telcos": [],
+            "currencies": [
+                "VND"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MoMo: help page listing its ways to transfer; the first is transferring by phone number, MoMo to MoMo. The page is in Vietnamese; its step-by-step guide is pictures only.",
+                        "url": "https://www.momo.vn/hoi-dap/momo-hien-dang-co-cac-hinh-thuc-chuyen-tien-nao",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "vn.viettelmoney",
+            "name": "Viettel Money",
+            "provider": "Viettel Digital Financial Services",
+            "telcos": [],
+            "currencies": [
+                "VND"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Viettel Money: page on transferring to a phone number (Transfer, then the phone number of the app's user). The page is in Vietnamese; the later steps are pictures only.",
+                        "url": "https://viettelmoney.vn/service/chuyen-tien-den-so-dien-thoai/",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "vn.zalopay",
+            "name": "Zalopay",
+            "provider": "ZION JSC",
+            "telcos": [],
+            "currencies": [
+                "VND"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Zalopay: page on transferring to a Zalopay wallet, phone number tab (Transfer, Transfer to friends, a Zalo friend or the recipient's Zalopay phone number, the amount, an optional message). The page is in Vietnamese.",
+                        "url": "https://zalopay.vn/dich-vu/chuyen-tien-vao-vi-zalopay",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "vn.shopeepay",
+            "name": "ShopeePay",
+            "provider": "ShopeePay JSC",
+            "telcos": [],
+            "currencies": [
+                "VND"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Shopee: its blog's ShopeePay guide (Transfer, To ShopeePay wallet, a phone number, a contact or a Shopee username, the amount, the password). The page is in Vietnamese.",
+                        "url": "https://shopee.vn/blog/shopeepay-la-gi/",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

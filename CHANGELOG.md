@@ -75,6 +75,7 @@ Every release is listed here, newest first.
 - Philippines: GCash's, Maya's, ShopeePay's, Coins.ph's and PalawanPay's send money.
 - Singapore: GrabPay's, ShopeePay's, Dash's and DBS PayLah!'s send money.
 - Thailand: TrueMoney Wallet's and ShopeePay's send money.
+- Viet Nam: MoMo's, Viettel Money's, Zalopay's and ShopeePay's send money.
 
 ## 0.3.0 (2026-12-19)
 
