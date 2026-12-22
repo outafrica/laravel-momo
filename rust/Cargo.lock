@@ -130,9 +130,9 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
 name = "laravel-country-utils"
-version = "0.3.1"
+version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "99fb8bcb99593a4717e9e2f84cd0d229c4d96f20028245127bbe544c69cfb0b5"
+checksum = "96860c5e8b5c6b7b254aa316e501d977c7c426a8e008909437f78d43c0650403"
 dependencies = [
  "phonenumber",
  "regex",
@@ -142,7 +142,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-momo"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "laravel-country-utils",
  "serde",

@@ -1,6 +1,6 @@
 [package]
 name = "laravel-momo"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2024"
 rust-version = "1.99"
 description = "The fields a mobile money payment needs, and checks for them, for Laravel Rust, with the same answers as Laravel PHP and Go"
@@ -12,6 +12,6 @@ categories = ["parser-implementations", "finance"]
 include = ["src/**", "data/*.json", "LICENSE", "Cargo.toml"]
 
 [dependencies]
-laravel-country-utils = "0.3.1"
+laravel-country-utils = "0.5.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
