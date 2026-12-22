@@ -2757,3 +2757,16 @@ The currency is BHD. Numbers are 8 digits with no trunk prefix, and they can mov
 
 - **stc pay BH:** STC Bahrain's wallet. Its own site (web.stcpay.com.bh) refused the request, so the source is its App Store listing, which calls it a mobile wallet and says you send money to any stc pay number instantly. Nothing read ties it to stc lines, so `telcos` is empty and no number warns for its network (a maintainer decision). It publishes no prompts, and no stc pay wallet is listed in another country, so send money is a plain phone field. The listing describes card payments and bills, not paying a merchant by phone, so there is no `buy_goods`.
 - **Left out:** BenefitPay, as benefitpay.bh and benefit.bh both refused automated requests and it is the banks' payment app; Fawri and Fawri+, which are bank transfers; and banks' apps.
+
+## Israel
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is ILS. Mobile numbers are 9 digits starting with 5 after the trunk 0, and numbers can move between networks. Google names Pelephone, Cellcom, Hot Mobile, Orange, Home Cellular, Ooredoo and Golan Telecom.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| PayBox (`il.paybox`) | PayBox Ltd | none | `send_money` | `phone` "Phone number" | none documented | [FAQ](https://www.payboxapp.com/faq?section=s-transfer) | a plain phone field: the provider publishes no prompts |
+
+- **PayBox:** the wallet of PayBox Ltd. Its FAQ says you transfer to another user by choosing a contact or typing any phone number; someone without PayBox gets an SMS, and the money goes to their personal balance in PayBox. It is free for customers of all banks and issues its own non-bank card, so it is treated as a wallet, not a bank's app (a maintainer decision). It isn't a telco's wallet, so no number warns for its network. It publishes no prompts, and no PayBox wallet is listed in another country, so send money is a plain phone field.
+- **Left out:** Bit, which is Bank Hapoalim's app (its fees are in the bank's tariff and its login is the bank's); and other banks' apps.
