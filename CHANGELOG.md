@@ -83,6 +83,7 @@ Every release is listed here, newest first.
 - Qatar: Ooredoo Money's send money.
 - Turkey: Paycell's send money.
 - United Arab Emirates: etisalat money's and du Pay's send money.
+- Yemen: ONE Cash's send money.
 
 ## 0.3.0 (2026-12-19)
 

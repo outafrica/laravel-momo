@@ -2636,3 +2636,15 @@ The currency is AED. Mobile numbers are 0 then 9 digits: Google names Etisalat (
 ### Not included
 
 - NOW Money: its help page covers payroll, card top-ups and transfers abroad, but no transfer to a phone number in the UAE.
+
+## Yemen
+
+**Status:** approved by the maintainer on 2026-12-22. The sources were read on 2026-12-22.
+
+The currency is YER. Mobile numbers are 0 then 9 digits: Google names Yemen Mobile (77, 78), MTN (73), SabaFon (71) and Y (70), and lists no number portability.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| ONE Cash (`ye.one_cash`) | National Electronic Wallet Company | none | `send_money` | `phone` "Phone number" | none documented | [Services guide](https://onecashye.com/services-guide/) | the provider's own services guide and FAQ, in Arabic |
+
+- **ONE Cash:** its services guide says to choose Transfer money, then ONE Cash customer, then enter the recipient's details and the amount. It does not name the detail in one step: the field comes from its FAQ, where you register by entering your phone number, your account is on your phone number, and you are told to check the number sent to before sending. Sign-up takes any phone number and top-ups cover all networks, so no number warns for its network.

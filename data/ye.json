@@ -1,0 +1,33 @@
+{
+    "country": "YE",
+    "services": [
+        {
+            "service": "ye.one_cash",
+            "name": "ONE Cash",
+            "provider": "National Electronic Wallet Company",
+            "telcos": [],
+            "currencies": [
+                "YER"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "ONE Cash: services guide (Transfer money, ONE Cash customer, enter the recipient's details and the amount) and FAQ (you register with your phone number; your account is on your phone number; check the number sent to before sending).",
+                        "url": "https://onecashye.com/services-guide/",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
