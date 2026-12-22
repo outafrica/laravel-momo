@@ -2783,3 +2783,16 @@ The currency is OMR. Mobile numbers are 8 digits with no trunk prefix, and numbe
 
 - **Thawani Pay:** the wallet of Thawani Technologies LLC, which says it is licensed by the Central Bank of Oman as Oman's first non-bank payment app. Its home page lists mobile payments: sending money by phone number, alias or QR code. It isn't a telco's wallet, so no number warns for its network. It publishes no prompts, and no Thawani Pay wallet is listed in another country, so send money is a plain phone field. Shops are paid by QR code, not phone number, so there is no buy goods journey.
 - **Left out:** walletii by Ooredoo, whose listing never says the recipient is found by phone number; bm Wallet (Bank Muscat), BankDhofar's and Ahli Bank's wallets, which are banks' apps.
+
+## Dominican Republic
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is DOP. Numbers use the North American plan (+1 809, 829 and 849), 10 digits, and numbers can move between networks. Most ranges are "fixed line or mobile". Google names Claro, Altice, Tricom, Viva and Orange.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Billet (`do.billet`) | Tu Pana S.A. | none | `send_money` | `phone` "Phone number" | none documented | [home page](https://www.billet.do/) | a plain phone field: the provider publishes no prompts |
+
+- **Billet:** the wallet of Tu Pana S.A., a company of the BHD financial group, opened with only an ID card and a phone. Its home page says real-time transfers go to any number, and that to send money you only need the person's phone number; Ria's Billet page agrees that a Billet wallet is found by its mobile number. It isn't a telco's wallet, so no number warns for its network. It publishes no prompts, and no Billet wallet is listed in another country, so send money is a plain phone field. Shops are paid with a Billet code or QR, not a phone number, so there is no buy goods journey.
+- **Left out:** Qik (Banco BHD's digital bank) and e.fectivo Móvil (Claro with Banco Popular), banks' services. Altice's wallets were not found.

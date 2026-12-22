@@ -1,0 +1,33 @@
+{
+    "country": "DO",
+    "services": [
+        {
+            "service": "do.billet",
+            "name": "Billet",
+            "provider": "Tu Pana S.A.",
+            "telcos": [],
+            "currencies": [
+                "DOP"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Billet home page: Haz transferencias en tiempo real a cualquier número. Enviar dinero a tus contactos (Billetea): para enviar dinero solo necesitas el número de teléfono de la persona.",
+                        "url": "https://www.billet.do/",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
