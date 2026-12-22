@@ -1114,5 +1114,16 @@
     {"service": "to.mycash", "journey": "send_money", "field": "phone", "value": "20-123", "valid": false, "complete": false, "can_complete": true, "formatted": "20123", "why": "a landline"},
     {"service": "to.mycash", "journey": "send_money", "field": "phone", "value": "540012", "valid": false, "complete": false, "can_complete": true, "formatted": "540012", "why": "a digit short"},
     {"service": "to.mycash", "journey": "send_money", "field": "phone", "value": "54001235", "valid": false, "complete": false, "can_complete": false, "formatted": "54001235", "reason": "invalid_number", "why": "a digit too many"},
-    {"service": "to.mycash", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "to.mycash", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "md.moldcellmoney", "journey": "send_money", "field": "phone", "value": "0562 02 345", "valid": true, "complete": true, "can_complete": true, "formatted": "+37356202345", "why": "an IDC number"},
+    {"service": "md.moldcellmoney", "journey": "send_money", "field": "phone", "value": "0600 02 345", "valid": true, "complete": true, "can_complete": true, "formatted": "+37360002345", "why": "an Orange number"},
+    {"service": "md.moldcellmoney", "journey": "send_money", "field": "phone", "value": "0670 02 345", "valid": true, "complete": true, "can_complete": true, "formatted": "+37367002345", "why": "a Moldtelecom number"},
+    {"service": "md.moldcellmoney", "journey": "send_money", "field": "phone", "value": "0760 02 345", "valid": true, "complete": true, "can_complete": true, "formatted": "+37376002345", "why": "a Moldcell number"},
+    {"service": "md.moldcellmoney", "journey": "send_money", "field": "phone", "value": "0613 02 345", "valid": true, "complete": true, "can_complete": true, "formatted": "+37361302345", "why": "a mobile range Google names no carrier for"},
+    {"service": "md.moldcellmoney", "journey": "send_money", "field": "phone", "value": "+373 562 02 345", "valid": true, "complete": true, "can_complete": true, "formatted": "+37356202345", "why": "an IDC number with the calling code"},
+    {"service": "md.moldcellmoney", "journey": "send_money", "field": "phone", "value": "37356202345", "valid": true, "complete": true, "can_complete": true, "formatted": "+37356202345", "why": "an IDC number, the calling code without +"},
+    {"service": "md.moldcellmoney", "journey": "send_money", "field": "phone", "value": "022 212 345", "valid": false, "complete": true, "can_complete": false, "formatted": "022212345", "reason": "invalid_number", "why": "a landline"},
+    {"service": "md.moldcellmoney", "journey": "send_money", "field": "phone", "value": "05620234", "valid": false, "complete": false, "can_complete": true, "formatted": "05620234", "why": "a digit short"},
+    {"service": "md.moldcellmoney", "journey": "send_money", "field": "phone", "value": "0562023455", "valid": false, "complete": false, "can_complete": false, "formatted": "0562023455", "reason": "invalid_number", "why": "a digit too many"},
+    {"service": "md.moldcellmoney", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]

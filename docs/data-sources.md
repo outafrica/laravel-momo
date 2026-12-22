@@ -2952,3 +2952,16 @@ The currency is TOP. Mobile numbers are 7 digits after +676, with no trunk prefi
 | MyCash (`to.mycash`) | Digicel Pacific | `Digicel` | `send_money` | `phone` "Phone number" | none documented | [Digicel Fiji's MyCash page](https://www.digicelpacific.com/mobile/fj/promotions/send-and-receive-money) | a plain phone field: Digicel publishes no prompts |
 
 - **MyCash:** Digicel's wallet. One MyCash app serves Fiji, Samoa, Tonga and Vanuatu, and Digicel Fiji's page says you send to another MyCash user by their Digicel phone number (*888#, Send Money, or the app). Digicel Tonga's own transfer page has remitters enter the recipient's MyCash mobile number. Under the maintainer's rule, a provider's journey from another listed country applies where its own page publishes none. Numbers outside Digicel warn. Shops are paid by QR, so there is no buy goods journey.
+
+## Moldova
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is MDL. Mobile numbers are 8 digits after +373, with the trunk prefix 0, and numbers can move between networks. Google names IDC, Orange, Moldtelecom and Moldcell among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| moldcell money (`md.moldcellmoney`) | Moldcell S.A. | none | `send_money` | `phone` "Phone number" | none documented | [launch release](https://prnewswire.com/news-releases/moldcell-launches-first-of-its-kind-digital-wallet---moldcell-money-supported-by-comviva-301774075.html) | a plain phone field: the provider publishes no prompts |
+
+- **moldcell money:** Moldcell's wallet. Moldcell's launch release (March 2023) says it lets subscribers of any mobile network transfer money to any mobile phone number, so it takes every network and no number warns. Its App Store listing says you can send and receive money but publishes no prompts, so send money is a plain phone field.
+- **Left out:** MIA instant payments, the National Bank of Moldova's bank rail; Paynet's Leu Transfer, a remittance service.
