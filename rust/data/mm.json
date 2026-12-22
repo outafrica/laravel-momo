@@ -1,0 +1,162 @@
+{
+    "country": "MM",
+    "services": [
+        {
+            "service": "mm.kbzpay",
+            "name": "KBZPay",
+            "provider": "KBZ Bank",
+            "telcos": [],
+            "currencies": [
+                "MMK"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "KBZPay: FAQs, R2R (\"transfer money to other KBZPay users ... using their phone number or QR code\").",
+                        "url": "https://www.kbzpay.com/en/faqs",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "mm.wavepay",
+            "name": "WavePay",
+            "provider": "Wave Money",
+            "telcos": [],
+            "currencies": [
+                "MMK"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Wave Money: user guide, sending money from WavePay to WavePay (the mobile number from your contacts or typed in, the amount and a note, the PIN).",
+                        "url": "https://www.wavemoney.com.mm/userguide-type/send-money-wave-app-to-wave-app/",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "mm.ayapay",
+            "name": "AYA Pay",
+            "provider": "AYA Bank",
+            "telcos": [],
+            "currencies": [
+                "MMK"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "AYA Pay: Transfer (\"Enter the recipient's AYA Pay phone number or select from your contacts\", the amount).",
+                        "url": "https://ayapay.com/features/transfer/",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "mm.okdollar",
+            "name": "OK$",
+            "provider": "Internet Wallet Myanmar",
+            "telcos": [],
+            "currencies": [
+                "MMK"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "OK$: Google Play listing. Sending to other registered OK$ users by phone number and amount was read through search results.",
+                        "url": "https://play.google.com/store/apps/details?id=com.jas.digitalkyats",
+                        "date": "2026-12-22"
+                    }
+                },
+                "buy_goods": {
+                    "label": "Buy Goods",
+                    "fields": [
+                        {
+                            "name": "merchant",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Merchant's mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "OK$: Google Play listing, Make Payment (\"Enter a registered OK$ number\", the amount and remarks). The remarks are left out.",
+                        "url": "https://play.google.com/store/apps/details?id=com.jas.digitalkyats",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        },
+        {
+            "service": "mm.mytelpay",
+            "name": "MytelPay",
+            "provider": "Mytel Wallet International Myanmar",
+            "telcos": [],
+            "currencies": [
+                "MMK"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "MytelPay: App Store listing (\"Send money instantly with just a phone number\"). It gives no steps.",
+                        "url": "https://apps.apple.com/app/mytelpay/id1463482161",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -71,6 +71,7 @@ Every release is listed here, newest first.
 - Indonesia: GoPay's, OVO's, DANA's, LinkAja's, ShopeePay's, i.saku's and AstraPay's send money.
 - Laos: Umoney's, M-Money's and MSP's send money.
 - Malaysia: Touch 'n Go eWallet's, GrabPay's, ShopeePay's, BigPay's and Kiple's send money.
+- Myanmar: KBZPay's, WavePay's, AYA Pay's, OK$'s and MytelPay's send money, and OK$'s Buy Goods.
 
 ## 0.3.0 (2026-12-19)
 

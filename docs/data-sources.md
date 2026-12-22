@@ -2382,3 +2382,33 @@ The currency is MYR. After the first 0, mobile numbers have 9 digits, or 10 for 
 - AEON Wallet, WeChat Pay Malaysia, Presto and Fave: nothing was found about sending to a person.
 - MAE and the digital banks: bank accounts.
 - Paying shops: done with DuitNow QR codes; no shop code to type was found.
+
+## Myanmar
+
+**Status:** all five approved by the maintainer on 2026-12-22. The sources were read on 2026-12-22; OK$'s send money through search results, and MytelPay's from its store listing only.
+
+The currency is MMK. Mobile numbers start 09, followed by 7, 8 or 9 more digits depending on the range. So a number a digit short is often the start of a longer one: it is unfinished, not an error. Numbers can't be moved between networks in Myanmar, so the network Google names is the number's own; it still names Telenor for the network now called ATOM. No page found ties a wallet to one network, so no number gets a warning for its network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| KBZPay (`mm.kbzpay`) | KBZ Bank | none | `send_money` | `phone` "Phone number" | none documented | [FAQs](https://www.kbzpay.com/en/faqs) | the provider's own FAQs |
+| WavePay (`mm.wavepay`) | Wave Money | none | `send_money` | `phone` "Phone number" | none documented | [User guide](https://www.wavemoney.com.mm/userguide-type/send-money-wave-app-to-wave-app/) | the provider's own guide |
+| AYA Pay (`mm.ayapay`) | AYA Bank | none | `send_money` | `phone` "Phone number" | none documented | [Transfer](https://ayapay.com/features/transfer/) | the provider's own page |
+| OK$ (`mm.okdollar`) | Internet Wallet Myanmar | none | `send_money` | `phone` "Phone number" | none documented | [Google Play listing](https://play.google.com/store/apps/details?id=com.jas.digitalkyats) | the provider's store listing; sending to a person via search result |
+| OK$ (`mm.okdollar`) | Internet Wallet Myanmar | none | `buy_goods` | `phone` "Merchant's mobile number" | none documented | [Google Play listing](https://play.google.com/store/apps/details?id=com.jas.digitalkyats) | the provider's store listing; sending to a person via search result |
+| MytelPay (`mm.mytelpay`) | Mytel Wallet International Myanmar | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/app/mytelpay/id1463482161) | the provider's store listing |
+
+- **KBZPay:** run by KBZ Bank, but anyone can open it with a phone number. Sending to someone without KBZPay needs their ID details at an agent; that is not covered.
+- **WavePay:** Send Money, then the mobile number registered for the recipient's Wave account, the amount and a note, which is left out here, then the PIN.
+- **AYA Pay:** run by AYA Bank. Transfer, then the recipient's AYA Pay phone number and the amount.
+- **OK$:** Make Payment, then a registered OK$ number, the amount and remarks, which are left out here. Sending to a person by phone number and amount comes from search results.
+- **MytelPay:** its App Store listing says money is sent "with just a phone number"; no steps were found.
+- The Central Bank reportedly ordered foreign access to KBZPay, Wave, AYA Pay and CB Pay blocked from 28 August 2026 (via search result). It doesn't change what is typed.
+
+### Not included
+
+- CB Pay: a bank app, where the phone number is the bank account number. CB Bank's site did not resolve.
+- UAB Pay: a bank wallet; no steps were found.
+- M-Pitesan: it now runs inside Ooredoo's U9 app (via search result).
+- MPT Pay, OnePay, TrueMoney Myanmar, Citizens Pay, ONGO and EasyPay: nothing current was found.
+- Paying shops elsewhere: done with MMQR codes; no shop code to type was found.
