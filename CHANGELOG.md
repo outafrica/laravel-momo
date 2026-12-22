@@ -80,6 +80,7 @@ Every release is listed here, newest first.
 - Brunei Darussalam: MyDST Wallet's send money.
 - Iraq: Zain Cash's send money, on Zain.
 - Jordan: Orange Money's and Zain Cash's send money.
+- Qatar: Ooredoo Money's send money.
 
 ## 0.3.0 (2026-12-19)
 

@@ -2590,3 +2590,19 @@ JoPACC lists eight wallet companies. These six have no page found that says they
 - Dinarak: its FAQ shows transfers between wallets but only says to enter the beneficiary's details; its page sends by phone number or alias only through CliQ, the banks' instant payment system.
 - UWallet (Umniah): its site rejected the request; Umniah's 2021 article says transfers go by wallet number, alias or IBAN.
 - MEPS National Wallet, MadPay, Alawneh Pay and GatetoPay Wallet: only app-store listings or nothing.
+
+## Qatar
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is QAR. Mobile numbers are 8 digits with no trunk 0, starting 3, 5, 6 or 7. Google names ooredoo (33, 55, 66) and Vodafone (77, 70, 31), and lists number portability.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Ooredoo Money (`qa.ooredoo_money`) | Ooredoo Qatar | none | `send_money` | `phone` "Phone number" | none documented | [Press release](https://www.ooredoo.qa/web/en/press-release/personal-ooredoo-money-facilitate-financial-transactions-this-ramadan/) | Walletii Tunisia's `send_money` |
+
+- **Ooredoo Money:** Ooredoo's press release says customers can send money instantly to friends by transferring to other Ooredoo Money Wallets in Qatar. Its FAQ covers only wallet tiers, and no page names the prompts, so the fields come from Walletii's send money in Tunisia, Ooredoo's wallet there (the maintainer's rule of 2026-12-19). No page says only Ooredoo lines can hold a wallet, and numbers are portable, so no number warns for its network.
+
+### Not included
+
+- iPay (Vodafone Qatar): Vodafone Qatar's news page says it enables users to transfer funds locally, but no page names the field, and Vodafone Qatar has no wallet of the same group in this package to borrow from.
