@@ -96,6 +96,7 @@ Every release is listed here, newest first.
 - Bahrain: stc pay BH's send money, a plain phone field open to every network, as stc pay publishes no prompts.
 - Israel: PayBox's send money, a plain phone field open to every network, as PayBox publishes no prompts.
 - Oman: Thawani Pay's send money, a plain phone field open to every network, as Thawani publishes no prompts.
+- Dominican Republic: Billet's send money, a plain phone field open to every network, as Billet publishes no prompts.
 
 ## 0.3.0 (2026-12-19)
 
