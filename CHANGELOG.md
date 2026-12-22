@@ -78,6 +78,7 @@ Every release is listed here, newest first.
 - Viet Nam: MoMo's, Viettel Money's, Zalopay's and ShopeePay's send money.
 - Timor-Leste: Mosan's send money.
 - Brunei Darussalam: MyDST Wallet's send money.
+- Iraq: Zain Cash's send money, on Zain.
 
 ## 0.3.0 (2026-12-19)
 

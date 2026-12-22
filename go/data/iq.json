@@ -1,0 +1,35 @@
+{
+    "country": "IQ",
+    "services": [
+        {
+            "service": "iq.zaincash",
+            "name": "Zain Cash",
+            "provider": "Iraq Wallet",
+            "telcos": [
+                "Zain"
+            ],
+            "currencies": [
+                "IQD"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Zain Iraq: Zain Cash service page (an electronic wallet on top of the mobile SIM card for Zain customers, with transfers from wallet to another). It names no prompts, so the fields come from Bede's send money in Sudan, Zain's own wallet there.",
+                        "url": "https://www.iq.zain.com/en/web/iraq/zain-cash-service",
+                        "date": "2026-12-22"
+                    }
+                }
+            }
+        }
+    ]
+}
