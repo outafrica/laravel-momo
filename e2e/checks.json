@@ -1168,5 +1168,16 @@
     {"service": "mw.mpamba", "journey": "send_money", "field": "phone", "value": "01 234 567", "valid": false, "complete": false, "can_complete": true, "formatted": "01234567", "why": "a landline"},
     {"service": "mw.mpamba", "journey": "send_money", "field": "phone", "value": "011103456", "valid": false, "complete": false, "can_complete": true, "formatted": "011103456", "why": "a digit short"},
     {"service": "mw.mpamba", "journey": "send_money", "field": "phone", "value": "01110345675", "valid": false, "complete": false, "can_complete": false, "formatted": "01110345675", "reason": "invalid_number", "why": "a digit too many"},
-    {"service": "mw.mpamba", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
+    {"service": "mw.mpamba", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"},
+    {"service": "cn.hebao", "journey": "send_money", "field": "phone", "value": "130 0345 6789", "valid": true, "complete": true, "can_complete": true, "formatted": "+8613003456789", "why": "a China Unicom number"},
+    {"service": "cn.hebao", "journey": "send_money", "field": "phone", "value": "133 0345 6789", "valid": true, "complete": true, "can_complete": true, "formatted": "+8613303456789", "why": "a China Telecom number"},
+    {"service": "cn.hebao", "journey": "send_money", "field": "phone", "value": "134 0345 6789", "valid": true, "complete": true, "can_complete": true, "formatted": "+8613403456789", "why": "a China Mobile number"},
+    {"service": "cn.hebao", "journey": "send_money", "field": "phone", "value": "161 0345 6789", "valid": true, "complete": true, "can_complete": true, "formatted": "+8616103456789", "why": "a China Broadnet number"},
+    {"service": "cn.hebao", "journey": "send_money", "field": "phone", "value": "134 9345 6789", "valid": true, "complete": true, "can_complete": true, "formatted": "+8613493456789", "why": "a mobile range Google names no carrier for"},
+    {"service": "cn.hebao", "journey": "send_money", "field": "phone", "value": "+86 130 0345 6789", "valid": true, "complete": true, "can_complete": true, "formatted": "+8613003456789", "why": "a China Unicom number with the calling code"},
+    {"service": "cn.hebao", "journey": "send_money", "field": "phone", "value": "8613003456789", "valid": true, "complete": true, "can_complete": true, "formatted": "+8613003456789", "why": "a China Unicom number, the calling code without +"},
+    {"service": "cn.hebao", "journey": "send_money", "field": "phone", "value": "010 1234 5678", "valid": false, "complete": false, "can_complete": true, "formatted": "01012345678", "why": "a landline"},
+    {"service": "cn.hebao", "journey": "send_money", "field": "phone", "value": "1300345678", "valid": false, "complete": false, "can_complete": true, "formatted": "1300345678", "why": "a digit short"},
+    {"service": "cn.hebao", "journey": "send_money", "field": "phone", "value": "130034567895", "valid": false, "complete": false, "can_complete": false, "formatted": "130034567895", "reason": "invalid_number", "why": "a digit too many"},
+    {"service": "cn.hebao", "journey": "send_money", "field": "phone", "value": "", "valid": false, "complete": false, "can_complete": true, "formatted": "", "reason": "empty", "why": "the number is required"}
 ]

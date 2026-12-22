@@ -3005,3 +3005,16 @@ The currency is MWK. Mobile numbers are 9 digits after +265, with the trunk pref
 
 - **Airtel Money:** Airtel Malawi's wallet. Airtel Malawi's own post gives the send money steps on *211# with the recipient's phone number, and its how-it-works page (seen through search) gives *211#, Send Money, the network, then the recipient's number. Numbers outside Airtel warn. The prompts aren't quoted word for word, so send money is a plain phone field.
 - **TNM Mpamba:** TNM's wallet. The TNM Smart listing covers Mpamba send money; Taptap Send's Malawi page says money goes to the wallet linked to the recipient's mobile number, and the maintainer approved it on that evidence. Numbers outside TNM warn. It publishes no prompts, so send money is a plain phone field.
+
+## China
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is CNY. Mobile numbers are 11 digits after +86, with the trunk prefix 0, and numbers can't move between networks. Google names China Unicom, China Telecom, China Mobile and China Broadnet among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| 和包 (`cn.hebao`) | 中移支付有限公司 (China Mobile) | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/cn/app/%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8%E9%92%B1%E5%8C%85-%E5%92%8C%E5%8C%85/id597795676) | a plain phone field: the provider publishes no prompts |
+
+- **和包 (Hebao):** the wallet of 中移支付有限公司, China Mobile's payment company. Its App Store listing names phone-number transfers (手机号转账) among its features. It doesn't say the recipient must be on China Mobile, so it takes every network and no number warns. It publishes no prompts, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
+- **Left out:** WeChat Pay and Alipay, whose phone-number transfers are described only in the press, not on their own pages.
