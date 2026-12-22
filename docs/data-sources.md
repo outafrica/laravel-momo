@@ -2412,3 +2412,33 @@ The currency is MMK. Mobile numbers start 09, followed by 7, 8 or 9 more digits 
 - M-Pitesan: it now runs inside Ooredoo's U9 app (via search result).
 - MPT Pay, OnePay, TrueMoney Myanmar, Citizens Pay, ONGO and EasyPay: nothing current was found.
 - Paying shops elsewhere: done with MMQR codes; no shop code to type was found.
+
+## Philippines
+
+**Status:** all five approved by the maintainer on 2026-12-22. The sources were read on 2026-12-22; GCash's steps through search results, since its help centre blocks automated visits.
+
+The currency is PHP. Mobile numbers are 0 followed by 10 digits, starting 9 or 8. Google names Globe, Smart and Dito as the networks, and its data doesn't mark the numbers as portable. No page found ties a wallet to one network, so no number gets a warning for its network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| GCash (`ph.gcash`) | G-Xchange | none | `send_money` | `phone` "Phone number" | none documented | [Express Send](https://gcash.com/services/express-send) | the provider's help centre (via search result) |
+| Maya (`ph.maya`) | Maya Philippines | none | `send_money` | `phone` "Phone number" | none documented | [Send Money guide](https://www.maya.ph/send-money) | the provider's own guide |
+| ShopeePay (`ph.shopeepay`) | ShopeePay Philippines | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://help.shopee.ph/portal/4/article/81199) | the provider's own help page |
+| Coins.ph (`ph.coins`) | DCPay Philippines | none | `send_money` | `phone_or_email` "Mobile number or email" | none documented | [Help page](https://support.coins.ph/hc/en-us/articles/206378082) | the provider's own help page |
+| PalawanPay (`ph.palawanpay`) | Palawan Pawnshop | none | `send_money` | `phone` "Phone number" | none documented | [Help page](https://help.palawanpay.com/hc/en-us/articles/4405490396815) | the provider's own help page |
+
+- **GCash:** Send, Express Send, then the recipient's number or a QR code (via search result); its own page says money goes to anyone with a GCash account. Only fully verified accounts can use Express Send.
+- **Maya:** Send Money, then the recipient's @username or mobile number and the amount. This field takes the phone number only.
+- **ShopeePay:** Send Money, then the recipient's mobile number or Shopee username, the amount, an optional purpose and the PIN. This field takes the phone number only. A number with no ShopeePay account has 24 hours to accept the money.
+- **Coins.ph:** Send to Coins Account, then the recipient's registered mobile number or email address and the amount.
+- **PalawanPay:** Send to another PalawanPay Wallet, Send Money Via Mobile Number, then the number and the amount. Its app asks for the number without the first 0 (9171234567); this field takes it either way and gives the international form.
+
+### Not included
+
+- GrabPay: its Philippine help page asks for the recipient's "GrabPay account number" and doesn't say it is the phone number.
+- toktokwallet: it sends to other toktokwallet accounts, but no steps were found.
+- TrueMoney Philippines: it stopped its services in the Philippines on 30 April 2026 (via search result).
+- Viber Pay: closed in the Philippines.
+- Banana Pay and eMango: nothing current was found.
+- InstaPay and PESONet: bank systems.
+- Paying shops: done with QR Ph codes; no shop code to type was found.

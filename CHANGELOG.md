@@ -72,6 +72,7 @@ Every release is listed here, newest first.
 - Laos: Umoney's, M-Money's and MSP's send money.
 - Malaysia: Touch 'n Go eWallet's, GrabPay's, ShopeePay's, BigPay's and Kiple's send money.
 - Myanmar: KBZPay's, WavePay's, AYA Pay's, OK$'s and MytelPay's send money, and OK$'s Buy Goods.
+- Philippines: GCash's, Maya's, ShopeePay's, Coins.ph's and PalawanPay's send money.
 
 ## 0.3.0 (2026-12-19)
 
