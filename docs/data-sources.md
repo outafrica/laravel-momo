@@ -3018,3 +3018,15 @@ The currency is CNY. Mobile numbers are 11 digits after +86, with the trunk pref
 
 - **和包 (Hebao):** the wallet of 中移支付有限公司, China Mobile's payment company. Its App Store listing names phone-number transfers (手机号转账) among its features. It doesn't say the recipient must be on China Mobile, so it takes every network and no number warns. It publishes no prompts, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
 - **Left out:** WeChat Pay and Alipay, whose phone-number transfers are described only in the press, not on their own pages.
+
+## Japan
+
+**Status:** approved by the maintainer on 2026-12-22, as part of the world list. The sources were read on 2026-12-22.
+
+The currency is JPY. Mobile numbers are 10 digits after +81, with the trunk prefix 0, and numbers can move between networks. Google names NTT Docomo, Softbank, KDDI, Okinawa Cellular and Rakuten Communications among the mobile networks.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| PayPay (`jp.paypay`) | PayPay Corporation | none | `send_money` | `phone` "Mobile number" | none documented | [PayPay's sending guide](https://paypay.ne.jp/guide/send/) | the recipient's mobile number (携帯電話番号), from the guide; the PayPay ID is left out |
+
+- **PayPay:** PayPay Corporation's wallet. Its sending guide gives the steps: on the home screen pick 送る (Send), pick PayPay ID, phone number or display name, enter the recipient's mobile number (携帯電話番号) or PayPay ID and check the name shown, then enter the amount and send. Momo takes the mobile number; any network's works, so none warns. The money comes from the PayPay balance. Shops are paid by code, so there is no buy goods journey.

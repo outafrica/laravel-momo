@@ -138,4 +138,5 @@ The first release, with Kenya.
 - Togo: Mixx by Yas's send money, a plain phone field that warns for Moov numbers, as Togocom publishes no prompts.
 - Malawi: Airtel Money and TNM Mpamba send money, plain phone fields that warn for other networks' numbers.
 - China: 和包 (Hebao)'s send money, a plain phone field open to every network, as China Mobile's payment company publishes no prompts.
+- Japan: PayPay's send money, a mobile number field open to every network, from PayPay's guide (Momo leaves out the PayPay ID).
 - The same answers in PHP, Rust and Go, held to shared cases and fuzz tested in all three.
