@@ -2550,3 +2550,21 @@ The currency is BND. Mobile numbers are 7 digits starting 7 or 8, with no leadin
 - Progresif's Ding!: seen only as a tarus participant.
 - BruPay and BNDQR: only the companies' own claims; BruPay is still in the central bank's sandbox.
 - The banks' apps: bank systems.
+
+## Iraq
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is IQD. Mobile numbers are 07 followed by 9 digits. Google names Asiacell (077), Zain (078, 079), Korek (075), Omnnea (076), Itisaluna (074) and ITPC (073). Iraqi numbers cannot be moved between networks, so Google's network is the number's network.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| Zain Cash (`iq.zaincash`) | Iraq Wallet | `Zain` | `send_money` | `phone` "Phone number" | none documented | [Zain Cash service](https://www.iq.zain.com/en/web/iraq/zain-cash-service) | Bede Sudan's `send_money` |
+
+- **Zain Cash:** Zain Iraq's page says it is an electronic wallet on top of the mobile SIM card, available to all Zain Iraq customers, with transfers from wallet to another; wallets are opened at agents, so no bank account is needed. It names no prompts, and the wallet's own help pages sit behind a bot check, so the fields come from Bede's send money in Sudan, Zain's own wallet there (the maintainer's rule of 2026-12-19). Another network's number warns.
+
+### Not included
+
+- AsiaHawala, now AsiaPay (Asiacell): Asiacell's own page covers bill payment only; sending to a number appears only in a 2019 case study by Comviva, the vendor.
+- NassWallet: its site failed to load twice, and its App Store listing no longer says how the recipient is chosen.
+- Qi Card and the banks: bank systems.
