@@ -365,6 +365,9 @@ func checkPhone(base Answer, country string, telcos []string, cleaned string) An
 		return answer(base, false, true, canGrow(cleaned, country), cleaned, ReasonInvalidNumber)
 	}
 	formatted := e164(cleaned, code, country)
+	if formatted == "" {
+		return answer(base, false, false, false, cleaned, ReasonInvalidNumber)
+	}
 	// Some countries have mobile numbers of several lengths, so an unknown number of a shorter one
 	// is more likely half-typed than new.
 	if canGrow(formatted, country) {
@@ -456,7 +459,8 @@ var trunkPrefixes = map[string]string{"BY": "8", "HU": "06", "KZ": "8", "MH": "1
 // e164 writes a number of mobile length that Google's data doesn't know in E.164: the national
 // number is what follows the calling code or the trunk 0. In countries such as Côte d'Ivoire the
 // leading 0 is part of the number: without it, what is left hasn't the length of a mobile number.
-// The trunk prefix is mostly 0, but 8 in Kazakhstan.
+// The trunk prefix is mostly 0, but 8 in Kazakhstan. It gives "" when no way of writing it has that
+// length, as when Google's data read an international prefix such as 00 that this doesn't.
 func e164(cleaned, code, country string) string {
 	if strings.HasPrefix(cleaned, "+") {
 		return cleaned
@@ -471,7 +475,10 @@ func e164(cleaned, code, country string) string {
 	if rest, ok := strings.CutPrefix(cleaned, code); ok && rest != "" && hasMobileLength("+"+code+rest, country) {
 		return "+" + cleaned
 	}
-	return "+" + code + cleaned
+	if hasMobileLength("+"+code+cleaned, country) {
+		return "+" + code + cleaned
+	}
+	return ""
 }
 
 func checkOther(base Answer, field Field, cleaned string) Answer {

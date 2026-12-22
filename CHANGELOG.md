@@ -5,6 +5,7 @@ Every release is listed here, newest first.
 ## 0.4.0 (2026-12-22)
 
 - Needs laravel-country-utils 0.5.1 in PHP, Go and Rust, so all three answer from Google's phone data 9.0.46, and Rust reads a number typed with its country's calling code but no `+` as PHP and Go do.
+- Fixed: in PHP and Go, a number written with the international prefix 00 that Google's data finds a mobile number's length in, but that has none in any E.164 form, such as `00880000000000000` in Bangladesh, is `invalid_number`, as in Rust. It was valid with `unknown_prefix` and an E.164 number longer than any phone number.
 - Fixed: a number of another country that shares the calling code, such as a Russian number for a Kazakh service (both +7), is `invalid_number`. It was valid, with the warning `unknown_prefix`.
 - Fixed: a number with the warning `unknown_prefix` drops a trunk prefix other than 0 in E.164, such as Kazakhstan's 8.
 - Fixed: a half-typed phone number is no longer valid with the warning `unknown_prefix` in countries whose mobile numbers have several lengths, such as DR Congo, Gabon, Liberia and Somalia. It isn't complete yet instead.
