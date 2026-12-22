@@ -2744,3 +2744,16 @@ The currency is SYP. Mobile numbers are 9 digits after the trunk 0, and numbers 
 - **Syriatel Cash:** Syriatel's wallet, which its page says is available to all Syriatel customers, so an MTN or Rcell number gets the `other_telco` warning. A customer sends money to another customer's account, and pays a merchant, using the merchant's or customer's mobile number (or a special code), so merchants are paid by their mobile number under `buy_goods`. It publishes no prompts.
 - **Coming change:** on 2026-12-20 Syriatel announced that Syriatel Cash becomes Lirtek, a separate e-wallet company with the Central Bank of Syria's preliminary licence No. 1; accounts will move over automatically. Lirtek's site says it will send by mobile number only and take shop payments by QR code, and gives no launch date. The service id, name, provider, telco tie and `buy_goods` may change: recheck before the release.
 - **Left out:** MTN Cash, as mtn.com.sy has an expired certificate and no other MTN page describes it; and banks' apps.
+
+## Bahrain
+
+**Status:** approved by the maintainer on 2026-12-22. The source was read on 2026-12-22.
+
+The currency is BHD. Numbers are 8 digits with no trunk prefix, and they can move between networks. Mobile ranges start with 3 or 66. Google names Batelco, STC and zain BH, and gives some ranges to the Telecommunications Regulatory Authority and the Royal Court.
+
+| Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
+|---|---|---|---|---|---|---|---|
+| stc pay BH (`bh.stc_pay`) | STC Bahrain B.S.C. Closed | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/bh/app/stc-pay-bh/id1336421084) | a plain phone field: the provider publishes no prompts |
+
+- **stc pay BH:** STC Bahrain's wallet. Its own site (web.stcpay.com.bh) refused the request, so the source is its App Store listing, which calls it a mobile wallet and says you send money to any stc pay number instantly. Nothing read ties it to stc lines, so `telcos` is empty and no number warns for its network (a maintainer decision). It publishes no prompts, and no stc pay wallet is listed in another country, so send money is a plain phone field. The listing describes card payments and bills, not paying a merchant by phone, so there is no `buy_goods`.
+- **Left out:** BenefitPay, as benefitpay.bh and benefit.bh both refused automated requests and it is the banks' payment app; Fawri and Fawri+, which are bank transfers; and banks' apps.
