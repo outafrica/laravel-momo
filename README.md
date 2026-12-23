@@ -1,5 +1,6 @@
 # Laravel Momo
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18596/badge)](https://www.bestpractices.dev/projects/18596)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/outafrica/laravel-momo/badge)](https://scorecard.dev/viewer/?uri=github.com/outafrica/laravel-momo)
 
 The fields a mobile money payment needs, such as M-PESA's paybill and till numbers, and checks for what users type into them, for Laravel apps in PHP, Rust and Go, with the same answers in all three.
