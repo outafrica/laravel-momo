@@ -4,6 +4,7 @@ Every release is listed here, newest first.
 
 ## Unreleased
 
+- Samoa: Vodafone Samoa's M-Tala send money, a plain phone field. Numbers outside Vodafone warn.
 - Vanuatu: M-VATU's send money (Telecom Vanuatu, now Vodafone Vanuatu), with its own prompt "Receiver mobile number". Other networks' numbers warn.
 - Togo: Moov Africa's Flooz send money, with its own prompt ("Numéro Moov de l'abonné"). Numbers outside Moov warn.
 - China: 微信支付 (WeChat Pay) send money by phone number, a plain phone field for any network. The recipient must have turned on transfers by phone number.

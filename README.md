@@ -282,6 +282,7 @@ The app's screen decides the journey; the package never guesses it.
 | Vanuatu | M-VATU | `send_money` |
 | Cook Islands | E-Moni | `send_money` |
 | Samoa | MyCash | `send_money` |
+| Samoa | M-Tala | `send_money` |
 | Tonga | MyCash | `send_money` |
 | Moldova | moldcell money | `send_money` |
 | Russia | ЮMoney | `send_money` |

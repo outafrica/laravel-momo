@@ -2938,9 +2938,10 @@ The currency is WST. Mobile numbers are 7 digits after +685, with no trunk prefi
 | Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
 |---|---|---|---|---|---|---|---|
 | MyCash (`ws.mycash`) | Digicel Pacific | `Digicel` | `send_money` | `phone` "Phone number" | none documented | [Digicel Fiji's MyCash page](https://www.digicelpacific.com/mobile/fj/promotions/send-and-receive-money) | a plain phone field: Digicel publishes no prompts |
+| M-Tala (`ws.mtala`) | Vodafone Samoa | `Vodafone` | `send_money` | `phone` "Phone number" | none documented | [Vodafone Samoa's help page](https://vodafone.com.ws/help/) | a plain phone field: Vodafone publishes no prompts |
 
 - **MyCash:** Digicel's wallet. One MyCash app serves Fiji, Samoa, Tonga and Vanuatu, and Digicel Fiji's page says you send to another MyCash user by their Digicel phone number (*888#, Send Money, or the app). Xe lists Samoa among Digicel's wallet destinations. Under the maintainer's rule, a provider's journey from another listed country applies where its own page publishes none. Numbers outside Digicel warn. Shops are paid by QR, so there is no buy goods journey.
-- **Left out:** M-Tala (Vodafone Samoa), whose own pages don't say the recipient is found by phone number.
+- **M-Tala:** Vodafone Samoa's wallet. Its help page says you can "Send money to any mobile phone user (registered or not registered for M-Tala on the Vodafone Network)", through `*175#`. So the recipient is found by phone number, on Vodafone's network: Digicel numbers warn. It publishes no prompts, so send money is a plain phone field. Rechecked and added on 2026-12-23.
 
 ## Tonga
 
