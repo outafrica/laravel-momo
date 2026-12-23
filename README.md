@@ -285,6 +285,7 @@ The app's screen decides the journey; the package never guesses it.
 | Moldova | moldcell money | `send_money` |
 | Russia | ЮMoney | `send_money` |
 | Togo | Mixx by Yas | `send_money` |
+| Togo | Flooz | `send_money` |
 | Malawi | Airtel Money | `send_money` |
 | Malawi | TNM Mpamba | `send_money` |
 | China | 和包 | `send_money` |

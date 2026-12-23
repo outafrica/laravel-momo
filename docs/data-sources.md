@@ -2988,9 +2988,11 @@ The currency is XOF. Mobile numbers are 8 digits after +228, with no trunk prefi
 | Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
 |---|---|---|---|---|---|---|---|
 | Mixx by Yas (`tg.mixx`) | Togocom | `Togo Telecom` | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/us/app/mixx-togo/id6443914936) | a plain phone field: the provider publishes no prompts |
+| Flooz (`tg.flooz`) | Moov Africa Togo | `Moov` | `send_money` | `phone` "Subscriber's Moov number" | none documented | [Transfert Flooz](https://moov-africa.tg/moov-money/transfert-flooz/) | Flooz's own steps |
 
 - **Mixx by Yas:** the wallet of Togocom (formerly TMoney). Its App Store listing says you transfer to other Mixx by Yas accounts, banks and e-wallets in Togo, picking saved contacts instead of typing account numbers; Taptap Send's Togo page says the recipient needs their Mixx by Yas registered phone number, and the maintainer approved it on that evidence. Google names Togocom's numbers Togo Telecom, so a Moov number warns. It publishes no prompts, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
-- **Left out:** Flooz (Moov Money), whose own pages don't say the recipient is found by phone number; Gozem Money, launched in October 2025 with NSIA Banque, whose sending isn't described; Coris Money, Coris Bank's wallet.
+- **Flooz:** Moov Africa Togo's wallet. Its Transfert Flooz page gives `*155#` option 1, or `*155*1*1*Numéro Moov de l'abonné*Montant*Code Secret#`. A number on another network gets a withdrawal code to collect cash instead of a wallet credit, so Togo Telecom numbers warn. It never blocks. Rechecked and added on 2026-12-23.
+- **Left out:** Gozem Money, launched in October 2025 with NSIA Banque, whose sending isn't described; Coris Money, Coris Bank's wallet.
 
 ## Malawi
 

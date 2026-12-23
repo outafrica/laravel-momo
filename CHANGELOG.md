@@ -4,6 +4,7 @@ Every release is listed here, newest first.
 
 ## Unreleased
 
+- Togo: Moov Africa's Flooz send money, with its own prompt ("Numéro Moov de l'abonné"). Numbers outside Moov warn.
 - China: 微信支付 (WeChat Pay) send money by phone number, a plain phone field for any network. The recipient must have turned on transfers by phone number.
 ## 0.4.0 (2026-12-22)
 
