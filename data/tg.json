@@ -30,6 +30,36 @@
                     }
                 }
             }
+        },
+        {
+            "service": "tg.flooz",
+            "name": "Flooz",
+            "provider": "Moov Africa Togo",
+            "telcos": [
+                "Moov"
+            ],
+            "currencies": [
+                "XOF"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Subscriber's Moov number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Moov Africa Togo's Transfert Flooz page: *155# option 1, or *155*1*1*Numéro Moov de l'abonné*Montant*Code Secret#. A number on another network gets a withdrawal code for cash instead.",
+                        "url": "https://moov-africa.tg/moov-money/transfert-flooz/",
+                        "date": "2026-12-23"
+                    }
+                }
+            }
         }
     ]
 }

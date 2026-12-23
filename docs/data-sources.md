@@ -2912,9 +2912,10 @@ The currency is VUV. Mobile numbers are 7 digits after +678, with no trunk prefi
 | Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
 |---|---|---|---|---|---|---|---|
 | MyCash (`vu.mycash`) | Digicel Pacific | `Digicel` | `send_money` | `phone` "Phone number" | none documented | [Digicel Fiji's MyCash page](https://www.digicelpacific.com/mobile/fj/promotions/send-and-receive-money) | a plain phone field: Digicel publishes no prompts |
+| M-VATU (`vu.mvatu`) | Telecom Vanuatu Limited (Vodafone Vanuatu) | `Telecom Vanuatu Ltd` | `send_money` | `phone` "Receiver mobile number" | none documented | [Vodafone Vanuatu's M-VATU page](https://vodafone.com.vu/pages/m-vatu) | M-VATU's own steps |
 
 - **MyCash:** Digicel's wallet. One MyCash app serves Fiji, Samoa, Tonga and Vanuatu, and Digicel Fiji's page says you send to another MyCash user by their Digicel phone number (*888#, Send Money, or the app). Digicel Vanuatu's own page shows remitters entering the recipient's MyCash mobile number. Under the maintainer's rule, a provider's journey from another listed country applies where its own page publishes none. Numbers outside Digicel warn. Shops are paid by QR, so there is no buy goods journey.
-- **Left out:** M-Vatu (Telecom Vanuatu), whose own page couldn't be read and whose listing doesn't say the recipient is found by phone number.
+- **M-VATU:** Telecom Vanuatu's wallet, now sold as Vodafone Vanuatu. Its page gives the steps: "Dial *120#", "Select Option 1 (Send money)", "Enter your 4 digit secret Pin", "Enter receiver mobile number", "Enter amount to send". The page doesn't say other networks' numbers can receive, and the wallet is opened on a Telecom Vanuatu SIM, so Digicel and Wan Tok numbers warn. It never blocks. Rechecked and added on 2026-12-23.
 
 ## Cook Islands
 
@@ -2937,9 +2938,10 @@ The currency is WST. Mobile numbers are 7 digits after +685, with no trunk prefi
 | Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
 |---|---|---|---|---|---|---|---|
 | MyCash (`ws.mycash`) | Digicel Pacific | `Digicel` | `send_money` | `phone` "Phone number" | none documented | [Digicel Fiji's MyCash page](https://www.digicelpacific.com/mobile/fj/promotions/send-and-receive-money) | a plain phone field: Digicel publishes no prompts |
+| M-Tala (`ws.mtala`) | Vodafone Samoa | `Vodafone` | `send_money` | `phone` "Phone number" | none documented | [Vodafone Samoa's help page](https://vodafone.com.ws/help/) | a plain phone field: Vodafone publishes no prompts |
 
 - **MyCash:** Digicel's wallet. One MyCash app serves Fiji, Samoa, Tonga and Vanuatu, and Digicel Fiji's page says you send to another MyCash user by their Digicel phone number (*888#, Send Money, or the app). Xe lists Samoa among Digicel's wallet destinations. Under the maintainer's rule, a provider's journey from another listed country applies where its own page publishes none. Numbers outside Digicel warn. Shops are paid by QR, so there is no buy goods journey.
-- **Left out:** M-Tala (Vodafone Samoa), whose own pages don't say the recipient is found by phone number.
+- **M-Tala:** Vodafone Samoa's wallet. Its help page says you can "Send money to any mobile phone user (registered or not registered for M-Tala on the Vodafone Network)", through `*175#`. So the recipient is found by phone number, on Vodafone's network: Digicel numbers warn. It publishes no prompts, so send money is a plain phone field. Rechecked and added on 2026-12-23.
 
 ## Tonga
 
@@ -2988,9 +2990,11 @@ The currency is XOF. Mobile numbers are 8 digits after +228, with no trunk prefi
 | Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
 |---|---|---|---|---|---|---|---|
 | Mixx by Yas (`tg.mixx`) | Togocom | `Togo Telecom` | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/us/app/mixx-togo/id6443914936) | a plain phone field: the provider publishes no prompts |
+| Flooz (`tg.flooz`) | Moov Africa Togo | `Moov` | `send_money` | `phone` "Subscriber's Moov number" | none documented | [Transfert Flooz](https://moov-africa.tg/moov-money/transfert-flooz/) | Flooz's own steps |
 
 - **Mixx by Yas:** the wallet of Togocom (formerly TMoney). Its App Store listing says you transfer to other Mixx by Yas accounts, banks and e-wallets in Togo, picking saved contacts instead of typing account numbers; Taptap Send's Togo page says the recipient needs their Mixx by Yas registered phone number, and the maintainer approved it on that evidence. Google names Togocom's numbers Togo Telecom, so a Moov number warns. It publishes no prompts, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
-- **Left out:** Flooz (Moov Money), whose own pages don't say the recipient is found by phone number; Gozem Money, launched in October 2025 with NSIA Banque, whose sending isn't described; Coris Money, Coris Bank's wallet.
+- **Flooz:** Moov Africa Togo's wallet. Its Transfert Flooz page gives `*155#` option 1, or `*155*1*1*Numéro Moov de l'abonné*Montant*Code Secret#`. A number on another network gets a withdrawal code to collect cash instead of a wallet credit, so Togo Telecom numbers warn. It never blocks. Rechecked and added on 2026-12-23.
+- **Left out:** Gozem Money, launched in October 2025 with NSIA Banque, whose sending isn't described; Coris Money, Coris Bank's wallet.
 
 ## Malawi
 
@@ -3015,9 +3019,11 @@ The currency is CNY. Mobile numbers are 11 digits after +86, with the trunk pref
 | Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
 |---|---|---|---|---|---|---|---|
 | 和包 (`cn.hebao`) | 中移支付有限公司 (China Mobile) | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/cn/app/%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8%E9%92%B1%E5%8C%85-%E5%92%8C%E5%8C%85/id597795676) | a plain phone field: the provider publishes no prompts |
+| 微信支付 (`cn.wechat_pay`) | 腾讯 (Tencent) | none | `send_money` | `phone` "Phone number" | none documented | [WeChat Pay's user manual](https://pay.weixin.qq.com/doc/user/4021838219) | a plain phone field: WeChat Pay publishes no prompt wording |
 
 - **和包 (Hebao):** the wallet of 中移支付有限公司, China Mobile's payment company. Its App Store listing names phone-number transfers (手机号转账) among its features. It doesn't say the recipient must be on China Mobile, so it takes every network and no number warns. It publishes no prompts, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
-- **Left out:** WeChat Pay and Alipay, whose phone-number transfers are described only in the press, not on their own pages.
+- **微信支付 (WeChat Pay):** Tencent's wallet. Its user manual gives 【我】→【服务】→【收付款】→【向银行卡或手机号转账】, where 输入手机号转账至对方微信零钱 (typing a phone number transfers to the other person's WeChat balance), once the recipient has turned on 手机号转账设置. Tencent's [help centre](https://kf.qq.com/touch/faq/190903QFNn6j190903eUJFfa.html) says the same. Any network's number works, so none warns. Rechecked and added on 2026-12-23.
+- **Left out:** Alipay. Its help pages couldn't be read on 2026-12-23, and its App Store listing doesn't mention transfers by phone number.
 
 ## Japan
 

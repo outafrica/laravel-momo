@@ -279,15 +279,19 @@ The app's screen decides the journey; the package never guesses it.
 | Fiji | M-PAiSA | `send_money` |
 | Solomon Islands | M-SELEN | `send_money` |
 | Vanuatu | MyCash | `send_money` |
+| Vanuatu | M-VATU | `send_money` |
 | Cook Islands | E-Moni | `send_money` |
 | Samoa | MyCash | `send_money` |
+| Samoa | M-Tala | `send_money` |
 | Tonga | MyCash | `send_money` |
 | Moldova | moldcell money | `send_money` |
 | Russia | ЮMoney | `send_money` |
 | Togo | Mixx by Yas | `send_money` |
+| Togo | Flooz | `send_money` |
 | Malawi | Airtel Money | `send_money` |
 | Malawi | TNM Mpamba | `send_money` |
 | China | 和包 | `send_money` |
+| China | 微信支付 (WeChat Pay) | `send_money` |
 | Japan | PayPay | `send_money` |
 | Bahamas | Cash N Go | `send_money` |
 | Peru | Bim | `send_money` |

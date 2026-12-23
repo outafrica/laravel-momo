@@ -30,6 +30,36 @@
                     }
                 }
             }
+        },
+        {
+            "service": "ws.mtala",
+            "name": "M-Tala",
+            "provider": "Vodafone Samoa",
+            "telcos": [
+                "Vodafone"
+            ],
+            "currencies": [
+                "WST"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Vodafone Samoa's help page: Send money to any mobile phone user (registered or not registered for M-Tala on the Vodafone Network), through the USSD menu *175#.",
+                        "url": "https://vodafone.com.ws/help/",
+                        "date": "2026-12-23"
+                    }
+                }
+            }
         }
     ]
 }
