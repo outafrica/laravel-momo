@@ -28,6 +28,34 @@
                     }
                 }
             }
+        },
+        {
+            "service": "cn.wechat_pay",
+            "name": "微信支付",
+            "provider": "腾讯 (Tencent)",
+            "telcos": [],
+            "currencies": [
+                "CNY"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Phone number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "WeChat Pay's user manual: 向银行卡或手机号转账, 输入手机号转账至对方微信零钱 (type a phone number to transfer to the other person's WeChat balance), once the recipient has turned on 手机号转账设置. Tencent's help centre: 输入你的微信绑定手机号，即可转账至你的微信零钱.",
+                        "url": "https://pay.weixin.qq.com/doc/user/4021838219",
+                        "date": "2026-12-23"
+                    }
+                }
+            }
         }
     ]
 }

@@ -3015,9 +3015,11 @@ The currency is CNY. Mobile numbers are 11 digits after +86, with the trunk pref
 | Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
 |---|---|---|---|---|---|---|---|
 | 和包 (`cn.hebao`) | 中移支付有限公司 (China Mobile) | none | `send_money` | `phone` "Phone number" | none documented | [App Store listing](https://apps.apple.com/cn/app/%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8%E9%92%B1%E5%8C%85-%E5%92%8C%E5%8C%85/id597795676) | a plain phone field: the provider publishes no prompts |
+| 微信支付 (`cn.wechat_pay`) | 腾讯 (Tencent) | none | `send_money` | `phone` "Phone number" | none documented | [WeChat Pay's user manual](https://pay.weixin.qq.com/doc/user/4021838219) | a plain phone field: WeChat Pay publishes no prompt wording |
 
 - **和包 (Hebao):** the wallet of 中移支付有限公司, China Mobile's payment company. Its App Store listing names phone-number transfers (手机号转账) among its features. It doesn't say the recipient must be on China Mobile, so it takes every network and no number warns. It publishes no prompts, so send money is a plain phone field. Shops are paid by QR, so there is no buy goods journey.
-- **Left out:** WeChat Pay and Alipay, whose phone-number transfers are described only in the press, not on their own pages.
+- **微信支付 (WeChat Pay):** Tencent's wallet. Its user manual gives 【我】→【服务】→【收付款】→【向银行卡或手机号转账】, where 输入手机号转账至对方微信零钱 (typing a phone number transfers to the other person's WeChat balance), once the recipient has turned on 手机号转账设置. Tencent's [help centre](https://kf.qq.com/touch/faq/190903QFNn6j190903eUJFfa.html) says the same. Any network's number works, so none warns. Rechecked and added on 2026-12-23.
+- **Left out:** Alipay. Its help pages couldn't be read on 2026-12-23, and its App Store listing doesn't mention transfers by phone number.
 
 ## Japan
 

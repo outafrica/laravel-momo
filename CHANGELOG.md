@@ -2,6 +2,9 @@
 
 Every release is listed here, newest first.
 
+## Unreleased
+
+- China: 微信支付 (WeChat Pay) send money by phone number, a plain phone field for any network. The recipient must have turned on transfers by phone number.
 ## 0.4.0 (2026-12-22)
 
 - Needs laravel-country-utils 0.5.1 in PHP, Go and Rust, so all three answer from Google's phone data 9.0.46, and Rust reads a number typed with its country's calling code but no `+` as PHP and Go do.

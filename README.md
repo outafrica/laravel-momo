@@ -288,6 +288,7 @@ The app's screen decides the journey; the package never guesses it.
 | Malawi | Airtel Money | `send_money` |
 | Malawi | TNM Mpamba | `send_money` |
 | China | 和包 | `send_money` |
+| China | 微信支付 (WeChat Pay) | `send_money` |
 | Japan | PayPay | `send_money` |
 | Bahamas | Cash N Go | `send_money` |
 | Peru | Bim | `send_money` |
