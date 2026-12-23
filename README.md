@@ -279,6 +279,7 @@ The app's screen decides the journey; the package never guesses it.
 | Fiji | M-PAiSA | `send_money` |
 | Solomon Islands | M-SELEN | `send_money` |
 | Vanuatu | MyCash | `send_money` |
+| Vanuatu | M-VATU | `send_money` |
 | Cook Islands | E-Moni | `send_money` |
 | Samoa | MyCash | `send_money` |
 | Tonga | MyCash | `send_money` |

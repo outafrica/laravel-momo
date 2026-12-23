@@ -30,6 +30,36 @@
                     }
                 }
             }
+        },
+        {
+            "service": "vu.mvatu",
+            "name": "M-VATU",
+            "provider": "Telecom Vanuatu Limited (Vodafone Vanuatu)",
+            "telcos": [
+                "Telecom Vanuatu Ltd"
+            ],
+            "currencies": [
+                "VUV"
+            ],
+            "journeys": {
+                "send_money": {
+                    "label": "Send Money",
+                    "fields": [
+                        {
+                            "name": "phone",
+                            "kind": "phone",
+                            "required": true,
+                            "label": "Receiver mobile number"
+                        }
+                    ],
+                    "lookups": [],
+                    "source": {
+                        "name": "Vodafone Vanuatu's M-VATU page: Dial *120#, Select Option 1 (Send money), Enter your 4 digit secret Pin, Enter receiver mobile number, Enter amount to send.",
+                        "url": "https://vodafone.com.vu/pages/m-vatu",
+                        "date": "2026-12-23"
+                    }
+                }
+            }
         }
     ]
 }

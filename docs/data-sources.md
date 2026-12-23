@@ -2912,9 +2912,10 @@ The currency is VUV. Mobile numbers are 7 digits after +678, with no trunk prefi
 | Service | Provider | Telco | Journey | Fields | Lookups | Source | Fields from |
 |---|---|---|---|---|---|---|---|
 | MyCash (`vu.mycash`) | Digicel Pacific | `Digicel` | `send_money` | `phone` "Phone number" | none documented | [Digicel Fiji's MyCash page](https://www.digicelpacific.com/mobile/fj/promotions/send-and-receive-money) | a plain phone field: Digicel publishes no prompts |
+| M-VATU (`vu.mvatu`) | Telecom Vanuatu Limited (Vodafone Vanuatu) | `Telecom Vanuatu Ltd` | `send_money` | `phone` "Receiver mobile number" | none documented | [Vodafone Vanuatu's M-VATU page](https://vodafone.com.vu/pages/m-vatu) | M-VATU's own steps |
 
 - **MyCash:** Digicel's wallet. One MyCash app serves Fiji, Samoa, Tonga and Vanuatu, and Digicel Fiji's page says you send to another MyCash user by their Digicel phone number (*888#, Send Money, or the app). Digicel Vanuatu's own page shows remitters entering the recipient's MyCash mobile number. Under the maintainer's rule, a provider's journey from another listed country applies where its own page publishes none. Numbers outside Digicel warn. Shops are paid by QR, so there is no buy goods journey.
-- **Left out:** M-Vatu (Telecom Vanuatu), whose own page couldn't be read and whose listing doesn't say the recipient is found by phone number.
+- **M-VATU:** Telecom Vanuatu's wallet, now sold as Vodafone Vanuatu. Its page gives the steps: "Dial *120#", "Select Option 1 (Send money)", "Enter your 4 digit secret Pin", "Enter receiver mobile number", "Enter amount to send". The page doesn't say other networks' numbers can receive, and the wallet is opened on a Telecom Vanuatu SIM, so Digicel and Wan Tok numbers warn. It never blocks. Rechecked and added on 2026-12-23.
 
 ## Cook Islands
 
